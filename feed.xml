@@ -464,7 +464,14 @@ PERIPHERY_INCLUDE_DISK_MOUNTS=/etc/hostname</code></pre>
             <li>Set up Hawser remote agents, Trivy scans, and Gotify alerts in our <a href="https://techsimpld.com/posts/dockhand-docker-manager-portainer-alternative.html">Dockhand &amp; Hawser Setup Tutorial</a>.</li>
             <li>Compare container runtimes in our <a href="https://techsimpld.com/posts/docker-vs-podman.html">Docker vs. Podman Guide</a>.</li>
             <li>Build clean multi-container stacks in your browser with the <a href="https://techsimpld.com/tools/docker-compose-generator.html">Docker Compose &amp; .env Generator</a>.</li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full side-by-side test on YouTube: <a href="https://www.youtube.com/watch?v=1r5dJywNHTg" target="_blank" rel="noopener noreferrer">Ditching Portainer? Dockhand vs Arcane vs Komodo</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>The Honest Truth: Why You Should Stop Using Chrome (Manifest V3 vs. Firefox)</title>
@@ -721,7 +728,14 @@ PERIPHERY_INCLUDE_DISK_MOUNTS=/etc/hostname</code></pre>
             <li>Deploy modern encrypted DNS blocking with our <a href="https://techsimpld.com/posts/adguard-home-1-0-beta-setup-guide.html">AdGuard Home 1.0 Beta Ubuntu LXC Guide</a>.</li>
             <li>Lock down remote access to your lab with <a href="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnels</a>.</li>
             <li>Plan clean VLANs for IoT and trusted devices using our <a href="https://techsimpld.com/tools/subnet-calculator.html">IPv4 Subnet &amp; VLAN Calculator</a>.</li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full side-by-side test on YouTube: <a href="https://www.youtube.com/watch?v=HSdyyUZ-K18" target="_blank" rel="noopener noreferrer">The Honest Truth: Why You Should Stop Using Chrome</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Watchtower Is Dead: Why Arcane Is the Safer Docker Auto-Update Manager</title>
@@ -1070,7 +1084,14 @@ docker rm watchtower</code></pre>
             <li>Compare container engines in our <a href="https://techsimpld.com/posts/docker-vs-podman.html">Docker vs. Podman In-Depth Guide</a>.</li>
             <li>Build an unbreachable remote connection with <a href="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnels</a>.</li>
             <li>Generate clean compose stacks with our <a href="https://techsimpld.com/tools/docker-compose-generator.html">Docker Compose &amp; .env Generator</a>.</li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=I1_vosdG4Zw" target="_blank" rel="noopener noreferrer">Watchtower is dead, Arcane replaces it</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Goodbye Portainer: Deploy Dockhand for Modern Multi-Server Docker Management</title>
@@ -1413,7 +1434,14 @@ sudo systemctl status hawser</code></pre>
             <li>Monitor host telemetry and container metrics with <a href="https://techsimpld.com/posts/uptime-kuma-server-monitoring-setup.html">Uptime Kuma &amp; Monitoring Guides</a>.</li>
             <li>Keep containers safely updated without breaking changes using <a href="https://techsimpld.com/posts/arcane-docker-watchtower-replacement.html">Arcane Docker Auto-Update Manager</a>.</li>
             <li>Generate clean compose stacks with our <a href="https://techsimpld.com/tools/docker-compose-generator.html">Docker Compose &amp; .env Generator</a>.</li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=7aSjFvMFDZ8" target="_blank" rel="noopener noreferrer">Goodbye Portainer! This New Docker Manager Changes Everything</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Obsidian Flashcards Made Simple: Spaced Repetition with True Recall &amp; FSRS</title>
@@ -1756,7 +1784,14 @@ Card 2 (Reversed): What service runs on Port 53? -> DNS</code></pre>
             <li>Download our pre-configured <a href="https://techsimpld.com/resources.html">TechSimpld Obsidian Starter Vault (2026 Edition)</a>.</li>
             <li>Format your raw study notes with our <a href="https://techsimpld.com/tools/obsidian-markdown-formatter.html">Markdown Table & Frontmatter Formatter</a>.</li>
             <li>Explore our step-by-step guide on <a href="https://techsimpld.com/posts/obsidian-second-brain-setup.html">Building a Zero-Lag Second Brain in Obsidian</a>.</li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=RSRj35Wqhzg" target="_blank" rel="noopener noreferrer">Obsidian Flashcards Made Simple True Recall</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>AdGuard Home 1.0 Beta: Complete Ubuntu LXC Setup Guide &amp; Walkthrough</title>
@@ -2122,7 +2157,14 @@ tls://unfiltered.adguard-dns.com</code></pre>
             <li>Generate clean compose stacks with our <a href="https://techsimpld.com/tools/docker-compose-generator.html">Docker Compose & .env Generator</a>.</li>
             <li>Plan your home lab network boundaries using the <a href="https://techsimpld.com/tools/subnet-calculator.html">Subnet & IP Calculator</a>.</li>
             <li>Secure your external connections with our <a href="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel Setup</a>.</li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=qKBf6souJJI" target="_blank" rel="noopener noreferrer">Setting up AdGuard Home 1.0 BETA</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Container vs VM Which Should You Use? Proxmox Benchmarks &amp; Guide</title>
@@ -2403,7 +2445,14 @@ qm status 110 --verbose</code></pre>
             <li><a href="https://httpd.apache.org/docs/2.4/programs/ab.html" target="_blank" rel="noopener noreferrer">Apache Benchmark (ab) Tool Documentation</a></li>
             <li><a href="https://techsimpld.com/posts/budget-proxmox-home-lab-setup.html">Complete Budget Proxmox Home Lab Guide on TechSimpld</a></li>
             <li><a href="https://techsimpld.com/posts/docker-vs-podman.html">Docker vs Podman Comparison on TechSimpld</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=o2BIGNPVAz0" target="_blank" rel="noopener noreferrer">Container vs VM Which Should You Use Video Guide</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>I Got Tired of Bad YouTube Creator Tools, So I Built My Own</title>
@@ -2649,7 +2698,14 @@ async def verify_catalog_links(url_list: list[str], gotify_token: str, gotify_ur
             <li><a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">Docker Container Platform</a></li>
             <li><a href="https://techsimpld.com/posts/gotify-self-hosted-push-notifications.html">Gotify Push Notifications Guide on TechSimpld</a></li>
             <li><a href="https://techsimpld.com/posts/local-llm-vs-cloud-ai-ollama-claude.html">Local LLM vs Cloud AI Guide on TechSimpld</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=fvqVSXI68T8" target="_blank" rel="noopener noreferrer">Built My Own YouTube Tools Video Demonstration</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Local LLM vs Cloud AI: Ollama vs Claude Compared Side-by-Side</title>
@@ -2845,7 +2901,14 @@ async def verify_catalog_links(url_list: list[str], gotify_token: str, gotify_ur
             <li><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama Official Website</a></li>
             <li><a href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp GitHub Repository</a></li>
             <li><a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic Official Website</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=ueX5aEXXzv4" target="_blank" rel="noopener noreferrer">Local LLM vs Cloud AI Ollama vs Claude Video Comparison</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Manage Time and Tasks in Obsidian: GTD Tasks &amp; Kalendae Guide</title>
@@ -3084,7 +3147,14 @@ SORT file.mtime DESC
             <li><a href="https://gettingthingsdone.com/" target="_blank" rel="noopener noreferrer">Official Getting Things Done (GTD) Methodology</a></li>
             <li><a href="https://techsimpld.com/posts/obsidian-starter-vault-tutorial.html">Obsidian Starter Vault Setup Guide on TechSimpld</a></li>
             <li><a href="https://techsimpld.com/posts/obsidian-second-brain-setup.html">Second Brain Architecture Guide on TechSimpld</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=LDfDnZ8Tm1E" target="_blank" rel="noopener noreferrer">Manage Time and Tasks in Obsidian GTD Video Guide</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Put Claude in Obsidian: Pay-As-You-Go AI Note Assistant Setup</title>
@@ -3274,7 +3344,14 @@ SORT file.mtime DESC
             <li><a href="https://console.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic Developer Console</a></li>
             <li><a href="https://github.com/logancyang/obsidian-copilot" target="_blank" rel="noopener noreferrer">Obsidian Copilot Plugin GitHub</a></li>
             <li><a href="https://docs.anthropic.com/en/docs/about-claude/models" target="_blank" rel="noopener noreferrer">Claude Models & Pricing Documentation</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=q3VZVHooQ1M" target="_blank" rel="noopener noreferrer">Put Claude in Obsidian Pay-as-you-go AI Setup Video</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Sync Obsidian for Free with CouchDB: Step-by-Step Self-Hosted Guide</title>
@@ -3541,7 +3618,14 @@ services:
             <li><a href="https://github.com/vrtmrz/obsidian-livesync" target="_blank" rel="noopener noreferrer">Self-Hosted LiveSync GitHub Repository</a></li>
             <li><a href="https://docs.couchdb.org/" target="_blank" rel="noopener noreferrer">Apache CouchDB Official Documentation</a></li>
             <li><a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Note-Taking App</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=WOSXBu9AiNI" target="_blank" rel="noopener noreferrer">Sync Obsidian For Free With CouchDB Tutorial Video</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Stop Relying on Paid Alerts: Deploy Gotify for Instant Phone Notifications</title>
@@ -3747,7 +3831,14 @@ fi
           </p>
           <p>
             Now that Gotify is running, heavily tested locally, and fully integrated into your bash scripts, your absolute next step should be securely exposing it to the outside world so you aren't tied to your Wi-Fi. I highly recommend completely wrapping it in a <a href="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel</a> so you can receive alerts securely anywhere in the world without opening a single dangerous inbound port on your router's firewall.
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=6OkKh-RFRWk" target="_blank" rel="noopener noreferrer">Stop Relying on Paid Alerts Deploy Gotify for Instant Phone Notifications</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Infrastructure as Code Explained in Under 10 Minutes: Home Lab Guide</title>
@@ -4038,7 +4129,14 @@ resource "proxmox_virtual_environment_container" "monitoring_lxc" {
           <h2>Summary</h2>
           <p>
             Infrastructure as Code isn't just an enterprise corporate buzzword, it is the cleanest, most reliable way to run a personal home lab. It turns server deployments into repeatable code, gives you built-in disaster recovery, and frees you from the endless cycle of manual web UI clicking.
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=o4LctRZG89I" target="_blank" rel="noopener noreferrer">Infrastructure as Code Explained in under 10 Minutes</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Nextcloud Proxmox Setup: The Best Free Google Drive Replacement</title>
@@ -4314,7 +4412,14 @@ curl -I -k http://127.0.0.1:11000</code></pre>
           </p>
           <p>
             To continue optimizing your homelab infrastructure, explore our <a href="https://techsimpld.com/posts/container-vs-vm-which-should-you-use.html">Container vs. VM Guide</a> for LXC sizing and our <a href="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tutorial</a> for granular multi-user access rules.
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=e4NjWCjKb4c" target="_blank" rel="noopener noreferrer">Nextcloud Proxmox Setup The Best Free Google Drive Replacement</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Stop Guessing When Servers Crash: Uptime Kuma Dashboard Setup</title>
@@ -4584,7 +4689,14 @@ curl -X POST "https://push.yourdomain.com/message?token=YOUR_APP_TOKEN" \
           </p>
           <p>
             Pair this monitoring dashboard with our <a href="https://techsimpld.com/posts/gotify-self-hosted-push-notifications.html">Gotify Push Notifications Guide</a> and <a href="https://techsimpld.com/posts/budget-proxmox-home-lab-setup.html">Budget Proxmox Cluster Tour</a> to build a self-healing private cloud.
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=H7m6LKDYGss" target="_blank" rel="noopener noreferrer">Stop Guessing When Servers Crash Uptime Kuma Dashboard Setup</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>How to Use Obsidian in ANY Web Browser: Complete 2026 Docker Guide</title>
@@ -4750,7 +4862,14 @@ sudo chmod -R 775 ./vaults ./config
           </p>
           <p>
             To continue optimizing your brand new workspace, I highly recommend checking out my <a href="https://techsimpld.com/posts/3-obsidian-settings-you-must-change.html">3 Must-Change Obsidian Settings</a> and my <a href="https://techsimpld.com/posts/obsidian-plugins-i-use-2026.html">Essential Plugins Guide</a> to finish customizing your vault for maximum efficiency!
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=u62grmRl09A" target="_blank" rel="noopener noreferrer">Obsidian in Web Browser Video Guide</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Setting Up Your First Cloudflare Zero Trust Tunnel: Safe Remote Home Lab Access</title>
@@ -4979,7 +5098,14 @@ sudo chmod -R 775 ./vaults ./config
           </p>
           <p>
             Want to learn more about securely containerizing the apps you just exposed to the internet? Read my comprehensive technical deep dive on <a href="https://techsimpld.com/posts/docker-vs-podman.html">Understanding Docker vs. Podman architectures</a>, and then follow my step-by-step guide on <a href="https://techsimpld.com/posts/obsidian-in-web-browser-docker.html">Running an Obsidian Note Vault Directly in Any Web Browser</a>.
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=HFS-Ld3SZVo" target="_blank" rel="noopener noreferrer">Cloudflare Zero Trust Tunnel Guide</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>3 MORE Obsidian Plugins I Use in 2026 (Excalidraw, Easy Typing, Editing Toolbar)</title>
@@ -5123,7 +5249,14 @@ sudo chmod -R 775 ./vaults ./config
           </p>
           <p>
             If you want to skip the configuration process entirely and get all of these plugins, settings, and custom CSS snippets pre-configured out of the box, you can download my free <a href="https://techsimpld.com/downloads/obsidian-starter-vault.zip">2026 Obsidian Starter Vault</a> and check out the full <a href="https://techsimpld.com/posts/obsidian-starter-vault-tutorial.html">Starter Vault Setup Guide</a> right here on the site!
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=YQ2jTa8z9xA" target="_blank" rel="noopener noreferrer">3 MORE Obsidian Plugins Video Guide</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>The Complete Budget Proxmox Home Lab Tour: Building a 3-Node Cluster</title>
@@ -5363,7 +5496,14 @@ ceph -w</code></pre>
           </p>
           <p>
             Ready to deploy your first real service into your new cluster? Check out my comprehensive guides on <a href="https://techsimpld.com/posts/docker-vs-podman.html">Understanding Docker vs. Podman</a> and <a href="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">Setting Up Secure Cloudflare Zero Trust Tunnels</a>.
-          </p>]]></content:encoded>
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=o5Pkc4bE6Pg" target="_blank" rel="noopener noreferrer">Budget Proxmox Cluster Video Tour</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Alexandrie Hub: A Gorgeous Self-Hosted Note-Taking Knowledge Base Alternative</title>
@@ -5535,7 +5675,14 @@ ceph -w</code></pre>
           <ul>
             <li><a href="https://github.com/Smaug6739/Alexandrie" target="_blank" rel="noopener noreferrer">Alexandrie Official GitHub Repository & Source Code</a></li>
             <li><a href="https://alexandrie-hub.fr/" target="_blank" rel="noopener noreferrer">Alexandrie Official Live Demo & Project Website</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=yyVD2Oh-YxI" target="_blank" rel="noopener noreferrer">Alexandrie Hub Video Review Guide</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Docker vs. Podman: Which is Better for Your Home Lab?</title>
@@ -5663,7 +5810,14 @@ ceph -w</code></pre>
           <ul>
             <li><a href="https://podman.io/" target="_blank" rel="noopener noreferrer">The Official Podman Documentation & Architecture Guides</a></li>
             <li><a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">The Official Docker Documentation</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=mR3nz00sn8c" target="_blank" rel="noopener noreferrer">Docker vs. Podman Video Guide</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Pi-hole Smart Blocking &amp; Custom Lists</title>
@@ -5842,7 +5996,14 @@ pihole -t</code></pre>
             <li><a href="https://docs.pi-hole.net/database/gravity/groups/" target="_blank" rel="noopener noreferrer">Official Pi-hole Group Management Technical Docs</a></li>
             <li><a href="https://firebog.net/" target="_blank" rel="noopener noreferrer">The Firebog Curated Adlist Collection</a></li>
             <li><a href="https://github.com/hagezi/dns-blocklists" target="_blank" rel="noopener noreferrer">HaGezi's Premium DNS Blocklists Repository</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=TcdhR1TwqnU" target="_blank" rel="noopener noreferrer">Pi-hole Smart Blocking &amp; Custom Lists Tutorial - TechSimpld</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>The Honest Truth About Pi-hole &amp; YouTube Ads</title>
@@ -5984,7 +6145,14 @@ pihole -t</code></pre>
           <ul>
             <li><a href="https://ublockorigin.com/" target="_blank" rel="noopener noreferrer">uBlock Origin Official Project Homepage</a></li>
             <li><a href="https://discourse.pi-hole.net/" target="_blank" rel="noopener noreferrer">Pi-hole Official Community Discussion Forums</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=rpsO0WJvUJQ" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>Stop Network Ads: Deploy Pi-hole on Proxmox LXC</title>
@@ -6113,7 +6281,14 @@ pihole -t</code></pre>
             <li><a href="https://pi-hole.net/" target="_blank" rel="noopener noreferrer">Pi-hole Official Website & Community Forum</a></li>
             <li><a href="https://docs.pi-hole.net/" target="_blank" rel="noopener noreferrer">Pi-hole Official Technical Documentation</a></li>
             <li><a href="https://tteck.github.io/Proxmox/" target="_blank" rel="noopener noreferrer">Proxmox VE Helper Scripts Repository (tteck)</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=-sNOsGYcrac" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>3 Obsidian Plugins I Use in 2026</title>
@@ -6266,7 +6441,14 @@ FROM "Recipes"
             <li><a href="https://obsidian.md/plugins" target="_blank" rel="noopener noreferrer">Official Obsidian Community Plugin Directory</a></li>
             <li><a href="https://blacksmithgu.github.io/obsidian-dataview/" target="_blank" rel="noopener noreferrer">Dataview Comprehensive Documentation</a></li>
             <li><a href="https://silentvoid13.github.io/Templater/" target="_blank" rel="noopener noreferrer">Templater Official Documentation</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=zpqJfBVppTg" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>3 Settings You MUST Change in Obsidian</title>
@@ -6396,7 +6578,14 @@ FROM "Recipes"
           <ul>
             <li><a href="https://help.obsidian.md/Files+and+folders/Manage+attachments" target="_blank" rel="noopener noreferrer">Obsidian Official Attachments Documentation</a></li>
             <li><a href="https://help.obsidian.md/Plugins/Graph+view" target="_blank" rel="noopener noreferrer">Obsidian Official Graph View Documentation</a></li>
-          </ul>]]></content:encoded>
+          </ul>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=r-g7jmE2j8Q" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+            </p>
+          </div>]]></content:encoded>
     </item>
     <item>
       <title>My Obsidian Second Brain Setup in 2026</title>
@@ -6541,6 +6730,13 @@ SORT deadline ASC
             <a href="https://techsimpld.com/downloads/obsidian-starter-vault.zip" download id="downloadObsidianStarterVaultBtn" class="btn btn-primary btn-download" data-resource="Obsidian Starter Vault">
               Download Starter Vault (ZIP)
             </a>
+          </div>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=fZYz1gfYqcY" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+            </p>
           </div>]]></content:encoded>
     </item>
     <item>
@@ -6693,6 +6889,13 @@ SORT file.mtime DESC
               </svg>
               Download Starter Vault (ZIP)
             </a>
+          </div>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=u2nFD8ntu1A" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+            </p>
           </div>]]></content:encoded>
     </item>
   </channel>
