@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-1KFGHVDB66');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
+    crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side (With Compose Files) | TechSimpld</title>
+  <meta name="description"
+    content="Compare Dockhand, Arcane, and Komodo side by side on a live 4-LXC Proxmox lab. Includes BSL 1.1 vs. BSD-3-Clause vs. GPL-3.0 licensing, Swarm support, and copy-paste Docker Compose files.">
+  <link rel="canonical" href="https://techsimpld.com/posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechSimpld">
+  <meta property="og:url" content="https://techsimpld.com/posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
+  <meta property="og:title" content="Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side | TechSimpld">
+  <meta property="og:description"
+    content="We tested Dockhand, Arcane, and Komodo against the same target Docker host. Full feature breakdown, licensing fine print, Docker Swarm status, and sanitized Compose stacks.">
+  <meta property="og:image" content="https://techsimpld.com/images/dockhand-arcane-komodo-showdown.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side | TechSimpld">
+  <meta name="twitter:description"
+    content="Dockhand vs. Arcane vs. Komodo tested on Proxmox LXC. Dashboard UIs, terminals, CVE scanning, delayed auto-updates, and generic Docker Compose stacks.">
+  <meta name="twitter:image" content="https://techsimpld.com/images/dockhand-arcane-komodo-showdown.jpg">
+
+  <!-- Structured Data: Article (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side (With Compose Files)",
+    "image": [
+      "https://techsimpld.com/images/dockhand-arcane-komodo-showdown.jpg",
+      "https://techsimpld.com/images/docker-ui-lab-architecture.jpg",
+      "https://techsimpld.com/images/dockhand-dashboard-ui-2026.jpg",
+      "https://techsimpld.com/images/arcane-dashboard-ui-2026.jpg",
+      "https://techsimpld.com/images/komodo-dashboard-ui-2026.jpg",
+      "https://techsimpld.com/images/docker-ui-2026-scorecard.jpg"
+    ],
+    "datePublished": "2026-11-28T08:00:00-05:00",
+    "dateModified": "2026-11-28T08:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "TechSimpld",
+      "jobTitle": "MCSA Certified Systems Engineer",
+      "url": "https://techsimpld.com/about.html",
+      "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
+      "knowsAbout": ["Proxmox VE", "Docker", "Self-Hosting", "Linux", "Docker Swarm"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TechSimpld",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techsimpld.com/images/obsidian-vault.png"
+      }
+    },
+    "description": "Side-by-side comparison of Dockhand, Arcane, and Komodo as Portainer replacements, covering licensing, dashboards, container shells, image updates, Docker Swarm, and copy-paste Docker Compose configurations."
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which Portainer alternative is best for Docker Swarm?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both Arcane and Komodo include native Docker Swarm support out of the box, with Komodo supporting multi-swarm management. Dockhand currently targets standalone Docker hosts via its Hawser agent and does not support Docker Swarm mode."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Dockhand still free for home labs under the BSL 1.1 license?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Dockhand uses the Business Source License 1.1, which keeps it source-available with zero telemetry and free forever for home labs, personal use, and solo freelancers with unlimited nodes. Businesses running commercial production servers require a paid license starting at $499 per host."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Komodo require MongoDB while Dockhand and Arcane use SQLite?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Komodo is built as a multi-server DevOps and GitOps platform that tracks build histories, deployments, repositories, automated procedures, and resource alerts across fleets, so it stores state in MongoDB (~250MB RAM footprint). Dockhand and Arcane embed lightweight SQLite databases (~100MB RAM) for single-container startup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Docker UI did TechSimpld keep for daily home lab use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arcane is our daily pick because it pairs a 30-second SQLite setup and BSD-3-Clause open-source license with Docker Swarm support and a configurable 24-to-48-hour update delay window that prevents broken upstream images from crashing live stacks."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- DNS Prefetch & Preconnect -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" type="image/png" href="../favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo-link">
+        TechSimpld<span class="logo-dot"></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="../about.html" class="nav-link">About</a></li>
+        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
+        <li><a href="../resources.html" class="nav-link">Resources</a></li>
+        <li><a href="../tools.html" class="nav-link">Tools</a></li>
+        <li><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          Subscribe
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+    <div class="blog-container">
+
+      <!-- Main Article Column -->
+      <article class="blog-main">
+
+        <header class="article-header">
+          <div class="badge">Docker &amp; Containers</div>
+          <h1 class="article-title">Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side (With Compose Files)</h1>
+
+          <div class="article-meta">
+            <div class="article-meta-item">
+              <div class="author-avatar">TS</div>
+              <span>By <strong>TechSimpld</strong></span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>November 28, 2026</span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>12 Min Read</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Article Content -->
+        <div class="prose">
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/dockhand-arcane-komodo-showdown.webp" type="image/webp">
+              <img src="../images/dockhand-arcane-komodo-showdown.jpg"
+                alt="Dockhand, Arcane, and Komodo logos compared side by side as Portainer alternatives"
+                width="1024" height="571" loading="eager" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Three leading Portainer replacements tested against the same Docker workload: Arcane, Dockhand, and Komodo.</figcaption>
+          </figure>
+
+          <p>
+            If you are moving off Portainer after its Community Edition freeze and 3-node commercial shift, three replacements dominate every home lab thread right now: <strong>Dockhand</strong>, <strong>Arcane</strong>, and <strong>Komodo</strong>. Rather than judging them from feature checklists or GitHub READMEs, I spun up all three on my Proxmox cluster and pointed them at the exact same test host.
+          </p>
+          <p>
+            This guide covers the complete side-by-side comparison from my live test lab: licensing fine print (including why Dockhand's recent license change sparks debate), dashboard workflows, container logs and web terminals, image updates and CVE scanning, volume management, Docker Swarm support, and clean, sanitized <code>docker-compose.yml</code> templates for all three tools so you can deploy whichever one fits your network.
+          </p>
+
+          <h2>How I Built a Fair 4-LXC Proxmox Test Lab</h2>
+          <p>
+            Running three Docker management panels directly on top of one another on the same host invites port collisions, competing agent daemons, and noisy resource metrics. To keep the comparison completely fair, I isolated the test bench across four separate Proxmox VE LXC containers.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/docker-ui-lab-architecture.webp" type="image/webp">
+              <img src="../images/docker-ui-lab-architecture.jpg"
+                alt="Proxmox 4-LXC isolated lab architecture showing komodo-ui, dockhand-ui, and arcane-ui connecting to a shared docker-lab target"
+                width="1024" height="571" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Four isolated Proxmox LXCs: three dedicated UI control planes pointing via remote agents into one shared docker-lab target host.</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Control Plane LXCs:</strong> <code>komodo-ui</code> runs Komodo Core with MongoDB, while <code>dockhand-ui</code> and <code>arcane-ui</code> each run lightweight single-container SQLite setups.</li>
+            <li><strong>Shared Target LXC (<code>docker-lab</code>):</strong> An Ubuntu 26.04 LTS container running Docker 29.10.0 with 10 identical test workloads (including <code>httpd:alpine</code> and test stacks), plus all three remote agents installed side by side: Komodo Periphery, Dockhand Hawser (v0.2.53), and Arcane Edge.</li>
+          </ul>
+          <p>
+            That architecture guarantees all three dashboards read the exact same containers, images, networks, and volumes simultaneously.
+          </p>
+
+          <h2>Licensing Fine Print: BSL 1.1 vs. BSD-3-Clause vs. GPL-3.0</h2>
+          <p>
+            Before looking at a single screen, you need to understand the license behind each project. Many self-hosters are leaving Portainer precisely because of a licensing pivot, so nobody wants to migrate their fleet only to hit another paywall two years from now.
+          </p>
+
+          <h3>Dockhand: Business Source License (BSL 1.1)</h3>
+          <p>
+            Dockhand's license changed recently, and it is the biggest point of argument around the tool. Dockhand uses the <strong>Business Source License 1.1 (BSL 1.1)</strong>. It is source-available on GitHub with zero telemetry, and each version automatically converts to open-source Apache 2.0 four years after release.
+          </p>
+          <p>
+            For home labs, personal projects, and solo freelancers, Dockhand is 100% free forever with unlimited nodes. However, if a company runs it on live commercial production servers, it now requires a paid commercial license starting at <strong>$499 per host</strong>. That commercial clause does not hurt home labbers, though it pushes strict open-source purists toward Arcane or Komodo.
+          </p>
+
+          <h3>Arcane: BSD-3-Clause (True Open Source)</h3>
+          <p>
+            Arcane takes a completely different path under the permissive <strong>BSD-3-Clause</strong> open-source license. There are zero paid tiers, zero license keys, and zero commercial restrictions, even if an enterprise runs it across production clusters. Every feature, including multi-host Edge agents, Docker Swarm management, and its built-in Watchtower replacement engine, ships unlocked out of the box.
+          </p>
+
+          <h3>Komodo: GPL-3.0 (Copyleft Open Source)</h3>
+          <p>
+            Komodo is the favorite among open-source purists because it is licensed under <strong>GPL-3.0</strong>, a strict copyleft open-source license. Unlike Dockhand's source-available BSL 1.1 or even Arcane's permissive BSD license, GPL-3.0 legally prevents anyone from taking the project closed-source or locking features behind paid enterprise tiers down the road. There are zero node limits, zero API caps, and zero commercial restrictions.
+          </p>
+
+          <h2>Main Dashboards Compared</h2>
+
+          <h3>Dockhand Dashboard: Clean, Resizable Host Cards</h3>
+          <p>
+            Dockhand's landing screen feels immediately familiar if you are coming from Portainer, minus the enterprise upgrade banners. Every connected host gets a live environment card showing running versus stopped containers, container health status, CPU and memory bars, stacks, images, volumes, and event counts.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/dockhand-dashboard-ui-2026.webp" type="image/webp">
+              <img src="../images/dockhand-dashboard-ui-2026.jpg"
+                alt="Dockhand main dashboard displaying the testlab Hawser environment card with container counts, CPU, and memory usage"
+                width="1280" height="632" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Dockhand v1.0.58 showing the connected docker-lab host via Hawser with live container health and customizable layout controls.</figcaption>
+          </figure>
+
+          <p>
+            Two thoughtful touches stand out on the home screen: you can drag the corner of an environment card to resize how much detail it displays, and hovering near the bottom of the left sidebar reveals a small pencil icon that lets you hide or reorder menu sections to match your workflow.
+          </p>
+
+          <h3>Arcane Dashboard: Modular Pinnable Widgets</h3>
+          <p>
+            Arcane uses a modular, widget-driven home page. Across the top, pulse cards summarize online agents, containers needing attention, pending image updates, and your security risk score. Below that, an Agents table shows live CPU, memory, disk utilization, and one-click upgrade buttons when a new Arcane version ships (in my test lab, the UI flagged an available upgrade from v3.0.1 to v3.1.1).
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/arcane-dashboard-ui-2026.webp" type="image/webp">
+              <img src="../images/arcane-dashboard-ui-2026.jpg"
+                alt="Arcane dashboard displaying online agents, needs attention alerts, pending image updates, and recent activity"
+                width="1280" height="632" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Arcane's modular dashboard summarizing online agents, pending updates, recent update checks, and customizable widget panels.</figcaption>
+          </figure>
+
+          <p>
+            Clicking <strong>Edit Layout</strong> in the top right lets you drag, resize, and add custom widgets. For instance, you can pin live CPU, memory, network I/O, and block I/O stats for a specific container like <code>httpd:alpine</code> on <code>docker-lab</code> straight to the landing screen so you never have to dig through submenus to watch a busy service.
+          </p>
+
+          <h3>Komodo Dashboard: Multi-Server Fleet Overview</h3>
+          <p>
+            Komodo (v2.3.4 in my test run) feels less like a single-host container viewer and more like a multi-server DevOps command center. Rather than wrapping everything inside one host tile, Komodo organizes your infrastructure by resource type across the left navigation: Servers, Swarms, Stacks, Deployments, Builds, Repos, Procedures, Actions, and Syncs.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/komodo-dashboard-ui-2026.webp" type="image/webp">
+              <img src="../images/komodo-dashboard-ui-2026.jpg"
+                alt="Komodo v2.3.4 dashboard with Show Server Stats toggled on to display live CPU, memory, and disk bars"
+                width="1280" height="632" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Komodo's fleet dashboard with Server Stats enabled, showing healthy server counts and live CPU, memory, and disk thresholds.</figcaption>
+          </figure>
+
+          <p>
+            On a fresh deployment, toggling <strong>Show Server Stats</strong> at the top right places live CPU, memory, and disk utilization bars directly on the dashboard. Because Komodo includes built-in threshold alerting, any node that spikes past your configured limits lights up right on the main screen before services crash.
+          </p>
+
+          <h2>Containers, Logs, and Web Terminals</h2>
+          <p>
+            Once you click past the dashboard into an individual container, each tool shows a clear personality:
+          </p>
+          <ul>
+            <li><strong>Dockhand (Daily Convenience):</strong> Clicking any container opens one of the richest detail screens available in a Docker UI. You get real-time log streaming, an interactive web terminal supporting <code>bash</code> or <code>sh</code>, and a built-in <strong>Files</strong> browser that lets you inspect, upload, and edit configuration files inside a container without opening SSH.</li>
+            <li><strong>Arcane (Fast Filtering and 1-Click Redeploy):</strong> Arcane's container view stays clean and responsive. In the <strong>Logs</strong> view, you start the live stream, filter entries instantly with keyword search, or export a <code>.log</code> file in one click. You also get live CPU/RAM metrics, a built-in shell, and an <strong>Actions &rarr; Redeploy</strong> button that pulls the newest image and recreates the container in place with all settings preserved.</li>
+            <li><strong>Komodo (Persistent Container and Host Terminals):</strong> Komodo provides start/stop/restart controls and searchable logs, and stands out with its terminal engine. Terminals persist with a rolling output buffer even if you click back to the dashboard and return later (until you click the trash icon to close the session), and Komodo also lets you open a browser terminal straight into the underlying Docker host.</li>
+          </ul>
+
+          <h2>Images, Auto-Updates, and CVE Security Scanning</h2>
+          <p>
+            Day-two container maintenance is where these three platforms diverge most sharply.
+          </p>
+          <p>
+            <strong>Dockhand</strong> goes far beyond Portainer on image security. Built into its Images tab are <strong>Grype and Trivy CVE vulnerability scanners</strong>. Once you enable scanning under <strong>Settings &rarr; Environments &rarr; Security</strong>, a shield icon appears next to every image so you can audit packages before deploying. During automated updates, Dockhand performs a <strong>Safe Pull</strong>: it downloads the new image under a temporary tag, runs a vulnerability scan, and cancels the update automatically if the new build violates your security rules.
+          </p>
+          <p>
+            <strong>Arcane</strong> shines as a direct <a href="arcane-docker-watchtower-replacement.html">replacement for the archived Watchtower project</a>. Hovering over image tags in Arcane distinguishes between digest updates (bug and security patches on the same tag) and version updates. Under <strong>Settings &rarr; Automations</strong>, Arcane's Image Update Watcher includes an <strong>Update Delay in hours</strong>. Setting a <strong>24-hour or 48-hour delay</strong> instructs Arcane to wait after an upstream image is pushed before updating your running container, giving maintainers time to yank bad builds before they break your stack. You can also check boxes to exclude critical databases from auto-updates.
+          </p>
+          <p>
+            <strong>Komodo</strong> takes a server-centric approach: rather than managing updates in one global Images screen, you click into <strong>Servers &rarr; [Your Host] &rarr; Images</strong> to inspect local layers and update statuses per environment. That keeps fleet topology tidy, though it takes an extra click compared to Dockhand or Arcane on a small home lab.
+          </p>
+
+          <h2>Volumes and Workspace Browsing</h2>
+          <ul>
+            <li><strong>Dockhand:</strong> Under <strong>Docker &rarr; Volumes</strong>, each volume includes a folder icon on the right that opens a live file browser inside the volume, alongside prune and create buttons.</li>
+            <li><strong>Arcane:</strong> Selecting a volume provides driver inspection and a <strong>Workspace</strong> file browser similar to Dockhand's, plus scheduled backup tasks directly from the UI.</li>
+            <li><strong>Komodo:</strong> Inside the target server's Volumes view, Komodo displays which container mounts each volume, driver metadata, and labels for quick inspection, without an integrated web file explorer.</li>
+          </ul>
+
+          <h2>The Docker Swarm Catch</h2>
+          <p>
+            One topic came up repeatedly in viewer comments on my previous Docker UI videos: <strong>Docker Swarm support</strong>.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+            <figure style="margin: 0; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem;">
+              <picture>
+                <source srcset="../images/docker-swarm-comment-veepee78.webp" type="image/webp">
+                <img src="../images/docker-swarm-comment-veepee78.png"
+                  alt="YouTube viewer comment from @veepee78 reading missing swarm support, deal breaker."
+                  width="507" height="124" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 6px;">
+              </picture>
+              <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Feedback from @veepee78 on why missing Swarm support rules out a manager for clustered labs.</figcaption>
+            </figure>
+            <figure style="margin: 0; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem;">
+              <picture>
+                <source srcset="../images/docker-swarm-comment-mananka3240.webp" type="image/webp">
+                <img src="../images/docker-swarm-comment-mananka3240.png"
+                  alt="YouTube viewer comment from @mananka3240 asking For single node, jepp, very good. But for swarm?"
+                  width="514" height="119" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 6px;">
+              </picture>
+              <figcaption style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Viewer @mananka3240 raising the single-node versus Swarm trade-off.</figcaption>
+            </figure>
+          </div>
+
+          <p>
+            If your home lab relies on Docker Swarm, here is the clear boundary: <strong>Dockhand does not support Swarm mode</strong>. It is built for standalone Docker hosts (which can still be linked together in one UI via Hawser). Both <strong>Arcane</strong> and <strong>Komodo</strong> support Docker Swarm natively out of the box, with Komodo even supporting multi-swarm management across separate clusters.
+          </p>
+
+          <h2>2026 Final Scorecard: Dockhand vs. Arcane vs. Komodo</h2>
+          <p>
+            Putting all three dashboards on the final scorecard highlights how cleanly they split across different home lab priorities:
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/docker-ui-2026-scorecard.webp" type="image/webp">
+              <img src="../images/docker-ui-2026-scorecard.jpg"
+                alt="2026 Docker UI Showdown Final Scorecard comparing Dockhand, Arcane, and Komodo v2 across license, database, setup time, remote agents, Swarm, and best use case"
+                width="1024" height="571" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Final 2026 comparison scorecard across licensing, database RAM footprint, setup complexity, remote agents, and Docker Swarm.</figcaption>
+          </figure>
+
+          <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.92rem;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--border-color); text-align: left;">
+                <th style="padding: 0.75rem;">Criteria</th>
+                <th style="padding: 0.75rem;">Dockhand</th>
+                <th style="padding: 0.75rem;">Arcane</th>
+                <th style="padding: 0.75rem;">Komodo (v2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 0.75rem;"><strong>License</strong></td>
+                <td style="padding: 0.75rem;">BSL 1.1 (Free personal; $499/host commercial)</td>
+                <td style="padding: 0.75rem;">BSD-3-Clause (100% open source)</td>
+                <td style="padding: 0.75rem;">GPL-3.0 (Copyleft open source)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 0.75rem;"><strong>Database &amp; RAM</strong></td>
+                <td style="padding: 0.75rem;">SQLite (~100MB)</td>
+                <td style="padding: 0.75rem;">SQLite (~100MB)</td>
+                <td style="padding: 0.75rem;">MongoDB (~250MB)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 0.75rem;"><strong>Setup Footprint</strong></td>
+                <td style="padding: 0.75rem;">Single container (~30s)</td>
+                <td style="padding: 0.75rem;">Single container (~30s)</td>
+                <td style="padding: 0.75rem;">Core + MongoDB + Periphery agent</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 0.75rem;"><strong>Remote Agent</strong></td>
+                <td style="padding: 0.75rem;">Hawser (Port 2376)</td>
+                <td style="padding: 0.75rem;">Edge Mode Agent</td>
+                <td style="padding: 0.75rem;">Periphery (Outbound PKI)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td style="padding: 0.75rem;"><strong>Docker Swarm</strong></td>
+                <td style="padding: 0.75rem;">No (Standalone hosts only)</td>
+                <td style="padding: 0.75rem;">Yes (Native Swarm)</td>
+                <td style="padding: 0.75rem;">Yes (Multi-Swarm)</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem;"><strong>Standout Strength</strong></td>
+                <td style="padding: 0.75rem;">In-container file browser, Trivy/Grype Safe Pull, Restic backups</td>
+                <td style="padding: 0.75rem;">Delayed auto-updates (24-48h buffer), Swarm + BSD-3-Clause</td>
+                <td style="padding: 0.75rem;">Multi-server GitOps, persistent host/container shells, GPL-3.0</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Which One I Am Keeping for My Home Lab</h2>
+          <p>
+            All three tools are major upgrades over Portainer, and none of them is a bad choice. For my own Proxmox home lab cluster, <strong>I am sticking with Arcane</strong>.
+          </p>
+          <p>
+            That decision comes down to a real lesson I learned the hard way: automatic container upgrades pushing breaking changes straight into a live stack before maintainers have time to pull a bad build. Arcane's built-in <strong>24-to-48-hour update delay</strong> gives upstream projects a quarantine window while still keeping updates automated. Combined with a 30-second SQLite footprint, native Docker Swarm support, and a permissive BSD-3-Clause license with zero paid tiers, Arcane hits the exact balance my lab needs.
+          </p>
+          <p>
+            That said, if you prioritize everyday convenience like an in-container file editor, visual Compose graphs, Trivy/Grype Safe Pull scans, and native backups on standalone hosts, <strong>Dockhand</strong> is tough to beat. And if you manage a multi-server fleet with GitOps workflows and want strict GPL-3.0 open-source protection, <strong>Komodo</strong> is built for that job.
+          </p>
+
+          <h2>Sanitized Docker Compose Files (Copy &amp; Paste)</h2>
+          <p>
+            Every configuration below has been stripped of private lab IPs, encryption keys, and local credentials. Replace the placeholder values (<code>&lt;your-server-ip&gt;</code>, keys, and passwords) before running <code>docker compose up -d</code>, or build custom multi-app stacks with our <a href="../tools/docker-compose-generator.html">Docker Compose &amp; .env Generator</a>.
+          </p>
+
+          <h3>1. Arcane Docker Compose (Single-Container SQLite)</h3>
+          <p>
+            Generate a fresh 32-byte encryption key first with <code>openssl rand -base64 32</code>, then paste it into <code>ARCANE_ENCRYPTION_KEY</code> below. Replace <code>&lt;your-server-ip&gt;</code> with your host's LAN IP or reverse-proxy URL, and adjust <code>PUID</code>/<code>PGID</code> to match your Linux user (<code>id</code>).
+          </p>
+          <pre><code class="language-yaml">services:
+  arcane:
+    image: ghcr.io/getarcaneapp/manager:latest
+    container_name: arcane
+    restart: unless-stopped
+    ports:
+      - "3552:3552"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - arcane-data:/app/data
+      - /opt/docker:/opt/docker
+    environment:
+      - ARCANE_APP_URL=http://&lt;your-server-ip&gt;:3552
+      - PUID=1000
+      - PGID=1000
+      - ARCANE_ENCRYPTION_KEY=REPLACE_WITH_OPENSSL_BASE64_KEY
+      - ARCANE_PROJECTS_DIRECTORY=/opt/docker
+
+volumes:
+  arcane-data:</code></pre>
+
+          <div class="callout callout-info">
+            <div class="callout-title">Security Tip: Generating Your Arcane Key</div>
+            <p>
+              Run <code>openssl rand -base64 32</code> on your Linux host and paste the resulting string directly after <code>ARCANE_ENCRYPTION_KEY=</code>. Never reuse sample keys from tutorials or commit real keys to public Git repositories.
+            </p>
+          </div>
+
+          <h3>2. Dockhand Docker Compose (Single-Container SQLite)</h3>
+          <p>
+            Dockhand deploys cleanly with a single volume for its SQLite state and configuration. Access the web UI at <code>http://&lt;your-server-ip&gt;:3000</code>, create your admin user first, and then enable authentication enforcement in settings. (For multi-host management, install the companion Hawser agent on remote nodes as covered in our <a href="dockhand-docker-manager-portainer-alternative.html">full Dockhand &amp; Hawser walkthrough</a>.)
+          </p>
+          <pre><code class="language-yaml">services:
+  dockhand:
+    image: fnsys/dockhand:latest
+    container_name: dockhand
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dockhand_data:/app/data
+
+volumes:
+  dockhand_data:</code></pre>
+
+          <h3>3. Komodo Docker Compose (Core + MongoDB + Periphery Agent)</h3>
+          <p>
+            Unlike Dockhand and Arcane, Komodo v2 runs a three-service stack: <code>mongo</code> for persistent state, <code>core</code> for the web dashboard and API on port <code>9120</code>, and <code>periphery</code> to manage containers on the local Docker socket using PKI keys shared via the <code>keys</code> volume. Save both files below in <code>/opt/komodo/</code>.
+          </p>
+          <p>
+            First, create <code>/opt/komodo/docker-compose.yml</code>:
+          </p>
+          <pre><code class="language-yaml">services:
+  mongo:
+    image: mongo
+    container_name: komodo-mongo
+    labels:
+      komodo.skip:
+    command: --quiet --wiredTigerCacheSizeGB 0.25
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${KOMODO_DATABASE_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${KOMODO_DATABASE_PASSWORD}
+
+  core:
+    image: ghcr.io/moghtech/komodo-core:${COMPOSE_KOMODO_IMAGE_TAG:-2}
+    container_name: komodo-core
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "9120:9120"
+    env_file: ./compose.env
+    environment:
+      KOMODO_DATABASE_ADDRESS: mongo:27017
+    volumes:
+      - keys:/config/keys
+      - ${COMPOSE_KOMODO_BACKUPS_PATH:-/etc/komodo/backups}:/backups
+
+  periphery:
+    image: ghcr.io/moghtech/komodo-periphery:${COMPOSE_KOMODO_IMAGE_TAG:-2}
+    container_name: komodo-periphery
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - core
+    env_file: ./compose.env
+    volumes:
+      - keys:/config/keys
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /proc:/proc
+      - ${PERIPHERY_ROOT_DIRECTORY:-/etc/komodo}:${PERIPHERY_ROOT_DIRECTORY:-/etc/komodo}
+
+volumes:
+  mongo-data:
+  mongo-config:
+  keys:</code></pre>
+
+          <p>
+            Next, create the paired <code>/opt/komodo/compose.env</code> file in the same directory and replace every <code>CHANGE_ME_*</code> placeholder with random secrets (for example via <code>openssl rand -hex 24</code>):
+          </p>
+          <pre><code class="language-bash">COMPOSE_KOMODO_IMAGE_TAG=2
+COMPOSE_KOMODO_BACKUPS_PATH=/etc/komodo/backups
+
+# MongoDB Credentials
+KOMODO_DATABASE_USERNAME=komodo_admin
+KOMODO_DATABASE_PASSWORD=CHANGE_ME_STRONG_MONGO_PASSWORD
+
+# Timezone
+TZ=America/New_York
+
+# Komodo Core Web &amp; Auth
+KOMODO_HOST=http://&lt;your-server-ip&gt;:9120
+KOMODO_TITLE=Komodo
+KOMODO_PERIPHERY_PUBLIC_KEY=file:/config/keys/periphery.pub
+KOMODO_LOCAL_AUTH=true
+KOMODO_INIT_ADMIN_USERNAME=admin
+KOMODO_INIT_ADMIN_PASSWORD=CHANGE_ME_INITIAL_ADMIN_PASSWORD
+KOMODO_FIRST_SERVER_NAME=Local
+KOMODO_DISABLE_USER_REGISTRATION=true
+
+# Secrets
+KOMODO_WEBHOOK_SECRET=CHANGE_ME_RANDOM_WEBHOOK_SECRET
+KOMODO_JWT_SECRET=CHANGE_ME_RANDOM_JWT_SECRET
+KOMODO_JWT_TTL=1-day
+
+# Periphery Agent
+PERIPHERY_CORE_ADDRESS=ws://core:9120
+PERIPHERY_CONNECT_AS=Local
+PERIPHERY_CORE_PUBLIC_KEYS=file:/config/keys/core.pub
+PERIPHERY_ROOT_DIRECTORY=/etc/komodo
+PERIPHERY_INCLUDE_DISK_MOUNTS=/etc/hostname</code></pre>
+
+          <p>
+            Bring the Komodo stack online by passing both the Compose file and environment file explicitly:
+          </p>
+          <pre><code class="language-bash">docker compose -p komodo --env-file compose.env up -d</code></pre>
+          <p>
+            Once MongoDB finishes initializing, open <code>http://&lt;your-server-ip&gt;:9120</code> and sign in with your configured admin credentials.
+          </p>
+
+          <h2>Frequently Asked Questions</h2>
+          <details style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+            <summary style="font-weight: 700; cursor: pointer; color: var(--text-primary);">Which Portainer alternative is best for Docker Swarm?</summary>
+            <p style="margin-top: 0.75rem; color: var(--text-secondary); line-height: 1.6;">
+              Both <strong>Arcane</strong> and <strong>Komodo</strong> support Docker Swarm natively out of the box, with Komodo adding multi-swarm cluster management. <strong>Dockhand</strong> currently targets standalone Docker hosts via Hawser and does not support Swarm mode.
+            </p>
+          </details>
+
+          <details style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+            <summary style="font-weight: 700; cursor: pointer; color: var(--text-primary);">Is Dockhand still free for home labs under the BSL 1.1 license?</summary>
+            <p style="margin-top: 0.75rem; color: var(--text-secondary); line-height: 1.6;">
+              Yes. Dockhand's Business Source License 1.1 allows unlimited free nodes for home labs, personal use, and solo freelancers with zero telemetry. Only companies running live commercial production servers must purchase a license (starting at $499 per host).
+            </p>
+          </details>
+
+          <details style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+            <summary style="font-weight: 700; cursor: pointer; color: var(--text-primary);">Why does Komodo require MongoDB while Dockhand and Arcane use SQLite?</summary>
+            <p style="margin-top: 0.75rem; color: var(--text-secondary); line-height: 1.6;">
+              Komodo is engineered as a full multi-server DevOps and GitOps control plane tracking builds, repositories, deployments, procedures, and alert histories across fleets, which fits MongoDB (~250MB RAM). Dockhand and Arcane target lighter single-container deployments backed by SQLite (~100MB RAM).
+            </p>
+          </details>
+
+          <details style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
+            <summary style="font-weight: 700; cursor: pointer; color: var(--text-primary);">Can I test all three managers against the same Docker host safely?</summary>
+            <p style="margin-top: 0.75rem; color: var(--text-secondary); line-height: 1.6;">
+              Yes, as long as you run each dashboard on its own host, VM, or LXC (or on separate non-conflicting ports) and avoid enabling automated image updates on more than one dashboard simultaneously for the same target containers.
+            </p>
+          </details>
+
+          <h2>Key Takeaways &amp; Next Steps</h2>
+          <p>
+            If you are ready to retire Portainer, pick the tool that matches how your home lab actually runs: <strong>Arcane</strong> for lightweight SQLite simplicity, BSD-3-Clause freedom, Docker Swarm, and 48-hour update delays; <strong>Dockhand</strong> for an in-container file browser, Trivy/Grype Safe Pulls, and built-in backups on standalone hosts; or <strong>Komodo</strong> for GPL-3.0 guarantees, persistent host shells, and multi-server GitOps.
+          </p>
+          <ul>
+            <li>Dive deeper into Arcane's delay window and Watchtower migration in our <a href="arcane-docker-watchtower-replacement.html">Arcane Watchtower Replacement Guide</a>.</li>
+            <li>Set up Hawser remote agents, Trivy scans, and Gotify alerts in our <a href="dockhand-docker-manager-portainer-alternative.html">Dockhand &amp; Hawser Setup Tutorial</a>.</li>
+            <li>Compare container runtimes in our <a href="docker-vs-podman.html">Docker vs. Podman Guide</a>.</li>
+            <li>Build clean multi-container stacks in your browser with the <a href="../tools/docker-compose-generator.html">Docker Compose &amp; .env Generator</a>.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-info" style="margin: 2rem 0;">
+          <div class="callout-title">Prefer a Visual Walkthrough?</div>
+          <p style="margin-bottom: 0;">
+            Watch the full side-by-side test on YouTube: <a href="https://www.youtube.com/watch?v=1r5dJywNHTg" target="_blank" rel="noopener noreferrer">Ditching Portainer? Dockhand vs Arcane vs Komodo</a>.
+          </p>
+        </div>
+
+        <div class="author-bio-box">
+          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-content">
+            <h3>Written by TechSimpld</h3>
+            <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
+            <p>
+              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily production vaults.
+            </p>
+            <div class="author-bio-links">
+              <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
+              <a href="../tools.html">Interactive Home Lab Web Tools &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Sidebar Column -->
+      <aside class="blog-sidebar">
+        <div class="sidebar-widget">
+          <h4 class="widget-title">About TechSimpld</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Software, home labs, and self-hosted tools simplified. Direct, step-by-step guides with zero fluff.
+          </p>
+          <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4 class="widget-title">Related Tutorials</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.8;">
+            <li><a href="arcane-docker-watchtower-replacement.html" style="color: var(--accent-cyan);">Arcane: Watchtower Replacement</a></li>
+            <li><a href="dockhand-docker-manager-portainer-alternative.html" style="color: var(--text-primary);">Dockhand &amp; Hawser Setup Guide</a></li>
+            <li><a href="docker-vs-podman.html" style="color: var(--text-primary);">Docker vs. Podman Guide</a></li>
+            <li><a href="budget-proxmox-home-lab-setup.html" style="color: var(--accent-yellow, #facc15);">Budget Proxmox Cluster Tour</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <a href="/" class="footer-logo">
+          TechSimpld<span class="logo-dot"></span>
+        </a>
+        <p class="footer-desc">
+          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and builders.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../resources.html">Resources</a></li>
+          <li><a href="../tools.html">Tools</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact &amp; Legal</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/scripts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+</body>
+
+</html>

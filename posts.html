@@ -140,12 +140,12 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 28 tutorials by keyword (e.g. Proxmox, CouchDB, Dataview, Firefox)..." autocomplete="off" aria-label="Search tutorials">
+      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 29 tutorials by keyword (e.g. Proxmox, Dockhand, Arcane, Komodo)..." autocomplete="off" aria-label="Search tutorials">
     </div>
 
     <!-- Category Filter Controls -->
     <div class="category-filters">
-      <button class="filter-btn active" data-filter="all">All Topics (28)</button>
+      <button class="filter-btn active" data-filter="all">All Topics (29)</button>
       <button class="filter-btn" data-filter="obsidian">Obsidian &amp; PKM</button>
       <button class="filter-btn" data-filter="proxmox">Proxmox &amp; Home Lab</button>
       <button class="filter-btn" data-filter="docker">Docker &amp; Containers</button>
@@ -153,6 +153,34 @@
     </div>
 
       <div class="tutorials-grid">
+
+        <!-- Post 29: Dockhand vs Arcane vs Komodo -->
+        <article class="card" data-category="docker proxmox">
+          <div class="card-image-wrapper">
+            <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
+              <picture>
+                <source srcset="images/dockhand-arcane-komodo-showdown.webp" type="image/webp">
+                <img class="card-image" src="images/dockhand-arcane-komodo-showdown.jpg" alt="Dockhand vs Arcane vs Komodo Portainer Alternatives Guide Preview" loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-category" style="color: var(--accent-cyan);">Docker &amp; Containers</span>
+              <span>-</span>
+              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
+            </div>
+            <h3 class="card-title"><a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side</a></h3>
+            <p class="card-excerpt">
+              We tested Dockhand, Arcane, and Komodo across a 4-LXC Proxmox lab. Compare BSL 1.1 vs. BSD-3-Clause vs. GPL-3.0 licensing, Docker Swarm support, dashboards, and copy-paste Compose stacks.
+            </p>
+            <div class="card-footer"
+              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <span class="card-date">November 2026</span>
+              <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html" id="readPostBtn-docker-ui-showdown" class="btn btn-outline btn-sm">Read Post</a>
+            </div>
+          </div>
+        </article>
 
         <!-- Post 28: Stop Using Chrome Manifest V3 vs Firefox -->
         <article class="card" data-category="networking">
