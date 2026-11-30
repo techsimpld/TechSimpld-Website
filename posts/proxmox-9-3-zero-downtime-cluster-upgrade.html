@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-1KFGHVDB66');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
+    crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide | TechSimpld</title>
+  <meta name="description"
+    content="Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Step-by-step walkthrough covering PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.">
+  <link rel="canonical" href="https://techsimpld.com/posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechSimpld">
+  <meta property="og:url" content="https://techsimpld.com/posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
+  <meta property="og:title" content="Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide | TechSimpld">
+  <meta property="og:description"
+    content="Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Step-by-step walkthrough covering PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.">
+  <meta property="og:image" content="https://techsimpld.com/images/proxmox-9-3-zero-downtime-upgrade.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide | TechSimpld">
+  <meta name="twitter:description"
+    content="Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Step-by-step walkthrough covering PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.">
+  <meta name="twitter:image" content="https://techsimpld.com/images/proxmox-9-3-zero-downtime-upgrade.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide",
+    "image": [
+      "https://techsimpld.com/images/proxmox-9-3-zero-downtime-upgrade.jpg",
+      "https://techsimpld.com/images/proxmox-9-3-pbs-updates.jpg",
+      "https://techsimpld.com/images/proxmox-9-3-bulk-migrate.jpg",
+      "https://techsimpld.com/images/proxmox-9-3-node-updates.jpg",
+      "https://techsimpld.com/images/proxmox-9-3-apt-listchanges.jpg",
+      "https://techsimpld.com/images/proxmox-9-3-apt-history.jpg",
+      "https://techsimpld.com/images/proxmox-9-3-ha-maintenance.jpg"
+    ],
+    "datePublished": "2026-11-30T11:30:00-05:00",
+    "dateModified": "2026-11-30T11:30:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "TechSimpld",
+      "url": "https://techsimpld.com/about.html",
+      "jobTitle": "MCSA Certified Systems Engineer",
+      "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
+      "knowsAbout": ["Proxmox VE", "Proxmox Backup Server", "Docker", "Self-Hosting", "Linux"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TechSimpld",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techsimpld.com/images/obsidian-vault.png"
+      }
+    },
+    "description": "Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Step-by-step walkthrough covering PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode."
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why should I upgrade Proxmox Backup Server before upgrading Proxmox VE nodes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Proxmox Backup Server (PBS) holds the recovery snapshots for your VMs and LXC containers. Patching PBS first ensures full protocol compatibility with newer Proxmox VE client tools (such as proxmox-backup-client 4.2.14-1) and confirms your backup server reboots cleanly before you touch any hypervisor node."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do LXC containers experience a few seconds of downtime during a rolling cluster upgrade while VMs do not?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Full KVM virtual machines emulate their own virtual hardware and kernel, allowing Proxmox to transfer active RAM state over the network with zero dropped pings. LXC containers share the host Linux kernel directly, so Proxmox must migrate them in Restart Mode: gracefully shutting down the container, transferring or reattaching storage, and booting it on the target node."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if the apt-listchanges News screen pauses my Proxmox VE 9.3 upgrade?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "During an interactive upgrade in the Web GUI or terminal, apt-listchanges displays important package behavior changes (such as CVE fixes in rsync) inside a pager. Use the Down Arrow or Spacebar to read through the notes, then press Q to exit the pager so dpkg and apt can finish installing the remaining packages."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does native HA Node Maintenance Mode in Proxmox VE 9.3 help with future updates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Datacenter > HA, selecting a node and clicking Node Maintenance > Enable automatically drains HA-managed VMs and containers off that host and blocks the HA manager from scheduling new workloads onto it until you disable maintenance mode."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- DNS Prefetch & Preconnect for Speed -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" type="image/png" href="../favicon.png">
+
+  <!-- Google Fonts Preconnect & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo-link">
+        TechSimpld<span class="logo-dot"></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="../about.html" class="nav-link">About</a></li>
+        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
+        <li><a href="../resources.html" class="nav-link">Resources</a></li>
+        <li><a href="../tools.html" class="nav-link">Tools</a></li>
+        <li><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          Subscribe
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+
+    <!-- 2-Column Blog Layout -->
+    <div class="blog-container">
+
+      <!-- Main Article Column -->
+      <article class="blog-main">
+
+        <header class="article-header">
+          <div class="badge">Proxmox &amp; Home Lab</div>
+          <h1 class="article-title">Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide</h1>
+
+          <div class="article-meta">
+            <div class="article-meta-item">
+              <div class="author-avatar">TS</div>
+              <span>By <strong>TechSimpld</strong></span>
+            </div>
+            <span>•</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>November 30, 2026</span>
+            </div>
+            <span>•</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>10 Min Read</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Article Content -->
+        <div class="prose">
+          <figure class="article-featured-figure">
+            <img src="../images/proxmox-9-3-zero-downtime-upgrade.jpg"
+              alt="Zero Downtime Proxmox 9.3 3-Node Mini PC Cluster Upgrade"
+              width="1280" height="720" loading="eager" decoding="async">
+            <figcaption class="article-featured-caption">Live rolling upgrade of a 3-node Proxmox VE cluster from 9.2.20 to 9.3.1.</figcaption>
+          </figure>
+
+          <p>
+            Upgrading a single standalone hypervisor is easy: you shut down your guests, run updates, reboot, and move on. Upgrading a live multi-node cluster that hosts your daily DNS, authentication, monitoring, and documentation services feels much riskier. One wrong reboot order or an unverified backup target can drop quorum and freeze every node at once.
+          </p>
+          <p>
+            Instead of running a sterile lab simulation, I upgraded my live 3-node Dell OptiPlex Proxmox cluster (<code>proxmox01</code>, <code>proxmox02</code>, and <code>proxmox03</code>) from Proxmox VE 9.2.20 to <strong>Proxmox VE 9.3.1</strong> in production. Full KVM virtual machines live-migrated with zero dropped pings, LXC containers restarted cleanly in a few seconds, and the cluster never lost quorum. Here is the exact workflow, the commands behind the Web UI buttons, and the two new 9.3 features worth using right away.
+          </p>
+
+          <h2>What Is New in Proxmox VE 9.3 for Home Labs</h2>
+          <p>
+            Before touching a single package, it helps to know what actually ships in the 9.3 release. Rather than forcing a disruptive major-version jump, Proxmox VE 9.3 builds on Debian 13.8 (Trixie) and focuses on operational stability and day-two cluster management:
+          </p>
+          <ul>
+            <li><strong>Debian 13.8 (Trixie) Base:</strong> Brings updated userland tooling, security patches, and refreshed system libraries across every node.</li>
+            <li><strong>Opt-In Linux 7.3 Kernel:</strong> While the default Proxmox 7.0 kernel series (such as <code>proxmox-kernel-7.0.14-31-pve</code>) remains the conservative default, Proxmox VE 9.3 includes an opt-in Linux 7.3 kernel for newer chipsets, NICs, and NVMe controllers.</li>
+            <li><strong>Native HA Node Maintenance Mode in the Web UI:</strong> Previously handled via CLI flags, Datacenter High Availability now exposes a <strong>Node Maintenance</strong> dropdown directly in the GUI to drain guests and block new scheduling.</li>
+            <li><strong>Built-In APT History Panel:</strong> Every node's Updates section now includes a dedicated <strong>History</strong> view that logs every <code>apt-get</code> transaction, duration, package delta, and exit status.</li>
+          </ul>
+
+          <h2>Prerequisites &amp; Pre-Flight Safety Checks</h2>
+          <p>
+            A rolling cluster upgrade only works smoothly if your cluster health, shared storage, and backups are clean before you start. Run these quick checks from any node shell or verify them in the Web UI:
+          </p>
+          <pre><code class="language-bash"># 1. Verify all 3 nodes are online and cluster quorum is healthy
+pvecm status
+
+# 2. Check current Proxmox VE and kernel versions across the node
+pveversion -v
+
+# 3. Verify Ceph or shared storage health (if using Ceph)
+ceph -s
+
+# 4. Confirm root disk free space (ensure at least several GB free for kernel + deb packages)
+df -h /</code></pre>
+          <p>
+            In a 3-node cluster, Corosync requires at least <strong>2 of 3 votes</strong> to maintain quorum. That single rule dictates the entire upgrade order: you must only ever drain, patch, and reboot <strong>one node at a time</strong>, waiting for it to return with a green checkmark before moving to the next host.
+          </p>
+
+          <h2>Step 1: Upgrade and Verify Proxmox Backup Server First</h2>
+          <p>
+            Always patch your <strong>Proxmox Backup Server (PBS)</strong> before touching your hypervisor nodes. There are two practical reasons for this order. First, PBS is your safety net; you want your backup server verified and healthy after last night's snapshot run in case a node upgrade goes sideways. Second, Proxmox VE 9.3 updates <code>proxmox-backup-client</code> (to <code>4.2.14-1</code> in this rollout), so bringing PBS up to the matching 4.2.14 release first avoids client-server version skew.
+          </p>
+
+          <figure class="article-featured-figure">
+            <img src="../images/proxmox-9-3-pbs-updates.jpg"
+              alt="Proxmox Backup Server 4.2.8 Administration Updates panel showing available 4.2.14 packages"
+              width="1280" height="714" loading="lazy" decoding="async">
+            <figcaption class="article-featured-caption">Proxmox Backup Server Administration &gt; Updates showing the jump from 4.2.8 to 4.2.14.</figcaption>
+          </figure>
+
+          <ol>
+            <li>Log into your PBS Web UI (port <code>8007</code>) and confirm your latest nightly backup jobs completed without errors.</li>
+            <li>Navigate to <strong>Administration &gt; Updates</strong> and click <strong>Refresh</strong> to pull the latest package index.</li>
+            <li>Review the pending packages. In my lab, PBS queued an upgrade from <code>4.2.8-1</code> to <code>4.2.14-1</code> along with updated <code>proxmox-kernel-7.0</code> and GRUB packages, requiring just over 1 GB of disk space with 65 GB available.</li>
+            <li>Click <strong>Upgrade</strong>, type <code>y</code>, and press <strong>Enter</strong> in the interactive console window.</li>
+            <li>Once the task finishes, click <strong>Refresh</strong> again to verify the update list is empty, then go to <strong>Server Status</strong> and click <strong>Reboot</strong>.</li>
+          </ol>
+
+          <p>
+            Watch the console until the login prompt returns, reload the PBS Web UI, and confirm the header banner now reports <code>Backup Server 4.2.14</code> with zero pending updates.
+          </p>
+
+          <div class="callout callout-info">
+            <div class="callout-title">Lab Tip: Why I Reboot PBS Even When Not Strictly Forced</div>
+            <p style="margin: 0;">
+              When a PBS update includes a new <code>proxmox-kernel-7.0</code> image or bootloader update, rebooting immediately proves the backup host comes back cleanly on the new kernel before you start migrating workloads across your cluster.
+            </p>
+          </div>
+
+          <h2>Step 2: Drain Each Node Safely Using Bulk Migrate</h2>
+          <p>
+            Because my browser session was connected to <code>proxmox01</code>, I worked backwards through the cluster: <code>proxmox03</code> first, then <code>proxmox02</code>, and finally <code>proxmox01</code> last. Starting with the node you are <em>not</em> logged into prevents your Web UI session from disconnecting mid-way through the first pass.
+          </p>
+
+          <figure class="article-featured-figure">
+            <img src="../images/proxmox-9-3-bulk-migrate.jpg"
+              alt="Proxmox VE Bulk Migrate dialog moving running LXC containers from proxmox03 to proxmox01"
+              width="1280" height="714" loading="lazy" decoding="async">
+            <figcaption class="article-featured-caption">Draining proxmox03 via Bulk Actions &gt; Bulk Migrate to proxmox01 before running node updates.</figcaption>
+          </figure>
+
+          <p>
+            To empty <code>proxmox03</code> cleanly:
+          </p>
+          <ol>
+            <li>Select <code>proxmox03</code> in the left resource tree, then click <strong>Bulk Actions &gt; Bulk Migrate</strong> in the top-right toolbar.</li>
+            <li>Set <strong>Target node</strong> to <code>proxmox01</code> (or another healthy node with enough free RAM).</li>
+            <li>Check <strong>Allow local disk migration</strong> if any guests still hold local-lvm volumes instead of Ceph or shared storage.</li>
+            <li>Select all listed VMs and LXC containers on <code>proxmox03</code> and click <strong>Migrate</strong>.</li>
+          </ol>
+
+          <h3>VMs vs. LXCs: What "Zero Downtime" Really Means</h3>
+          <p>
+            Pay attention to the orange banner inside the Bulk Migrate modal: <em>"Warning: Running CTs will be migrated in Restart Mode."</em> This is an important architectural distinction:
+          </p>
+          <ul>
+            <li><strong>Virtual Machines (KVM):</strong> VMs run their own virtualized kernel and memory space. Proxmox streams dirty memory pages over the network to the target node and cuts over execution with <strong>zero dropped pings</strong>.</li>
+            <li><strong>LXC Containers:</strong> Containers share the host Linux kernel directly, so they cannot live-migrate memory state across two different host kernels. Proxmox gracefully shuts down each container (such as <code>obsidian</code>, <code>authentik</code>, <code>uptime</code>, and <code>codelearn</code>), moves or reattaches the rootfs, and boots it on the target node. In practice, each LXC is offline for only a few seconds.</li>
+          </ul>
+          <p>
+            After the migration jobs complete, click both the <strong>LXC Container</strong> and <strong>Virtual Machine</strong> filters to double-check that zero running guests remain on <code>proxmox03</code>.
+          </p>
+
+          <h2>Step 3: Run the Rolling Node Upgrade to Proxmox VE 9.3</h2>
+          <p>
+            With <code>proxmox03</code> empty, highlight the node in the sidebar, open <strong>Updates</strong>, and click <strong>Refresh</strong>. Once the package database finishes syncing, inspect the list. You should see <code>proxmox-ve</code> moving from <code>9.2.0</code> to <code>9.3.0</code>, alongside core packages like <code>pve-cluster</code> (<code>9.1.17</code>), <code>pve-container</code> (<code>6.1.29</code>), <code>pve-ha-manager</code> (<code>5.2.8</code>), and <code>proxmox-kernel-7.0.14-31-pve</code>.
+          </p>
+
+          <figure class="article-featured-figure">
+            <img src="../images/proxmox-9-3-node-updates.jpg"
+              alt="Proxmox VE node proxmox03 Updates tab showing proxmox-ve upgrading from 9.2.0 to 9.3.0"
+              width="1280" height="714" loading="lazy" decoding="async">
+            <figcaption class="article-featured-caption">The Updates tab on proxmox03 confirming the proxmox-ve 9.2.0 to 9.3.0 package transition.</figcaption>
+          </figure>
+
+          <p>
+            Click <strong>Upgrade</strong> (or run <code>apt update &amp;&amp; apt dist-upgrade</code> in the node shell, never <code>apt upgrade</code> alone, since <code>dist-upgrade</code> is required to resolve new kernel and dependency transitions). Confirm the disk space prompt with <code>y</code> and <strong>Enter</strong>.
+          </p>
+
+          <h3>Handling the <code>apt-listchanges: News</code> Pager</h3>
+          <p>
+            Midway through the upgrade, your console may appear to pause on a black screen titled <code>apt-listchanges: News</code>. This is normal, not a hang. In Proxmox VE 9.3, Debian Trixie security updates surface behavior changes, such as the <code>rsync (3.5.0+ds1-0+deb13u1)</code> update addressing 33 CVEs and changing how symlink paths are followed.
+          </p>
+
+          <figure class="article-featured-figure">
+            <img src="../images/proxmox-9-3-apt-listchanges.jpg"
+              alt="Proxmox console displaying apt-listchanges News for rsync 3.5.0 security update"
+              width="1280" height="714" loading="lazy" decoding="async">
+            <figcaption class="article-featured-caption">When apt-listchanges pauses to show package news, scroll with the Down Arrow and press Q to resume.</figcaption>
+          </figure>
+
+          <p>
+            Use the <strong>Down Arrow</strong> or <strong>Spacebar</strong> to read through the notice, then press <strong>Q</strong> to quit the pager. The upgrade will immediately resume and unpack the remaining packages.
+          </p>
+
+          <h3>Reboot and Repeat for Remaining Nodes</h3>
+          <p>
+            When <code>apt</code> finishes, it prints a reminder that a new kernel was installed and recommends rebooting. Before rebooting, close the upgrade shell, click <strong>Refresh</strong> one more time to verify "No updates available," and then click <strong>Reboot</strong> at the top right of the node view.
+          </p>
+          <p>
+            Wait until <code>proxmox03</code> turns gray, reboots into the new kernel, and returns with a green online icon in the cluster tree. Once <code>proxmox03</code> is back and <code>pvecm status</code> confirms all 3 nodes are voting, repeat the exact same drain, upgrade, and reboot cycle on <code>proxmox02</code>, and finally on <code>proxmox01</code> (migrating workloads onto your already-upgraded 9.3.1 nodes first).
+          </p>
+          <p>
+            After the final node reboots and you refresh the browser, the top-left header updates to <strong>Proxmox Virtual Environment 9.3.1</strong> across the entire cluster.
+          </p>
+
+          <h2>Two Proxmox VE 9.3 Features Worth Using Immediately</h2>
+          <p>
+            Once all three nodes are running 9.3.1, two quality-of-life additions stand out right away in the Web UI.
+          </p>
+
+          <h3>1. Built-In APT History Panel</h3>
+          <p>
+            Under any node's <strong>Updates</strong> section, there is now a dedicated <strong>History</strong> tab. Clicking it displays a searchable, filterable log of every <code>apt-get</code> run on that host, including start time, duration, exact command line, counts of installed or upgraded packages, and status (<code>OK</code>, <code>Failed</code>, or <code>Interrupted</code>).
+          </p>
+
+          <figure class="article-featured-figure">
+            <img src="../images/proxmox-9-3-apt-history.jpg"
+              alt="Proxmox VE 9.3.1 APT History panel showing past apt-get dist-upgrade transactions"
+              width="1280" height="714" loading="lazy" decoding="async">
+            <figcaption class="article-featured-caption">The new APT History view under Node &gt; Updates &gt; History tracks every package transaction and duration.</figcaption>
+          </figure>
+
+          <p>
+            For troubleshooting, this is huge. If a container networking stack or PCIe passthrough driver starts acting up after an update, you no longer have to dig through <code>/var/log/apt/history.log</code> over SSH to see what changed three days ago. Clicking any transaction row opens the full package-by-package diff on the right pane.
+          </p>
+
+          <h3>2. Native HA Node Maintenance Mode</h3>
+          <p>
+            If you run Proxmox High Availability (HA), go to <strong>Datacenter &gt; HA</strong>. At the top of the status bar, next to Arm HA and Disarm HA, you will now see a <strong>Node Maintenance</strong> button with <strong>Enable</strong> and <strong>Disable</strong> options.
+          </p>
+
+          <figure class="article-featured-figure">
+            <img src="../images/proxmox-9-3-ha-maintenance.jpg"
+              alt="Proxmox VE 9.3.1 Datacenter HA panel showing the new Node Maintenance Enable and Disable dropdown"
+              width="1280" height="714" loading="lazy" decoding="async">
+            <figcaption class="article-featured-caption">Datacenter &gt; HA now includes a native Node Maintenance dropdown to drain and lock a host during updates.</figcaption>
+          </figure>
+
+          <p>
+            Enabling maintenance mode on a node tells the HA cluster resource manager (CRM) to migrate HA-managed VMs and containers off that host and prevents the scheduler from placing any new workloads back onto it while you troubleshoot, swap hardware, or run future point-release updates. You can also manage or inspect HA state from the CLI:
+          </p>
+          <pre><code class="language-bash"># Check HA manager status, quorum, LRM states, and active maintenance mode
+ha-manager status
+
+# Enable or disable HA maintenance mode from the CLI if needed
+ha-manager crm-command node-maintenance enable proxmox03
+ha-manager crm-command node-maintenance disable proxmox03</code></pre>
+
+          <h2>Common Upgrade Pitfalls to Avoid</h2>
+          <ul>
+            <li><strong>Running <code>apt upgrade</code> instead of <code>apt dist-upgrade</code>:</strong> Proxmox VE point releases regularly introduce new kernel ABI packages and updated library dependencies. Plain <code>apt upgrade</code> holds back new dependencies and leaves your host in a half-upgraded state. Always use the Web UI <strong>Upgrade</strong> button or <code>apt dist-upgrade</code>.</li>
+            <li><strong>Rebooting two nodes simultaneously:</strong> In a 3-node cluster, taking two nodes offline at once drops quorum to 1 of 3 votes (33%). Your surviving node will refuse cluster writes and HA operations until a second node comes back online.</li>
+            <li><strong>Ignoring <code>apt-listchanges</code> pauses:</strong> If the upgrade console appears frozen on a black text screen, check for the <code>:</code> prompt at the bottom left. Press <code>Q</code> to close the news pager rather than closing the browser tab mid-install.</li>
+            <li><strong>Forgetting non-HA guests:</strong> HA Node Maintenance Mode only moves resources registered under <strong>Datacenter &gt; HA</strong>. If you have standalone test VMs or LXC containers not enrolled in HA, use <strong>Bulk Migrate</strong> or shut them down manually before rebooting the host.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          <h3>Should I switch to the opt-in Linux 7.3 kernel right away?</h3>
+          <p>
+            Only if you have newer hardware (such as recent Intel/AMD CPUs, 2.5GbE/10GbE NICs, or NVMe drives) that lacks driver support in the default 7.0 kernel. For older, well-supported homelab hardware like Dell OptiPlex nodes, sticking with the default <code>proxmox-kernel-7.0</code> series keeps things predictable.
+          </p>
+          <h3>Do I need to rebalance workloads after all three nodes are on 9.3.1?</h3>
+          <p>
+            If you migrated everything onto <code>proxmox01</code> or <code>proxmox02</code> during the upgrade, use <strong>Bulk Migrate</strong> or disable HA maintenance mode (with CRS rebalancing enabled) to spread your containers and VMs back across all three nodes evenly.
+          </p>
+          <h3>Is it safe to upgrade if I use the no-subscription repository?</h3>
+          <p>
+            Yes, just make sure your <code>pve-no-subscription</code> repository is enabled and the enterprise repository is disabled (or properly licensed) under <strong>Node &gt; Updates &gt; Repositories</strong> before clicking Refresh.
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Planning Your Next Cluster Expansion?</div>
+            <p style="margin: 0;">
+              If you are sizing RAM, CPU, and storage overhead for a 3-node Proxmox setup, try the <a href="../tools/proxmox-resource-sizer.html">Proxmox Resource Sizer</a> or read the full <a href="budget-proxmox-home-lab-setup.html">3-Node Budget Proxmox Home Lab Blueprint</a>.
+            </p>
+          </div>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Prefer a Visual Walkthrough?</div>
+            <p style="margin-bottom: 0;">
+              Watch the full live cluster upgrade on YouTube: <a href="https://www.youtube.com/watch?v=gavuddB0PEA" target="_blank" rel="noopener noreferrer">Proxmox VE 9.3 Just Dropped: Zero Downtime Cluster Upgrade</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="author-bio-box">
+          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-content">
+            <h3>Written by TechSimpld</h3>
+            <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
+            <p>
+              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily production vaults.
+            </p>
+            <div class="author-bio-links">
+              <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
+              <a href="../tools.html">Interactive Home Lab Web Tools &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Sidebar Column -->
+      <aside class="blog-sidebar">
+
+        <!-- Widget: About Channel -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">About TechSimpld</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Software and productivity, simplified. We build and share direct, step-by-step guides for homelab enthusiasts and digital creators.
+          </p>
+          <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
+        </div>
+
+        <!-- Widget: Recommended Posts -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">Related Tutorials</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.6;">
+            <li style="margin-bottom: 0.75rem;">
+              <a href="budget-proxmox-home-lab-setup.html" style="color: var(--accent-cyan); text-decoration: none;">• 3-Node Budget Proxmox Cluster Tour</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="container-vs-vm-which-should-you-use.html" style="color: var(--accent-cyan); text-decoration: none;">• Container vs. VM in Proxmox</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="uptime-kuma-server-monitoring-setup.html" style="color: var(--accent-cyan); text-decoration: none;">• Uptime Kuma Server Monitoring</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="dockhand-vs-arcane-vs-komodo-portainer-alternatives.html" style="color: var(--accent-cyan); text-decoration: none;">• Dockhand vs. Arcane vs. Komodo</a>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <a href="../index.html" class="footer-logo">
+          TechSimpld<span class="logo-dot"></span>
+        </a>
+        <p class="footer-desc">
+          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
+          builders.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
+          <li><a href="../resources.html">Resources</a></li>
+          <li><a href="../tools.html">Tools</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact &amp; Legal</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/scripts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-hcl.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+</body>
+
+</html>

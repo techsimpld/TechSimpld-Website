@@ -140,12 +140,12 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 29 tutorials by keyword (e.g. Proxmox, Dockhand, Arcane, Komodo)..." autocomplete="off" aria-label="Search tutorials">
+      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 30 tutorials by keyword (e.g. Proxmox, Dockhand, Arcane, Komodo)..." autocomplete="off" aria-label="Search tutorials">
     </div>
 
     <!-- Category Filter Controls -->
     <div class="category-filters">
-      <button class="filter-btn active" data-filter="all">All Topics (29)</button>
+      <button class="filter-btn active" data-filter="all">All Topics (30)</button>
       <button class="filter-btn" data-filter="obsidian">Obsidian &amp; PKM</button>
       <button class="filter-btn" data-filter="proxmox">Proxmox &amp; Home Lab</button>
       <button class="filter-btn" data-filter="docker">Docker &amp; Containers</button>
@@ -153,6 +153,31 @@
     </div>
 
       <div class="tutorials-grid">
+
+        <!-- Post 30: Proxmox VE 9.3 Zero-Downtime Cluster Upgrade -->
+        <article class="card" data-category="proxmox">
+          <div class="card-image-wrapper">
+            <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
+              <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.jpg" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Guide Preview" loading="lazy" decoding="async">
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-category" style="color: var(--accent-cyan);">Proxmox &amp; Home Lab</span>
+              <span>-</span>
+              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
+            </div>
+            <h3 class="card-title"><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Just Dropped: Zero-Downtime Cluster Upgrade</a></h3>
+            <p class="card-excerpt">
+              Upgrade a live 3-node Dell OptiPlex Proxmox cluster from 9.2.20 to 9.3.1 without dropping quorum. Covers PBS 4.2.14 first, bulk migration, APT History, and native HA Maintenance Mode.
+            </p>
+            <div class="card-footer"
+              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <span class="card-date">November 2026</span>
+              <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html" id="readPostBtn-proxmox-9-3" class="btn btn-outline btn-sm">Read Post</a>
+            </div>
+          </div>
+        </article>
 
         <!-- Post 29: Dockhand vs Arcane vs Komodo -->
         <article class="card" data-category="docker proxmox">
