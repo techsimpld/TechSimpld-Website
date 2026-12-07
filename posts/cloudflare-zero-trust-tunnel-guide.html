@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Learn how to securely access your home lab from anywhere without opening router ports. Complete beginner guide to Cloudflare Zero Trust Tunnels (cloudflared)."
@@ -94,7 +96,7 @@
         "name": "Does Cloudflare allow video streaming (Plex or Jellyfin) over free tunnels?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cloudflare Terms of Service (specifically Section 2.8) restrict using their standard proxy network exclusively for disproportionate non-HTML media delivery such as 4K video streams. While web dashboards and Nextcloud document files are completely permitted, streaming bulk video libraries can trigger automated account warnings. For media streaming, use Tailscale, WireGuard, or Cloudflare Stream."
+          "text": "Cloudflare Terms of Service (specifically Section 2.8) restrict using their standard proxy network exclusively for disproportionate non-HTML media delivery such as 4K video streams. While web dashboards and Nextcloud document files are permitted, streaming bulk video libraries can trigger automated account warnings. For media streaming, use Tailscale, WireGuard, or Cloudflare Stream."
         }
       },
       {
@@ -157,6 +159,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -188,10 +191,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -202,14 +205,14 @@
               </svg>
               <span>August 3, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>12 Min Read</span>
+              <span>11 Min Read</span>
             </div>
           </div>
         </header>
@@ -225,28 +228,28 @@
             <figcaption class="article-featured-caption">Routing external HTTPS traffic securely into a local Proxmox home lab via outbound Cloudflare Zero Trust tunnels.</figcaption>
           </figure>
           <p>
-            You’ve just spent the entire weekend setting up your first home lab services. You finally got Home Assistant humming along perfectly to control your smart lights, you’ve deployed a beautiful Obsidian note vault that syncs flawlessly, and you have a gorgeous, customized self-hosted dashboard tying it all together. Everything works beautifully when you’re sitting at your desk, connected to your secure home Wi-Fi. 
+            You’ve just spent the weekend setting up your first home lab services. Home Assistant is controlling your lights, your Obsidian vault is syncing, and your self-hosted dashboard ties everything together. Everything works when you’re sitting at your desk on home Wi-Fi. 
           </p>
           <p>
-            Then you leave the house to go to work, open your phone to check a note, and reality hits you like a brick wall: you can't access any of it. Your local IP address (like <code>192.168.1.50</code>) means absolutely nothing once you disconnect from your home network and jump onto a public cellular connection.
+            Then you leave the house, open your phone to check a note, and hit a wall: you can't reach any of it. Your local IP address (like <code>192.168.1.50</code>) means nothing once you disconnect from your home Wi-Fi and switch to cellular data.
           </p>
           <p>
             In the past, the standard, ubiquitous tutorial advice on forums and YouTube was remarkably simple: <em>"Just log into your home internet router, go to the firewall settings, and forward port 80 or 443 directly to your server's IP address."</em> 
           </p>
           <p>
-            While port forwarding does technically work, <strong>it is arguably one of the most dangerous, irresponsible things a beginner can do to their home network</strong>. The very second you open a port on your consumer router, automated internet bots, malicious port scanners (like Shodan), and brute-force scripts from across the globe will start hammering your home firewall. Within minutes, they will be testing your exposed services for known vulnerabilities. Furthermore, if your internet service provider (ISP) uses CGNAT (Carrier-Grade NAT, which is incredibly common with Starlink, T-Mobile 5G Home Internet, and many modern fiber providers), traditional port forwarding simply will not work at all because you don't even own a dedicated, public IPv4 address.
+            While port forwarding does technically work, <strong>it is one of the riskiest things you can do to your home network</strong>. The very second you open a port on your consumer router, automated internet bots, malicious port scanners (like Shodan), and brute-force scripts from across the globe will start hammering your home firewall. Within minutes, they will be testing your exposed services for known vulnerabilities. Furthermore, if your internet service provider (ISP) uses CGNAT (Carrier-Grade NAT, which is incredibly common with Starlink, T-Mobile 5G Home Internet, and many modern fiber providers), traditional port forwarding simply will not work at all because you don't even own a dedicated, public IPv4 address.
           </p>
           <p>
-            The modern, secure, enterprise-grade solution to this exact problem is deploying a <strong>Cloudflare Zero Trust Tunnel</strong> (powered by their lightweight <code>cloudflared</code> daemon). In this comprehensive, deep-dive guide, I will explain the complex networking theory behind how these tunnels actually work, clearly outline why they make your home network practically invisible to malicious hackers, and walk through the complete step-by-step setup in under 10 minutes based exactly on how I run my own secure home lab.
+            A cleaner, safer solution is a <strong>Cloudflare Zero Trust Tunnel</strong> (powered by their lightweight <code>cloudflared</code> daemon). In this guide, I will explain the complex networking theory behind how these tunnels actually work, clearly outline why they make your home network practically invisible to malicious hackers, and walk through the complete step-by-step setup in under 10 minutes based exactly on how I run my own secure home lab.
           </p>
 
           <h2>The Architecture: Why Traditional Port Forwarding is Fundamentally Dangerous</h2>
           <p>
-            To truly understand why the Zero Trust architecture is such a massive major improvement for the self-hosting community, we first need to compare how external network connections reach your internal server hardware under both paradigms:
+            To truly understand why the Zero Trust architecture is such a big upgrade for home labs, we first need to compare how external network connections reach your internal server hardware under both paradigms:
           </p>
           <ul>
             <li><strong>Port Forwarding (Inbound Architecture):</strong> When you port forward, you are quite literally punching a permanent hole directly through your router's protective firewall. Anyone on the public internet who knows, guesses, or scans your public IP address can initiate a connection and talk directly to your server hardware sitting in your living room. If the specific software you are hosting (like an outdated version of WordPress or Nextcloud) happens to have a critical, unpatched security vulnerability, an attacker has a direct, unobstructed pathway right into your local home network. From there, they can pivot and infect other devices on your LAN.</li>
-            <li><strong>Cloudflare Tunnel (Outbound-Only Architecture):</strong> Instead of opening ports, you install a tiny, incredibly lightweight background program (<code>cloudflared</code>) on your server. When this program starts up, it initiates a secure, <strong>outbound encrypted connection</strong> out to Cloudflare’s massive global edge network. When you want to visit your app from your phone, you connect to Cloudflare's servers, and Cloudflare passes that traffic down the pre-established tunnel to your server. Because the connection was initiated from the inside out, your home router firewall stays 100% locked down. <strong>There are zero open inbound ports!</strong> To a malicious port scanner on the internet, your house appears completely dark and offline.</li>
+            <li><strong>Cloudflare Tunnel (Outbound-Only Architecture):</strong> Instead of opening ports, you install a lightweight background program (<code>cloudflared</code>) on your server. When it starts, it opens an <strong>outbound encrypted connection</strong> to Cloudflare’s global edge network. When you visit your app from your phone, Cloudflare passes traffic down that pre-established tunnel to your server. Because the connection starts from the inside out, your router firewall stays closed—<strong>zero open inbound ports</strong>, and your home IP stays hidden from port scanners.</li>
           </ul>
 
           <div style="overflow-x: auto; margin: 1.5rem 0;">
@@ -276,8 +279,8 @@
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-color);">
                   <td style="padding: 0.75rem 0.5rem; font-weight: 600;">Works Behind CGNAT / 5G / Starlink</td>
-                  <td style="padding: 0.75rem 0.5rem; color: #ef4444;">Fails completely by design</td>
-                  <td style="padding: 0.75rem 0.5rem; color: #10b981;">Works flawlessly everywhere</td>
+                  <td style="padding: 0.75rem 0.5rem; color: #ef4444;">Blocked by design</td>
+                  <td style="padding: 0.75rem 0.5rem; color: #10b981;">Works over outbound HTTPS</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-color);">
                   <td style="padding: 0.75rem 0.5rem; font-weight: 600;">Pre-Authentication (SSO/OTP/MFA)</td>
@@ -301,7 +304,7 @@
             Before starting the technical configuration, ensure you have these three foundational pieces fully set up:
           </p>
           <ol>
-            <li><strong>A Cloudflare Account:</strong> Create a completely free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">Cloudflare.com</a>. The generous free tier is more than sufficient for 99% of home lab users.</li>
+            <li><strong>A Cloudflare Account:</strong> Create a free account at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">Cloudflare.com</a>. The generous free tier is more than sufficient for 99% of home lab users.</li>
             <li><strong>A Custom Domain Name:</strong> You need to own a domain (e.g., <code>myhomelab.com</code> or <code>techsimpldlab.net</code>) and it must be actively using Cloudflare as its authoritative DNS nameservers. If you don't have one, you can purchase one directly through Cloudflare Registrar or a cheap alternative like Namecheap for around $5–$10 per year. Do not skip this step; tunnels require a valid domain to route traffic.</li>
             <li><strong>A Home Server Environment:</strong> You need a running machine in your house (a Raspberry Pi, an old Dell OptiPlex running Ubuntu, or a Proxmox container) that has Docker and Docker Compose installed and ready to deploy containers.</li>
           </ol>
@@ -320,10 +323,10 @@
 
           <h2>Step 2: Deploying the Connector Daemon on Your Home Server</h2>
           <p>
-            Once you click save, Cloudflare will automatically generate a massively long, highly secure, unique cryptographic token just for this specific tunnel. It will also provide you with copy-and-paste installation commands for various operating systems (Debian/Ubuntu, Windows, macOS, and Docker).
+            Once you click save, Cloudflare generates a long, unique cryptographic token for this tunnel, along with copy-and-paste install commands for Debian/Ubuntu, Windows, macOS, and Docker.
           </p>
           <p>
-            While you could install it directly onto the host OS, I strongly recommend running the daemon cleanly inside a Docker container. Copy your unique tunnel token from the dashboard. On your home server, create a <code>docker-compose.yml</code> file and paste in the following configuration, replacing the placeholder with your actual, massive token string:
+            While you could install it directly on the host OS, I prefer running the daemon inside a Docker container. Copy your tunnel token from the dashboard, create a <code>docker-compose.yml</code> file on your server, and replace the placeholder with your token string:
           </p>
 
           <pre><code class="language-yaml">services:
@@ -406,7 +409,7 @@
 
           <h2>Critical Warning: Cloudflare Terms of Service & Video Streaming</h2>
           <div class="callout callout-warning" style="background: rgba(239, 68, 68, 0.08); border-left: 4px solid #ef4444; padding: 1rem; border-radius: 4px; margin: 1.5rem 0;">
-            <strong>Heads Up on Plex, Jellyfin, and Nextcloud File Syncs:</strong> You must read the fine print. Cloudflare’s free tier terms of service strictly prohibit streaming disproportionately large amounts of non-HTML media (like streaming 4K movies through Plex or Jellyfin, or running massive, multi-gigabyte Nextcloud backup syncs) directly through their CDN caching proxies. If you violate this, Cloudflare will detect the massive bandwidth spike and permanently ban your domain and account. Use Cloudflare Tunnels strictly for lightweight web apps, Home Assistant APIs, dashboards, and text-based note vaults. If you need to stream heavy 4K video remotely from your server to your iPad at an airport, you must set up a direct VPN solution like Tailscale or WireGuard instead!
+            <strong>Heads Up on Plex, Jellyfin, and Nextcloud File Syncs:</strong> Read the fine print. Cloudflare’s free tier terms of service restrict streaming disproportionately large amounts of non-HTML media (like 4K movies through Plex or Jellyfin, or multi-gigabyte Nextcloud syncs) through their CDN caching proxies. If you violate this, Cloudflare can flag the bandwidth spike and suspend your domain. Use Cloudflare Tunnels for lightweight web apps, Home Assistant APIs, dashboards, and note vaults. If you need to stream 4K video remotely, use a direct VPN like Tailscale or WireGuard instead.
           </div>
 
           <!-- FAQ Accordion Section -->
@@ -415,7 +418,7 @@
             <details class="faq-item">
               <summary class="faq-question">Does Cloudflare allow video streaming (Plex or Jellyfin) over free tunnels?</summary>
               <div class="faq-answer">
-                Cloudflare Terms of Service (specifically Section 2.8) restrict using their standard proxy network exclusively for disproportionate non-HTML media delivery such as 4K video streams. While web dashboards and Nextcloud document files are completely permitted, streaming bulk video libraries can trigger automated account warnings. For media streaming, use Tailscale, WireGuard, or Cloudflare Stream.
+                Cloudflare Terms of Service (specifically Section 2.8) restrict using their standard proxy network exclusively for disproportionate non-HTML media delivery such as 4K video streams. While web dashboards and Nextcloud document files are permitted, streaming bulk video libraries can trigger automated account warnings. For media streaming, use Tailscale, WireGuard, or Cloudflare Stream.
               </div>
             </details>
             <details class="faq-item">
@@ -434,10 +437,10 @@
 
           <h2>Summary: Bringing Enterprise Security to the Home Lab</h2>
           <p>
-            Setting up a Cloudflare Zero Trust Tunnel is, without a doubt, the cleanest, safest, and most professional way for rookie home lab builders to securely access their self-hosted projects while on the go. By completely eliminating the need for port forwarding, you instantly protect yourself from automated port scans, bypass frustrating ISP CGNAT restrictions, get free automated SSL certificates, and protect your home network with world-class DDoS mitigation and zero-trust identity authentication.
+            Setting up a Cloudflare Zero Trust Tunnel is the cleanest and safest way for home lab builders to reach their self-hosted projects on the go. By eliminating port forwarding, you avoid automated port scans, bypass ISP CGNAT restrictions, get automated SSL certificates, and put zero-trust identity authentication in front of your lab.
           </p>
           <p>
-            Want to learn more about securely containerizing the apps you just exposed to the internet? Read my comprehensive technical deep dive on <a href="docker-vs-podman.html">Understanding Docker vs. Podman architectures</a>, and then follow my step-by-step guide on <a href="obsidian-in-web-browser-docker.html">Running an Obsidian Note Vault Directly in Any Web Browser</a>.
+            Want to learn more about securely containerizing the apps you just exposed to the internet? Read my guide on <a href="docker-vs-podman.html">Understanding Docker vs. Podman architectures</a>, and then follow my step-by-step guide on <a href="obsidian-in-web-browser-docker.html">Running an Obsidian Note Vault Directly in Any Web Browser</a>.
           </p>
 
           <div class="callout callout-info" style="margin: 2rem 0;">
@@ -449,12 +452,12 @@
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -472,7 +475,7 @@
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for homelab enthusiasts and digital creators.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -491,7 +494,7 @@
               <a href="docker-vs-podman.html" style="color: var(--accent-cyan); text-decoration: none;">• Docker vs. Podman: Home Lab Guide</a>
             </li>
             <li style="margin-bottom: 0.75rem;">
-              <a href="pihole-smart-blocking-custom-lists.html" style="color: var(--accent-cyan); text-decoration: none;">• Pi-hole Smart Blocking Lists</a>
+              <a href="nextcloud-proxmox-cloudflare-tunnel-setup.html" style="color: var(--accent-cyan); text-decoration: none;">• Nextcloud on Proxmox + Cloudflare Tunnel</a>
             </li>
           </ul>
         </div>
@@ -520,6 +523,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

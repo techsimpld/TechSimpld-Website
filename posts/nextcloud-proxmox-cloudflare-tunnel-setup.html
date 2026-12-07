@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Replace Google Drive with Nextcloud All-in-One on a Proxmox Ubuntu LXC. Route traffic securely through Cloudflare Tunnels with zero port forwarding and full data ownership."
@@ -123,6 +125,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -153,10 +156,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -167,7 +170,7 @@
               </svg>
               <span>September 15, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -237,10 +240,10 @@ flowchart TD
           </p>
 
           <p>
-            <strong>Nextcloud AIO (All-in-One)</strong> completely changes this dynamic:
+            <strong>Nextcloud AIO (All-in-One)</strong> simplifies this:
           </p>
           <ul>
-            <li><strong>Automated Stack:</strong> AIO packages Nextcloud, PostgreSQL, Redis, Apache, and optional tools (Collabora Office, Talk, ClamAV antivirus, and Imaginary for blazing-fast photo thumbnails) into clean, auto-updating Docker containers.</li>
+            <li><strong>Automated Stack:</strong> AIO packages Nextcloud, PostgreSQL, Redis, Apache, and optional tools (Collabora Office, Talk, ClamAV antivirus, and Imaginary for fast photo thumbnails) into clean, auto-updating Docker containers.</li>
             <li><strong>One-Click Backups:</strong> It includes built-in BorgBackup integration right out of the box.</li>
             <li><strong>LXC Efficiency:</strong> By running Docker inside an unprivileged Proxmox LXC container instead of a full virtual machine, you skip the heavy VM virtualization overhead. Your LXC shares the host Linux kernel and sips minimal CPU and RAM.</li>
           </ul>
@@ -254,7 +257,7 @@ flowchart TD
             <li>In Proxmox VE, create a new <strong>Ubuntu 22.04 or 24.04</strong> container (unprivileged).</li>
             <li>Allocate at least <strong>2 to 4 CPU cores</strong> and <strong>4 GB of RAM</strong> (Nextcloud performs much better with plenty of memory for Redis caching).</li>
             <li>Allocate your root disk size (e.g., 20 GB for the OS).</li>
-            <li><strong>Crucial Setting:</strong> Before booting the container, go to <strong>Options</strong> &rarr; <strong>Features</strong>, check both <strong>Nesting</strong> and <strong>keyctl</strong>, and click OK. (Alternatively, add <code>features: nesting=1,keyctl=1</code> to <code>/etc/pve/lxc/&lt;ID&gt;.conf</code>).</li>
+            <li><strong>Required Setting:</strong> Before booting the container, go to <strong>Options</strong> &rarr; <strong>Features</strong>, check both <strong>Nesting</strong> and <strong>keyctl</strong>, and click OK. (Alternatively, add <code>features: nesting=1,keyctl=1</code> to <code>/etc/pve/lxc/&lt;ID&gt;.conf</code>).</li>
             <li>Start the LXC container and log in as <code>root</code>.</li>
           </ol>
 
@@ -461,12 +464,12 @@ curl -I -k http://127.0.0.1:11000</code></pre>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -482,7 +485,7 @@ curl -I -k http://127.0.0.1:11000</code></pre>
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software, home labs, and self-hosted tools simplified. Direct, step-by-step guides with zero fluff.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -517,6 +520,7 @@ curl -I -k http://127.0.0.1:11000</code></pre>
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

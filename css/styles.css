@@ -24,6 +24,7 @@
   --text-muted: #94a3b8;
   
   --accent-purple: #8b5cf6;
+  --accent-purple-text: #a78bfa;
   --accent-purple-hover: #7c3aed;
   --accent-cyan: #06b6d4;
   --accent-cyan-hover: #0891b2;
@@ -960,6 +961,30 @@ img {
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-inset);
+}
+
+.prose th,
+.prose td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose thead th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 .prose blockquote p {
   margin-bottom: 0;
   color: var(--text-primary);
@@ -1594,73 +1619,6 @@ img {
 
   .ad-slot {
     min-height: 230px;
-  }
-}
-
-/* Cookie Consent Banner (Google Consent Mode v2) */
-.cookie-banner {
-  position: fixed;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%) translateY(150%);
-  width: min(94%, 860px);
-  background: rgba(27, 31, 46, 0.96);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1.5rem;
-  box-shadow: var(--neu-extrude-lg);
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.35s ease;
-}
-
-.cookie-banner.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.cookie-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.cookie-text {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.cookie-text strong {
-  color: var(--text-primary);
-}
-
-.cookie-buttons {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-  .cookie-banner {
-    bottom: 0.75rem;
-    padding: 1rem 1.15rem;
-  }
-
-  .cookie-content {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-  }
-
-  .cookie-buttons {
-    justify-content: flex-end;
   }
 }
 

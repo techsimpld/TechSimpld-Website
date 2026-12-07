@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Tour a resilient, high-performance 3-node Proxmox home lab cluster built from cheap used Dell OptiPlex desktops. Learn about Ceph storage, VLANs, LXC containers, and PBS backups."
@@ -157,6 +159,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -188,10 +191,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -202,14 +205,14 @@
               </svg>
               <span>July 15, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>11 Min Read</span>
+              <span>12 Min Read</span>
             </div>
           </div>
         </header>
@@ -225,13 +228,13 @@
             <figcaption class="article-featured-caption">Our 3-node Proxmox VE high-availability cluster with VLAN segmentation and Ceph distributed storage.</figcaption>
           </figure>
           <p>
-            When the average person pictures a "home lab," their mind immediately goes to the extremes. They imagine a massive, industrial 42U server rack dominating a basement, filled with aging enterprise gear, jet-engine fans screaming at 80 decibels, and a monthly electricity bill that rivals the power consumption of a small manufacturing facility. They think of complex, fragile setups that require constant babysitting.
+            When the average person pictures a "home lab," their mind immediately goes to the extremes. They imagine an industrial 42U server rack dominating a basement, filled with aging enterprise gear, jet-engine fans screaming at 80 decibels, and a monthly electricity bill that rivals the power consumption of a small manufacturing facility. They think of complex, fragile setups that require constant babysitting.
           </p>
           <p>
-            Here is the honest, practical reality that most YouTubers won't tell you: <strong>you absolutely do not need massive, power-hungry enterprise rack servers to build a highly resilient, high-availability, enterprise-grade self-hosted environment</strong>. In fact, for the vast majority of hobby developers, home lab beginners, and general self-hosters, buying a used 2U rack server is a massive, expensive trap. They routinely draw 250 to 300+ watts of power while just sitting idle doing absolutely nothing, they generate massive amounts of waste heat that requires dedicated cooling, and they take up an absurd amount of physical space in your home.
+            Here is the practical reality that most YouTubers won't tell you: <strong>you do not need loud, power-hungry enterprise rack servers to build a reliable, high-availability home lab</strong>. For most hobby developers and self-hosters, buying a used 2U rack server is an expensive trap. They routinely draw 250 to 300+ watts while sitting idle, dump heat into the room, and take up far too much space.
           </p>
           <p>
-            In this comprehensive architecture tour, I am going to break down every single aspect of my personal <strong>3-node Proxmox VE cluster</strong>. Built entirely from cheap, refurbished Dell OptiPlex small-form-factor desktops that I picked up on eBay, this entire cluster setup cost significantly less than a single mid-range gaming graphics card. It runs whisper quiet on the corner of my office desk, and the entire 3-node stack pulls less than 45 watts total at idle. It is the perfect balance of power, efficiency, and budget.
+            In this architecture walkthrough, I break down every piece of my personal <strong>3-node Proxmox VE cluster</strong>. Built entirely from cheap, refurbished Dell OptiPlex small-form-factor desktops that I picked up on eBay, this entire cluster setup cost significantly less than a single mid-range gaming graphics card. It runs whisper quiet on the corner of my office desk, and the entire 3-node stack pulls less than 45 watts total at idle. It is the perfect balance of power, efficiency, and budget.
           </p>
           <p>
             Let's walk step-by-step through the specific hardware choices, the network segmentation required to make it run smoothly over a managed switch, the magic of Ceph hyper-converged storage, the incredible density of Linux Containers (LXCs), and how I handle automated nightly disaster recovery with Proxmox Backup Server (PBS).
@@ -242,8 +245,8 @@
             The physical foundation of my budget high-availability cluster consists of exactly three refurbished <strong>Dell OptiPlex 9020</strong> small-form-factor (SFF) or micro units. When beginners start out, they often ask: why choose boring, off-lease corporate office PCs over custom-built mini PCs or clusters of Raspberry Pis?
           </p>
           <ul>
-            <li><strong>Unbeatable Price-to-Performance Value:</strong> Massive corporations and enterprise businesses dump literally thousands of these exact machines onto eBay and to local liquidators every single month when their leases expire. Because the market is completely flooded, you can routinely find them fully assembled for $60 to $90 each, including a capable 4-core / 8-thread <strong>Intel Core i7-4770 @ 3.40 GHz</strong> (or Core i5) processor.</li>
-            <li><strong>Flawless x86 Compatibility:</strong> This is a massive point of failure for Pi clusters. Unlike ARM-based boards (like the popular Raspberry Pi series), these Dell OptiPlex machines utilize standard x86 Intel CPUs. This means they can natively run every single Docker container, Virtual Machine image, and Linux distribution ever created without you having to hunt down obscure, unsupported ARM64 forks or deal with software emulation layers. It just works.</li>
+            <li><strong>Unbeatable Price-to-Performance Value:</strong> Large companies cycle out thousands of these exact machines onto eBay and to local liquidators every single month when their leases expire. Because the market is completely flooded, you can routinely find them fully assembled for $60 to $90 each, including a capable 4-core / 8-thread <strong>Intel Core i7-4770 @ 3.40 GHz</strong> (or Core i5) processor.</li>
+            <li><strong>Standard x86 Compatibility:</strong> This is a common snag for Pi clusters. Unlike ARM-based boards (like the popular Raspberry Pi series), these Dell OptiPlex machines utilize standard x86 Intel CPUs. This means they can natively run every single Docker container, Virtual Machine image, and Linux distribution ever created without you having to hunt down obscure, unsupported ARM64 forks or deal with software emulation layers. It just works.</li>
             <li><strong>Enterprise-Grade Expandability:</strong> Despite their compact footprint, these machines are remarkably modular. They feature standard SATA drive bays for SSDs, PCIe slots for secondary 1GbE NICs, and four DIMM slots that allow you to cheaply scale each node to <strong>32GB of DDR3 RAM</strong> (giving our 3-node cluster 96GB of total memory).</li>
             <li><strong>Ultra-Low Power Draw & Silence:</strong> With a modern SSD installed and the CPU stepping down during idle periods, the idle power draw is typically around 12 to 15 watts per machine. This means the entire, fully operational 3-node cluster consumes less electricity than a single traditional incandescent light bulb. They are also virtually silent, making them perfectly acceptable for an apartment or an office desk.</li>
           </ul>
@@ -293,7 +296,7 @@ flowchart TB
             The single most common, catastrophic mistake that beginners make when building a Proxmox environment is buying exactly two mini PCs, hooking them together, and trying to create a "High Availability" cluster. 
           </p>
           <p>
-            In Proxmox VE (and in almost all enterprise clustering systems, from Kubernetes to VMware), clusters rely absolutely on the concept of <strong>Quorum</strong> to make critical decisions. Quorum is essentially a simple mathematical voting system: a cluster considers itself "healthy" and allowed to operate only if strictly more than 50% of the participating nodes are online, communicating, and agree on the state of the system. This is known in computer science as the <code>2n + 1</code> rule.
+            In Proxmox VE (and in almost all enterprise clustering systems, from Kubernetes to VMware), clusters rely strictly on of <strong>Quorum</strong> to make critical decisions. Quorum is essentially a simple mathematical voting system: a cluster considers itself "healthy" and allowed to operate only if strictly more than 50% of the participating nodes are online, communicating, and agree on the state of the system. This is known in computer science as the <code>2n + 1</code> rule.
           </p>
           <p>
             If you have a cluster of exactly 2 nodes, and someone trips over a network cable unplugging Node 1, each node suddenly thinks the other node is dead. Because neither node can establish more than 50% of the vote (since each holds exactly 50%), the entire cluster enters a dangerous "split-brain" state. To prevent catastrophic data corruption, Proxmox will instantly freeze and lock down all virtual machines and storage operations across both nodes. Your "High Availability" setup just caused a complete network outage.
@@ -304,7 +307,7 @@ flowchart TB
 
           <h2>3. Network Segmentation & VLANs: Keeping Traffic Clean and Fast</h2>
           <p>
-            When you build a cluster that syncs storage across the network, you generate a massive amount of "east-west" background traffic. To prevent this heavy storage sync traffic from choking out your regular home internet and causing Netflix to buffer, I connect all three nodes through an inexpensive <strong>8-Port Managed Smart Switch</strong>. I have segmented this switch into three distinct, highly isolated Virtual LANs (VLANs):
+            When you build a cluster that syncs storage across the network, you generate heavy "east-west" background traffic. To prevent this heavy storage sync traffic from choking out your regular home internet and causing Netflix to buffer, I connect all three nodes through an inexpensive <strong>8-Port Managed Smart Switch</strong>. I have segmented this switch into three distinct, highly isolated Virtual LANs (VLANs):
           </p>
           <ul>
             <li><strong>VLAN 0 (Personal Home Network):</strong> The default, untagged native network for all personal everyday devices in the house, family laptops, smartphones, IoT lightbulbs, streaming boxes, and smart TVs. This traffic has no idea the lab exists.</li>
@@ -351,10 +354,10 @@ iface enp1s0 inet static
 
           <h2>4. Storage Architecture: Hyper-Converged Redundancy with Ceph</h2>
           <p>
-            Traditional, old-school home labs almost always rely on a massive, centralized Network Attached Storage (NAS) box running TrueNAS or a proprietary Synology unit. The catastrophic risk with this architecture? If your single NAS crashes, loses power, or its motherboard fries, every single compute server in your rack instantly loses access to its hard drives, bringing down your entire network simultaneously. It is a massive single point of failure.
+            Traditional home labs often rely on a centralized Network Attached Storage (NAS) box running TrueNAS or a Synology unit. The catch with that design is that if your single NAS crashes or loses power, every compute node loses access to its storage at once, creating a single point of failure.
           </p>
           <p>
-            With a 3-node Proxmox VE setup, you can completely eliminate the NAS by utilizing <strong>Ceph</strong>. Ceph allows you to create true hyper-converged storage. This technology takes the individual internal SSDs physically installed inside all three Dell OptiPlex machines, stripes them together over the network (VLAN 200), and presents them to Proxmox as a single, unified, highly redundant storage pool. When a VM writes data, Ceph instantly copies that data block to the SSDs of the other two nodes. If an entire Dell OptiPlex computer suddenly catches fire and dies, the virtual disk image is already fully replicated and waiting on the other two surviving nodes. Proxmox detects the failure and can automatically spin the workload back up on the surviving hardware in a matter of seconds. It is enterprise magic, running on cheap hardware.
+            With a 3-node Proxmox VE setup, you can eliminate the standalone NAS by utilizing <strong>Ceph</strong>. Ceph allows you to create true hyper-converged storage. This technology takes the individual internal SSDs physically installed inside all three Dell OptiPlex machines, stripes them together over the network (VLAN 200), and presents them to Proxmox as a single, unified, highly redundant storage pool. When a VM writes data, Ceph instantly copies that data block to the SSDs of the other two nodes. If an entire Dell OptiPlex computer suddenly catches fire and dies, the virtual disk image is already fully replicated and waiting on the other two surviving nodes. Proxmox detects the failure and can automatically spin the workload back up on the surviving hardware in a matter of seconds. It is enterprise magic, running on cheap hardware.
           </p>
 
           <h3>Essential CLI Commands for Cluster Health & Ceph Status</h3>
@@ -378,13 +381,13 @@ ceph -w</code></pre>
             When you are running a lab on older or budget hardware, RAM is by far your most precious, finite resource. You will run out of RAM long before you run out of CPU cycles.
           </p>
           <p>
-            A full, traditional <strong>Virtual Machine (VM)</strong> is incredibly heavy. It must fully emulate an entire virtual hardware motherboard, CPU architecture, BIOS, and boot an entirely dedicated, separate operating system kernel. A simple, basic Ubuntu Server VM running nothing but Pi-hole will happily consume 1GB to 2GB of RAM just sitting idle, doing absolutely nothing.
+            A full, traditional <strong>Virtual Machine (VM)</strong> carries real overhead because it emulates virtual motherboard hardware, BIOS, and boots its own separate OS kernel. Even a basic Ubuntu Server VM will easily consume 1GB to 2GB of RAM just sitting idle.
           </p>
           <p>
             <strong>Linux Containers (LXCs)</strong>, which are natively supported in Proxmox, represent a radically different approach. They share the existing host Linux kernel directly, bypassing hardware emulation entirely, while still providing completely isolated root environments for your applications. Because they don't have to boot their own kernel, an LXC container running Pi-hole or an Nginx web server will often use as little as <strong>35MB to 60MB of RAM</strong> total!
           </p>
           <p>
-            By intentionally converting 80% of my typical homelab services (like DNS, reverse proxies, and dashboards) into lightweight LXC containers rather than heavy VMs, my 96GB DDR3 cluster (32GB per node) can easily and smoothly run 25+ simultaneous, highly isolated services with gigabytes of RAM left to spare. For a detailed breakdown of performance metrics and resource allocation, read my side-by-side comparison on <a href="container-vs-vm-which-should-you-use.html">Container vs. VM: Which Should You Use in Proxmox?</a>, and see my step-by-step <a href="pihole-installation-guide.html">Pi-hole Proxmox LXC Deployment Guide</a>.
+            By running 80% of my homelab services (like reverse proxies, monitoring, and dashboards) inside lightweight LXC containers rather than full VMs, my 96GB DDR3 cluster (32GB per node) runs 25+ isolated services with plenty of RAM to spare. For a breakdown of performance metrics and resource allocation, read my side-by-side comparison on <a href="container-vs-vm-which-should-you-use.html">Container vs. VM: Which Should You Use in Proxmox?</a>, and see my <a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Zero-Downtime Cluster Upgrade Guide</a>.
           </p>
 
           <figure class="article-featured-figure">
@@ -400,7 +403,7 @@ ceph -w</code></pre>
             The greatest, most liberating benefit of having a home lab is having a safe sandbox where you can learn by breaking things without fear. But that freedom only truly exists if you know you can reliably restore a broken, unbootable container back to a working state in under 30 seconds.
           </p>
           <p>
-            To achieve this, I run a dedicated instance of <strong>Proxmox Backup Server (PBS)</strong> targeting an external USB hard drive or a secondary, cheap backup target. PBS is a phenomenal piece of software that utilizes advanced, block-level deduplication and rapid incremental backups. Every single night at 3:00 AM, Proxmox automatically pauses, snapshots every single container and VM, and sends the data to PBS. Because PBS only copies the newly changed data blocks (rather than the entire 10GB disk image every night), my nightly backup routine for over 25 containers routinely completes successfully in under two minutes total. I can restore a fully working snapshot from three days ago with two clicks.
+            To achieve this, I run a dedicated instance of <strong>Proxmox Backup Server (PBS)</strong> targeting an external USB hard drive or a secondary backup host. PBS handles block-level deduplication and fast incremental backups. Every single night at 3:00 AM, Proxmox automatically pauses, snapshots every single container and VM, and sends the data to PBS. Because PBS only copies the newly changed data blocks (rather than the entire 10GB disk image every night), my nightly backup routine for over 25 containers routinely completes successfully in under two minutes total. I can restore a fully working snapshot from three days ago with two clicks.
           </p>
 
           <figure class="article-featured-figure">
@@ -413,11 +416,11 @@ ceph -w</code></pre>
 
           <h2>Troubleshooting & Common Architectural Pitfalls</h2>
           <p>
-            If you are feeling inspired and are building your own cluster this weekend, watch out for these incredibly common gotchas:
+            If you are feeling inspired and are building your own cluster this weekend, watch out for these common gotchas:
           </p>
           <ul>
             <li><strong>Ceph Network Contention on 1GbE:</strong> Ceph generates continuous east-west replication traffic. If you run Ceph storage sync over the same single 1GbE interface that handles your management GUI and VM traffic, latency spikes will occur during cluster rebalancing after a node reboot. On 1GbE hardware, always isolate Ceph replication onto a dedicated VLAN (such as VLAN 200) or secondary 1GbE PCIe NIC so block replication never contends with regular LAN traffic.</li>
-            <li><strong>Catastrophic Quorum Loss:</strong> Never, under any circumstances, shut down two nodes at the exact same time for maintenance! If you do, your cluster drops from 3 online nodes to 1. One node only represents 33% of the vote. You will instantly lose quorum, and your entire cluster will freeze, locking you out of modifying any VMs until a second node is powered back on and rejoins the cluster. Always patch and reboot nodes sequentially, one at a time.</li>
+            <li><strong>Cluster Quorum Loss:</strong> Never, under any circumstances, shut down two nodes at the exact same time for maintenance! If you do, your cluster drops from 3 online nodes to 1. One node only represents 33% of the vote. You will instantly lose quorum, and your entire cluster will freeze, locking you out of modifying any VMs until a second node is powered back on and rejoins the cluster. Always patch and reboot nodes sequentially, one at a time.</li>
           </ul>
 
           <!-- FAQ Accordion Section -->
@@ -448,7 +451,7 @@ ceph -w</code></pre>
             The core takeaway here is clear: you do not need an enterprise budget, a rack server, or a dedicated data center cooling unit to learn enterprise-grade virtualization, advanced networking, and high-availability architecture. Three cheap, refurbished Dell OptiPlex desktops, an inexpensive gigabit managed switch, and the free, open-source power of Proxmox VE will give you a highly resilient, quiet, and power-efficient playground. This exact setup will teach you significantly more about modern IT infrastructure, clustering, and disaster recovery than any textbook or cloud simulator ever could.
           </p>
           <p>
-            Ready to deploy your first real service into your new cluster? Check out my comprehensive guides on <a href="docker-vs-podman.html">Understanding Docker vs. Podman</a> and <a href="cloudflare-zero-trust-tunnel-guide.html">Setting Up Secure Cloudflare Zero Trust Tunnels</a>.
+            Ready to deploy your first real service into your new cluster? Check out my guides on <a href="docker-vs-podman.html">Understanding Docker vs. Podman</a> and <a href="cloudflare-zero-trust-tunnel-guide.html">Setting Up Secure Cloudflare Zero Trust Tunnels</a>.
           </p>
 
           <div class="callout callout-info" style="margin: 2rem 0;">
@@ -460,12 +463,12 @@ ceph -w</code></pre>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -483,7 +486,7 @@ ceph -w</code></pre>
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for homelab enthusiasts and digital creators.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -493,7 +496,7 @@ ceph -w</code></pre>
           <h4 class="widget-title">Related Tutorials</h4>
           <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.6;">
             <li style="margin-bottom: 0.75rem;">
-              <a href="pihole-installation-guide.html" style="color: var(--accent-cyan); text-decoration: none;">• Deploy Pi-hole on Proxmox LXC</a>
+              <a href="proxmox-9-3-zero-downtime-cluster-upgrade.html" style="color: var(--accent-cyan); text-decoration: none;">• Proxmox VE 9.3 Cluster Upgrade Guide</a>
             </li>
             <li style="margin-bottom: 0.75rem;">
               <a href="cloudflare-zero-trust-tunnel-guide.html" style="color: var(--accent-cyan); text-decoration: none;">• Cloudflare Zero Trust Remote Access</a>
@@ -531,6 +534,7 @@ ceph -w</code></pre>
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

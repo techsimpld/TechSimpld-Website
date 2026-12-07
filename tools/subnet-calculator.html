@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -19,10 +20,6 @@
     gtag('js', new Date());
     gtag('config', 'G-1KFGHVDB66');
   </script>
-
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
-    crossorigin="anonymous"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,7 +62,8 @@
     },
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"]
     },
@@ -292,15 +290,15 @@
           <span class="tool-related-title">Cloudflare Zero Trust Tunnel Guide</span>
           <span class="tool-related-desc">Expose internal lab services safely without opening firewall ports.</span>
         </a>
-        <a href="../posts/pihole-installation-guide.html" class="tool-related-card">
-          <span class="tool-related-tag">Local DNS</span>
-          <span class="tool-related-title">Pi-hole Installation Guide</span>
-          <span class="tool-related-desc">Assign static IPs and configure network-wide DNS filtering.</span>
+        <a href="../posts/budget-proxmox-home-lab-setup.html" class="tool-related-card">
+          <span class="tool-related-tag">Cluster Architecture</span>
+          <span class="tool-related-title">3-Node Budget Proxmox Home Lab</span>
+          <span class="tool-related-desc">Design VLAN-segmented Ceph storage and quorum networks across cluster nodes.</span>
         </a>
-        <a href="../posts/adguard-home-1-0-beta-setup-guide.html" class="tool-related-card">
-          <span class="tool-related-tag">DNS Filtering</span>
-          <span class="tool-related-title">AdGuard Home Setup Guide</span>
-          <span class="tool-related-desc">Deploy encrypted DNS and per-client blocking rules on your LAN.</span>
+        <a href="../posts/nextcloud-proxmox-cloudflare-tunnel-setup.html" class="tool-related-card">
+          <span class="tool-related-tag">Self-Hosted Cloud</span>
+          <span class="tool-related-title">Nextcloud on Proxmox + Cloudflare Tunnel</span>
+          <span class="tool-related-desc">Isolate internal services on a lab VLAN with zero open inbound router ports.</span>
         </a>
         <a href="../posts/uptime-kuma-server-monitoring-setup.html" class="tool-related-card">
           <span class="tool-related-tag">Monitoring</span>
@@ -337,6 +335,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

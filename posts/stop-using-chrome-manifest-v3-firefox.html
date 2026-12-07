@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -20,17 +21,13 @@
     gtag('config', 'G-1KFGHVDB66');
   </script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
-    crossorigin="anonymous"></script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Honest Truth: Why You Should Stop Using Chrome (Manifest V3 vs. Firefox) | TechSimpld</title>
   <meta name="description"
     content="Did Google Manifest V3 kill ad blocking on Chrome? We break down webRequest vs. declarativeNetRequest, the 2024 to 2026 phase-out timeline, live uBlock Origin vs. uBlock Origin Lite tests, and whether switching to Firefox is worth it.">
   <link rel="canonical" href="https://techsimpld.com/posts/stop-using-chrome-manifest-v3-firefox.html">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, follow">
 
   <!-- Open Graph / SEO -->
   <meta property="og:locale" content="en_US">
@@ -64,7 +61,8 @@
     "dateModified": "2026-11-21T08:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "jobTitle": "MCSA Certified Systems Engineer",
       "url": "https://techsimpld.com/about.html",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -75,7 +73,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Technical breakdown of Google's Manifest V3 transition, live uBlock Origin vs. uBlock Origin Lite test results, Chromium alternatives like Brave, and how to switch to Firefox."
@@ -193,8 +191,8 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
             <span>&bull;</span>
             <div class="article-meta-item">
@@ -481,12 +479,12 @@
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -502,7 +500,7 @@
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software, home labs, and self-hosted tools simplified. Direct, step-by-step guides with zero fluff.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -539,6 +537,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

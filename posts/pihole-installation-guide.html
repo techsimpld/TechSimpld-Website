@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -20,17 +21,13 @@
     gtag('config', 'G-1KFGHVDB66');
   </script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
-    crossorigin="anonymous"></script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stop Network Ads: Deploy Pi-hole on Proxmox LXC | TechSimpld</title>
   <meta name="description"
     content="Deploy Pi-hole inside a lightweight Linux Container (LXC) on Proxmox VE. Block ads network-wide, improve page load speeds, and secure your home lab.">
   <link rel="canonical" href="https://techsimpld.com/posts/pihole-installation-guide.html">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, follow">
 
   <!-- Open Graph / SEO -->
   <meta property="og:locale" content="en_US">
@@ -65,7 +62,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +74,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Deploy Pi-hole inside a lightweight Linux Container on Proxmox to block ads network-wide."
@@ -123,6 +121,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -154,10 +153,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -168,14 +167,14 @@
               </svg>
               <span>June 12, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>5 Min Read</span>
+              <span>7 Min Read</span>
             </div>
           </div>
         </header>
@@ -231,9 +230,9 @@
 
           <h2>Step 2: Executing the Helper Deployment Script</h2>
           <p>
-            We are going to be using the highly trusted and widely recommended Pi-hole deployment script created by the developer <em>tteck</em>. This script has been audited by the community and is entirely safe. Paste this exact command directly into your Proxmox shell and confidently hit Enter:
+            We are going to use the community-maintained Pi-hole LXC deployment script from <strong>Proxmox VE Helper-Scripts</strong> (the active community continuation of tteck's original repository). Paste this command into your Proxmox node shell and press Enter:
           </p>
-          <pre><code class="language-bash">bash -c "$(wget -qLO - https://github.com/tteck/Proxmox/raw/main/ct/pihole.sh)"</code></pre>
+          <pre><code class="language-bash">bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/pihole.sh)"</code></pre>
           <p>
             An interactive, text-based wizard will immediately prompt you. Answer "Yes" to confirm you want to create the LXC, and answer "Yes" to use the Default Settings (allocating 1 CPU Core and 512MB RAM is absolutely perfect for a home network). The script will take over completely. It will automatically download the lightweight Debian OS template, build the container architecture, assign resources, and fully install the Pi-hole software framework. This entire process usually finishes in under a minute.
           </p>
@@ -303,24 +302,24 @@
           <ul>
             <li><a href="https://pi-hole.net/" target="_blank" rel="noopener noreferrer">Pi-hole Official Website & Community Forum</a></li>
             <li><a href="https://docs.pi-hole.net/" target="_blank" rel="noopener noreferrer">Pi-hole Official Technical Documentation</a></li>
-            <li><a href="https://tteck.github.io/Proxmox/" target="_blank" rel="noopener noreferrer">Proxmox VE Helper Scripts Repository (tteck)</a></li>
+            <li><a href="https://community-scripts.github.io/ProxmoxVE/" target="_blank" rel="noopener noreferrer">Proxmox VE Helper-Scripts Repository (Community Maintained)</a></li>
           </ul>
 
           <div class="callout callout-info" style="margin: 2rem 0;">
           <div class="callout-title">Prefer a Visual Walkthrough?</div>
             <p style="margin-bottom: 0;">
-              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=-sNOsGYcrac" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=-sNOsGYcrac" target="_blank" rel="noopener noreferrer">Watch the Stop Network Ads: Deploy Pi-hole on Proxmox LXC walkthrough on YouTube</a>.
             </p>
           </div>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -338,8 +337,7 @@
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for freemium SaaS
-            tools.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -379,6 +377,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

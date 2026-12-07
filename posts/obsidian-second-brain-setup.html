@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Configure a high-performance second brain in Obsidian. Learn how to connect daily logs, project tracking, meeting blueprints, and automated Dataview indexes."
@@ -123,6 +125,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -154,10 +157,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -168,14 +171,14 @@
               </svg>
               <span>May 26, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>12 Min Read</span>
+              <span>9 Min Read</span>
             </div>
           </div>
         </header>
@@ -194,7 +197,7 @@
             I've been there too many times: deep into a project, knowing I read a brilliant article last week that perfectly solves my current problem, but I simply cannot find it. My bookmarks were a graveyard of unnamed links. My browser tabs were out of control. My Apple Notes app was a nightmare of grocery lists mixed with critical server configuration commands. Thirty minutes into searching for that one specific command, the flow state was entirely gone, and I would end up just re-Googling the problem from scratch.
           </p>
           <p>
-            It took me a long time to realize that your biological brain is engineered to generate ideas, not to act as a filing cabinet for a thousand random facts. That's exactly why I decided to build a <strong>Second Brain</strong> in Obsidian. It's a local-first, blazing-fast web of notes that handles the storage and retrieval process so I can focus entirely on the execution side of my projects. There are no expensive monthly SaaS subscriptions to pay, no cloud latency when my internet goes down, and no lock-in. It's just plain text Markdown files that link together at the speed of thought.
+            It took me a long time to realize that your biological brain is engineered to generate ideas, not to act as a filing cabinet for a thousand random facts. That's exactly why I decided to build a <strong>Second Brain</strong> in Obsidian. It's a local-first, fast web of plain Markdown notes that handles the storage and retrieval process so I can focus entirely on the execution side of my projects. There are no expensive monthly SaaS subscriptions to pay, no cloud latency when my internet goes down, and no lock-in. It's just plain text Markdown files that link together at the speed of thought.
           </p>
           <p>
             In this guide, I'm going to pull back the curtain and show you exactly how I operate my daily workflow using the <strong>TechSimpld Obsidian Starter Vault</strong>. I will break down precisely how my daily logs connect to my long-term project tracking, how I handle meeting notes, and how automated indexes do all the heavy lifting so I never have to organize folders manually ever again.
@@ -216,7 +219,7 @@
             My daily template is intentionally rigid and is split into four strict sections to keep me on track:
           </p>
           <ul>
-            <li><strong>Today's Focus (Rule of Three):</strong> I limit myself to exactly three major outcomes. If I nail these three tasks, I consider the day a massive win, regardless of what else catches on fire. Cramming twenty tasks here guarantees failure and burnout. This forces me to ruthlessly prioritize what actually matters.</li>
+            <li><strong>Today's Focus (Rule of Three):</strong> I limit myself to exactly three major outcomes. If I nail these three tasks, I consider the day a win, regardless of what else catches on fire. Cramming twenty tasks here guarantees failure and burnout. This forces me to ruthlessly prioritize what actually matters.</li>
             <li><strong>Active Minor Tasks:</strong> This is for the small chores. "Email the accountant back," "fix the DNS record on Cloudflare," or "order more 3D printer filament." I keep these down here so they don't clutter the main focus area, but I still have a place to check them off as I get small breaks in the day.</li>
             <li><strong>Activity Journal:</strong> This section stays open on my second monitor all day long. Did I just finish a client call? I write a quick bullet point summarizing it. Did I find a weird bug in a Docker compose file? I paste the error message here. It acts as a breadcrumb trail for my day and keeps me from getting derailed by having to open new files or figure out where to put random pieces of information.</li>
             <li><strong>Daily Review:</strong> Before I shut down my workstation for the night, I spend exactly two minutes looking over the note. I write down what got blocked, why it got blocked, and what the priority is for tomorrow. It stops me from waking up overwhelmed the next day.</li>
@@ -232,7 +235,7 @@
           <ol>
             <li><strong>Objective Statement:</strong> This is a single sentence defining what success looks like for the project. If I can't articulate it simply and clearly, it means the project isn't scoped correctly and is going to drag on forever.</li>
             <li><strong>Milestones & Phases:</strong> I split the work into three distinct phases: Planning, Execution, and Review. Checking off these phases builds serious momentum. If a project has 50 tasks, looking at the list is demoralizing. If it has three phases, it feels manageable.</li>
-            <li><strong>Linked Assets:</strong> I deliberately do not dump all my research, PDFs, and code directly into the main project note. It makes the note too long and unreadable. Instead, I use internal Obsidian wikilinks like <code>[[Proxmox Network Config]]</code>. It keeps the main page clean while keeping the deep-dive technical details just one click away.</li>
+            <li><strong>Linked Assets:</strong> I deliberately do not dump all my research, PDFs, and code directly into the main project note. It makes the note too long and unreadable. Instead, I use internal Obsidian wikilinks like <code>[[Proxmox Network Config]]</code>. It keeps the main page clean while keeping the technical details just one click away.</li>
           </ol>
 
           <figure class="article-featured-figure">
@@ -245,7 +248,7 @@
 
           <h2>Step 3: Connecting Ideas with Obsidian Backlinks</h2>
           <p>
-            Here is where Obsidian completely outshines traditional note-taking apps like Evernote or Notion. Folders are rigid and frustrating. Think about it: where does a note about a new Python API framework go? Does it go in the "Work" folder? The "Tech" folder? The "Ideas" folder? I don't care anymore, because I have completely stopped relying on folders for organization. Instead, I rely entirely on <strong>backlinking</strong>.
+            Here is where Obsidian beats traditional note-taking apps like Evernote or Notion. Folders are rigid and frustrating. Think about it: where does a note about a new Python API framework go? Does it go in the "Work" folder? The "Tech" folder? The "Ideas" folder? I don't care anymore, because I have stopped relying on folders for organization. Instead, I rely entirely on <strong>backlinking</strong>.
           </p>
           <p>
             Let's say I'm building a new software tool called <strong>Project Alpha</strong>. While I'm writing in my daily journal on a random Tuesday, I might type something like:
@@ -272,7 +275,7 @@
 
           <h2>Step 4: Automating Dashboards with Dataview</h2>
           <p>
-            When your vault is small, finding things is easy. But when your vault hits a thousand notes, manually finding which projects are active and which are stalled becomes incredibly painful. I use the <strong>Dataview</strong> plugin to build automated, self-updating dashboards so I never have to maintain manual index pages.
+            When your vault is small, finding things is easy. But when your vault hits a thousand notes, manually finding which projects are active and which are stalled turns into a chore. I use the <strong>Dataview</strong> plugin to build automated, self-updating dashboards so I never have to maintain manual index pages.
           </p>
           <p>
             On my primary home dashboard (the page that opens every time I launch Obsidian), I use a specific query to automatically list every active project I'm currently working on. It looks like this:
@@ -284,7 +287,7 @@ WHERE status != "completed"
 SORT deadline ASC
 ```</code></pre>
           <p>
-            This small block of code is incredibly powerful. It instantly scans my entire vault for any note containing the <code>#project</code> tag. It filters out any projects where I've set the status to "completed" in the metadata, and then it sorts the remaining active projects by their deadline. It's a live, zero-maintenance dashboard. When I finish a project and change its status, it automatically disappears from this list. I don't have to delete anything or move files around manually.
+            This short query does a lot of work. It instantly scans my entire vault for any note containing the <code>#project</code> tag. It filters out any projects where I've set the status to "completed" in the metadata, and then it sorts the remaining active projects by their deadline. It's a live, zero-maintenance dashboard. When I finish a project and change its status, it automatically disappears from this list. I don't have to delete anything or move files around manually.
           </p>
 
           <figure class="article-featured-figure">
@@ -300,10 +303,10 @@ SORT deadline ASC
             Building a Second Brain isn't without friction. It took me months of tweaking to get this right. Here are the things I screwed up early on, and how you can avoid making the same mistakes:
           </p>
           <ul>
-            <li><strong>The "Over-Tagging" Trap:</strong> When I first started using Obsidian, I tagged every single note with ten different tags. A note about a router config would have `#networking`, `#homelab`, `#cisco`, `#hardware`, and `#reference`. It made my tag index completely useless because everything was tagged with everything. Stick to broad, actionable tags like <code>#project</code>, <code>#meeting</code>, or <code>#reference</code>. Rely on backlinks for detailed connections between topics.</li>
+            <li><strong>The "Over-Tagging" Trap:</strong> When I first started using Obsidian, I tagged every single note with ten different tags. A note about a router config would have `#networking`, `#homelab`, `#cisco`, `#hardware`, and `#reference`. It made my tag index noisy because everything was tagged with everything. Stick to broad, actionable tags like <code>#project</code>, <code>#meeting</code>, or <code>#reference</code>. Rely on backlinks for detailed connections between topics.</li>
             <li><strong>Broken Dataview Queries:</strong> If your Dataview dashboard suddenly shows zero results, don't panic. You likely have a typo in your frontmatter (metadata) or you misspelled the tag in the query. YAML frontmatter at the top of your files is very strict about spacing. Ensure you have a space after the colon (e.g., `status: active`, not `status:active`).</li>
-            <li><strong>Performance Slowdowns:</strong> Obsidian is incredibly fast because it's just rendering local text files. However, if you embed hundreds of massive, high-resolution images or PDFs directly into a single dashboard note, it will start to stutter as it loads them all into memory. Store large assets externally, or link to them rather than embedding them all on one highly-trafficked dashboard page.</li>
-            <li><strong>Mobile Sync Frustrations:</strong> If you use the official Obsidian Sync, it's integrated. But if you try to use iCloud to sync between a Windows PC and an iPhone, you will eventually run into duplicated files and sync conflicts. If you are serious about this setup, either pay for Obsidian Sync or set up a proper Git-based sync workflow to avoid pulling your hair out.</li>
+            <li><strong>Performance Slowdowns:</strong> Obsidian stays fast because it renders local text files, though embedding dozens of large, high-resolution images or PDFs directly into a single dashboard note, it will start to stutter as it loads them all into memory. Store large assets externally, or link to them rather than embedding them all on one highly-trafficked dashboard page.</li>
+            <li><strong>Mobile Sync Frustrations:</strong> If you use the official Obsidian Sync, it's integrated. But if you try to use iCloud to sync between a Windows PC and an iPhone, you will eventually run into duplicated files and sync conflicts. If you are serious about this setup, either pay for Obsidian Sync, run your own free <a href="sync-obsidian-for-free-couchdb.html">self-hosted CouchDB LiveSync server</a>, or use a Git-based sync workflow.</li>
           </ul>
 
           <h2>Conclusion & Next Steps for Your Vault</h2>
@@ -311,7 +314,7 @@ SORT deadline ASC
             A Second Brain isn't about perfectly organizing data or having the most beautiful folder structure; it's about offloading the mental burden so you have the cognitive bandwidth to actually execute on your ideas. 
           </p>
           <p>
-            If you take nothing else away from this guide, remember this: start small. Lean heavily on your daily notes, link concepts together using brackets instead of worrying about folders, and let the system evolve organically based on how you actually work. Don't try to build a massive, complex architecture on day one.
+            If you take nothing else away from this guide, remember this: start small. Lean heavily on your daily notes, link concepts together using brackets instead of worrying about folders, and let the system evolve organically based on how you actually work. Don't try to build an overly complex setup on day one.
           </p>
           
           <div style="margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
@@ -325,18 +328,18 @@ SORT deadline ASC
           <div class="callout callout-info" style="margin: 2rem 0;">
           <div class="callout-title">Prefer a Visual Walkthrough?</div>
             <p style="margin-bottom: 0;">
-              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=fZYz1gfYqcY" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=fZYz1gfYqcY" target="_blank" rel="noopener noreferrer">Watch the My Obsidian Second Brain Setup in 2026 walkthrough on YouTube</a>.
             </p>
           </div>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -354,8 +357,7 @@ SORT deadline ASC
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for freemium SaaS
-            tools.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -404,6 +406,7 @@ SORT deadline ASC
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

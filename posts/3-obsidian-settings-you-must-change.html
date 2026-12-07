@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Three essential settings you need to change immediately to make Obsidian behave like a normal, friendly note-taking app."
@@ -123,6 +125,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -154,10 +157,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -168,7 +171,7 @@
               </svg>
               <span>June 1, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -191,13 +194,13 @@
             <figcaption class="article-featured-caption">Configuring Obsidian core editor line breaks, dedicated attachment routing, and Graph View physics.</figcaption>
           </figure>
           <p>
-            Obsidian is hyped relentlessly across YouTube and Reddit as a transformative "second brain" tool that will solve your personal knowledge management problems. But let's be completely honest with each other: your first ten minutes with the app are usually awful. You download it, excitedly create a vault, and are instantly greeted by a blank, sterile screen that does not behave like any normal word processor you have ever used in your entire life. Formatting breaks unexpectedly, images you paste dump into random places, and the famous Graph View that everyone raves about looks like a tangled mess of useless dots.
+            Obsidian is hyped relentlessly across YouTube and Reddit as a transformative "second brain" tool that will solve your personal knowledge management problems. Your first ten minutes with Obsidian can be rough. You download it, create a vault, and land on an empty screen that does not behave like a normal word processor. Formatting breaks unexpectedly, images you paste dump into random places, and the famous Graph View that everyone raves about looks like a tangled mess of useless dots.
           </p>
           <p>
-            I nearly uninstalled Obsidian on my very first day using it. I just wanted to write a simple, structured technical guide for my Proxmox lab, but I spent 30 minutes fighting the editor's default behaviors. It felt like I had to learn a completely new paradigm just to type a grocery list. 
+            I nearly uninstalled Obsidian on my very first day using it. I just wanted to write a simple, structured technical guide for my Proxmox lab, but I spent 30 minutes fighting the editor's default behaviors. It felt like I had to learn a new workflow just to type a grocery list. 
           </p>
           <p>
-            The good news? You do not need to learn complex Markdown formatting or how to write custom CSS to fix this. In this specific guide, I am going to walk you through the exact three core settings you must change immediately upon installing the app. These specific tweaks will force Obsidian to behave predictably, keep your file directory pristine and organized, and make the Graph View actually useful for finding data rather than just being eye candy. Let's fix your vault.
+            The good news? You do not need to learn complex Markdown formatting or how to write custom CSS to fix this. Here are the three core settings I change on every fresh Obsidian install. These specific tweaks will force Obsidian to behave predictably, keep your file directory pristine and organized, and make the Graph View actually useful for finding data rather than just being eye candy. Let's fix your vault.
           </p>
 
           <h2>Step 1: Fix Paragraph Spacing (Strict Line Breaks)</h2>
@@ -205,17 +208,17 @@
             Because Obsidian relies entirely on standard Markdown syntax beneath the hood, it handles the "Enter" key much differently than a traditional word processor like Microsoft Word or Google Docs. If you type a sentence, hit Enter once, and type a second sentence, it looks perfectly fine while you are in Editing Mode. But the absolute second you switch to Reading Mode, Obsidian smashes those two lines together into a single, unreadable block of text. Standard Markdown strictly requires you to hit Enter <em>twice</em> to create a new paragraph.
           </p>
           <p>
-            This is incredibly frustrating when you are just trying to write a quick bulleted list or a rapid-fire bash script for a server deployment. Nobody wants to consciously retrain their muscle memory just to hit the Enter key twice. It breaks your train of thought completely.
+            Having to press Enter twice for every line break gets old fast when you are jotting down server notes or quick checklists.
           </p>
           <h3>The Fix:</h3>
           <ul>
             <li>Click the gear icon in the bottom left corner of the application to open the main <strong>Settings</strong> menu.</li>
             <li>Click on the <strong>Editor</strong> tab located in the left sidebar.</li>
             <li>Scroll down through the options until you find the toggle for <strong>Strict line breaks</strong>.</li>
-            <li>Toggle this setting completely <strong>Off</strong>.</li>
+            <li>Toggle this setting <strong>Off</strong>.</li>
           </ul>
           <p>
-            That is it. Now, hitting the Enter key just once actually creates a proper new line when you switch to Reading Mode. It instantly makes the editor feel like a normal, friendly word processor and removes the biggest friction point for new users.
+            With Strict line breaks disabled, pressing Enter once creates a visible line break in Reading Mode, matching how standard editors behave.
           </p>
 
           <figure class="article-featured-figure">
@@ -231,11 +234,11 @@
             When you paste a quick screenshot into Apple Notes or Evernote, the application handles the file management invisibly in the background. It embeds smoothly. However, in Obsidian, because everything you do is just a local file on your hard drive, pasting an image creates an actual, physical <code>.png</code> file inside your vault directory.
           </p>
           <p>
-            By default, Obsidian is configured to dump every single pasted image directly into your root vault folder. If you take visual notes, or if you are documenting a software deployment with a lot of UI screenshots, your sidebar will quickly become an unreadable garbage dump of files named <em>Pasted image 20261012.png</em>. Finding your actual, written markdown notes becomes absolutely impossible because they are buried under hundreds of image files.
+            By default, Obsidian is configured to dump every single pasted image directly into your root vault folder. If you take visual notes, or if you are documenting a software deployment with a lot of UI screenshots, your sidebar will quickly become an unreadable garbage dump of files named <em>Pasted image 20261012.png</em>. Finding your actual Markdown notes quickly becomes painful when they are buried under dozens of <code>Pasted image</code> files.
           </p>
           <h3>The Fix:</h3>
           <p>
-            We need to explicitly force Obsidian to hide all of these media files in a dedicated background folder so you never have to look at them.
+            Route all media files into a dedicated subfolder so your note tree stays clean.
           </p>
           <ul>
             <li>In your main file explorer sidebar within Obsidian, create a brand new folder. I highly recommend naming it <strong>Attachments</strong> or <strong>System Assets</strong>.</li>
@@ -258,7 +261,7 @@
 
           <h2>Step 3: Make the Graph View Actually Usable</h2>
           <p>
-            The Graph View is Obsidian's most heavily marketed feature. It looks incredibly cool in promotional videos. But as your vault grows past a hundred notes, the default settings turn it into a dense, unreadable ball of overlapping gray dots sitting dead in the center of your screen. It looks neat, but it is functionally useless for actually navigating your knowledge base or finding lost information.
+            The Graph View looks great in demos, but once a vault crosses a hundred notes, the default physics pull everything into an overlapping gray tangle in the middle of the screen.
           </p>
           <p>
             We need to apply specific physics forces to spread those nodes apart, and we need to add color-coding so you can instantly recognize what topics you are looking at without having to hover over every single dot.
@@ -266,7 +269,7 @@
           <h3>The Fix:</h3>
           <ul>
             <li>Open the Graph View and click the small gear icon located in its top right corner. This will slide out the <strong>Graph settings</strong> panel.</li>
-            <li>Expand the <strong>Forces</strong> tab. You will see several sliders here. Grab the <strong>Repulsion</strong> slider and drag it significantly to the right (around 75% or higher). This acts exactly like a magnet, pushing related notes away from each other and instantly untangling that massive, dense clump of dots in the middle.</li>
+            <li>Expand the <strong>Forces</strong> tab. You will see several sliders here. Expand the <strong>Forces</strong> tab and raise <strong>Repulsion</strong> to roughly 75% or higher. This pushes unrelated clusters apart and opens up space between nodes.</li>
             <li>Next, expand the <strong>Groups</strong> tab and click the button for a <strong>New group</strong>.</li>
             <li>In the search field for the new group, type <code>path:Projects</code> (or whatever the name of your active projects folder is). Click the color swatch next to it and select a bright, highly visible color like Blue or Cyan.</li>
             <li>Create another new group, type <code>tag:#meeting</code>, and select a distinct color like Green.</li>
@@ -288,17 +291,17 @@
             If things still aren't working exactly right after making these tweaks, double-check these common pitfalls:
           </p>
           <ul>
-            <li><strong>My Graph View is still completely empty:</strong> The graph only draws lines and connects notes if you actually create links. If you just type plain text and never use the double-bracket <code>[[Wikilink]]</code> syntax to connect your thoughts, the graph will just be isolated, floating dots that never touch. You must actively link your notes together to form those connections.</li>
+            <li><strong>My Graph View is still empty:</strong> The graph only draws lines and connects notes if you actually create links. If you just type plain text and never use the double-bracket <code>[[Wikilink]]</code> syntax to connect your thoughts, the graph will just be isolated, floating dots that never touch. You must actively link your notes together to form those connections.</li>
             <li><strong>Images are still going to the root folder:</strong> Double-check that you actually spelled your attachment folder correctly in the settings menu, and verify you didn't accidentally select the "In subfolder under current folder" option by mistake. Obsidian is very literal about paths.</li>
             <li><strong>Reading mode still looks weird with line breaks:</strong> If you are using a very heavy custom CSS theme from the community store, it might forcefully override the Strict Line Breaks setting we just changed. Try reverting to the default Obsidian theme temporarily to isolate the issue and see if the theme is the culprit.</li>
           </ul>
 
           <h2>Conclusion & Next Steps for Your Vault</h2>
           <p>
-            Obsidian is a phenomenally powerful engine, but it unfortunately ships with terrible factory defaults that scare away a lot of potential users. By simply turning off strict line breaks, routing your attachments to a dedicated hidden folder, and tuning the graph physics, you remove 90% of the friction that new users experience. 
+            Obsidian is a capable local-first editor, though its factory defaults trip up most new users. By simply turning off strict line breaks, routing your attachments to a dedicated hidden folder, and tuning the graph physics, you remove 90% of the friction that new users experience. 
           </p>
           <p>
-            Your vault is now clean, predictable, and ready for actual, serious work. Instead of fighting the application, you can finally focus on writing great documentation, tracking your homelab projects, or building out your second brain.
+            Your vault is now clean, predictable, and predictable enough to focus on writing documentation, tracking homelab projects, or building out your notes.
           </p>
 
           <h2>Official Resources & Further Reading</h2>
@@ -310,18 +313,18 @@
           <div class="callout callout-info" style="margin: 2rem 0;">
           <div class="callout-title">Prefer a Visual Walkthrough?</div>
             <p style="margin-bottom: 0;">
-              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=r-g7jmE2j8Q" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=r-g7jmE2j8Q" target="_blank" rel="noopener noreferrer">Watch the 3 Settings You MUST Change in Obsidian walkthrough on YouTube</a>.
             </p>
           </div>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -339,8 +342,7 @@
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for freemium SaaS
-            tools.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -377,6 +379,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

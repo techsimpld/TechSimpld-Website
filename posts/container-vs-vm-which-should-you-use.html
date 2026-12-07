@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Detailed comparison between Docker/LXC containers and full Proxmox VMs. Real Apache Benchmark stress test numbers, memory overhead, and architecture trade-offs."
@@ -123,6 +125,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -154,10 +157,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>-</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -166,9 +169,9 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span>October 2026</span>
+              <span>October 5, 2026</span>
             </div>
-            <span>-</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -272,7 +275,7 @@ flowchart TB
                 <th style="padding: 0.75rem; color: var(--accent-cyan);">Metric</th>
                 <th style="padding: 0.75rem; color: var(--text-primary);">LXC / Docker Container</th>
                 <th style="padding: 0.75rem; color: var(--text-primary);">Debian 12 Virtual Machine</th>
-                <th style="padding: 0.75rem; color: var(--accent-purple);">Performance Advantage</th>
+                <th style="padding: 0.75rem; color: var(--accent-purple-text);">Performance Advantage</th>
               </tr>
             </thead>
             <tbody>
@@ -336,7 +339,7 @@ ab -n 50000 -c 100 http://[TARGET_IP]/</code></pre>
                 <th style="padding: 0.75rem; color: var(--accent-cyan);">Benchmark Metric</th>
                 <th style="padding: 0.75rem; color: var(--text-primary);">LXC Container</th>
                 <th style="padding: 0.75rem; color: var(--text-primary);">Debian Virtual Machine</th>
-                <th style="padding: 0.75rem; color: var(--accent-purple);">Delta</th>
+                <th style="padding: 0.75rem; color: var(--accent-purple-text);">Delta</th>
               </tr>
             </thead>
             <tbody>
@@ -446,13 +449,13 @@ qm status 110 --verbose</code></pre>
             Use lightweight containers as your daily homelab workhorses, and reserve full virtual machines for when you truly need hardware isolation, custom kernels, or non-Linux operating systems.
           </p>
           <p>
-            To continue building out your home lab architecture, check out our full tour of our <a href="budget-proxmox-home-lab-setup.html">Budget 3-Node Proxmox Cluster</a>, our guide on <a href="docker-vs-podman.html">Docker vs. Podman</a>, and our step-by-step <a href="pihole-installation-guide.html">Pi-hole LXC Deployment Guide</a>.
+            To continue building out your home lab architecture, check out our full tour of our <a href="budget-proxmox-home-lab-setup.html">Budget 3-Node Proxmox Cluster</a>, our guide on <a href="docker-vs-podman.html">Docker vs. Podman</a>, and our <a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Zero-Downtime Cluster Upgrade Guide</a>.
           </p>
 
           <h2>Helpful Resources & References</h2>
           <ul>
             <li><a href="https://pve.proxmox.com/wiki/Linux_Container" target="_blank" rel="noopener noreferrer">Proxmox VE Official LXC Container Documentation</a></li>
-            <li><a href="https://pve.proxmox.com/wiki/Qemu/KVM" target="_blank" rel="noopener noreferrer">Proxmox VE Qemu/KVM Virtual Machine Guide</a></li>
+            <li><a href="https://pve.proxmox.com/wiki/Qemu/KVM_Virtual_Machines" target="_blank" rel="noopener noreferrer">Proxmox VE Qemu/KVM Virtual Machine Guide</a></li>
             <li><a href="https://httpd.apache.org/docs/2.4/programs/ab.html" target="_blank" rel="noopener noreferrer">Apache Benchmark (ab) Tool Documentation</a></li>
             <li><a href="budget-proxmox-home-lab-setup.html">Complete Budget Proxmox Home Lab Guide on TechSimpld</a></li>
             <li><a href="docker-vs-podman.html">Docker vs Podman Comparison on TechSimpld</a></li>
@@ -467,12 +470,12 @@ qm status 110 --verbose</code></pre>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -489,7 +492,7 @@ qm status 110 --verbose</code></pre>
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. Direct, step-by-step guides for homelabs, Docker, and self-hosted tools.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -525,6 +528,7 @@ qm status 110 --verbose</code></pre>
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

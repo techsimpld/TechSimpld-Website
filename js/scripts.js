@@ -39,70 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Newsletter Signup Simulation
-  const newsletterForms = document.querySelectorAll('.newsletter-form');
-
-  newsletterForms.forEach(form => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      const emailInput = form.querySelector('.form-input');
-      const submitBtn = form.querySelector('.btn');
-      const messageDiv = form.querySelector('.form-message') || document.createElement('div');
-      
-      if (!form.querySelector('.form-message')) {
-        messageDiv.className = 'form-message';
-        form.appendChild(messageDiv);
-      }
-
-      const email = emailInput.value.trim();
-
-      // Simple email validation pattern
-      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-      if (!email) {
-        showFeedback(messageDiv, 'Please enter your email address.', 'error');
-        return;
-      }
-
-      if (!emailPattern.test(email)) {
-        showFeedback(messageDiv, 'Please enter a valid email address.', 'error');
-        return;
-      }
-
-      // Simulate API call
-      submitBtn.disabled = true;
-      const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = 'Simplifying...';
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-        showFeedback(messageDiv, 'Success! Check your inbox to confirm your subscription.', 'success');
-        emailInput.value = '';
-      }, 1200);
-    });
-  });
-
-  function showFeedback(element, message, type) {
-    element.textContent = message;
-    element.className = `form-message ${type}`;
-    
-    // Auto-fade warning or errors, success stays
-    if (type === 'error') {
-      setTimeout(() => {
-        element.style.transition = 'opacity 0.5s ease';
-        element.style.opacity = '0';
-        setTimeout(() => {
-          element.textContent = '';
-          element.className = 'form-message';
-          element.style.opacity = '1';
-        }, 500);
-      }, 4000);
-    }
-  }
-
-  // 3. Resource Download Simulation & Feedback
+  // 2. Resource Download Simulation & Feedback
   const downloadButtons = document.querySelectorAll('.btn-download');
   const downloadCounter = document.getElementById('download-count');
 
@@ -126,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
           <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
         </svg> 
-        Preparing Vault...
+        Preparing Download...
       `;
 
       // Inject standard keyframe spin inline if not in css
@@ -337,81 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const applyStoredConsent = () => {
-    const consentValue = localStorage.getItem('cookie_consent');
-    if (consentValue === null || typeof window.gtag !== 'function') return;
-    const status = consentValue === 'true' ? 'granted' : 'denied';
-    window.gtag('consent', 'update', {
-      'ad_storage': status,
-      'analytics_storage': status,
-      'ad_user_data': status,
-      'ad_personalization': status
-    });
-  };
-
-  const showCookieBanner = (forceShow = false) => {
-    const hasConsented = localStorage.getItem('cookie_consent');
-    if (!forceShow && hasConsented !== null) return;
-
-    const existingBanner = document.querySelector('.cookie-banner');
-    if (existingBanner) existingBanner.remove();
-
-    const banner = document.createElement('div');
-    banner.className = 'cookie-banner';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Cookie consent preferences');
-    banner.innerHTML = `
-      <div class="cookie-content">
-        <p class="cookie-text">
-          We use cookies to analyze site traffic, optimize your template downloads, and support non-intrusive ads. By clicking "Accept", you agree to our use of cookies.
-        </p>
-        <div class="cookie-buttons">
-          <button id="cookie-reject" class="btn btn-secondary btn-sm">Dismiss</button>
-          <button id="cookie-accept" class="btn btn-primary btn-sm">Accept</button>
-        </div>
-      </div>
-    `;
-
-    document.body.appendChild(banner);
-
-    setTimeout(() => {
-      banner.classList.add('show');
-    }, forceShow ? 50 : 1000);
-
-    const acceptBtn = banner.querySelector('#cookie-accept');
-    const rejectBtn = banner.querySelector('#cookie-reject');
-
-    acceptBtn.addEventListener('click', () => {
-      localStorage.setItem('cookie_consent', 'true');
-      applyStoredConsent();
-      hideBanner(banner);
-    });
-
-    rejectBtn.addEventListener('click', () => {
-      localStorage.setItem('cookie_consent', 'false');
-      applyStoredConsent();
-      hideBanner(banner);
-    });
-  };
-
-  const hideBanner = (bannerElement) => {
-    bannerElement.classList.remove('show');
-    setTimeout(() => {
-      bannerElement.remove();
-    }, 500);
-  };
-
-  applyStoredConsent();
-  showCookieBanner();
-
-  const manageCookieBtn = document.getElementById('manageCookiePreferencesBtn');
-  if (manageCookieBtn) {
-    manageCookieBtn.addEventListener('click', () => {
-      showCookieBanner(true);
-    });
-  }
-
-  // 6. Reading Progress Bar for Article Posts
+  // 5. Reading Progress Bar for Article Posts
   const proseElement = document.querySelector('.prose');
   if (proseElement) {
     const progressBar = document.createElement('div');

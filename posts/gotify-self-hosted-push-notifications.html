@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Learn how to install Gotify using Docker Compose and send instant, self-hosted push notifications to your phone when home lab services crash, backups finish, or Proxmox triggers an alert."
@@ -125,6 +127,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -155,10 +158,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -167,16 +170,16 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span>September 2026</span>
+              <span>September 15, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>9 Min Read</span>
+              <span>10 Min Read</span>
             </div>
           </div>
         </header>
@@ -192,19 +195,19 @@
             <figcaption class="article-featured-caption">Self-hosted Gotify push notification server routing real-time REST API alerts from Proxmox and Uptime Kuma.</figcaption>
           </figure>
           <p>
-            If you are running a home lab filled with critical self-hosted services, data pipelines, and scheduled backups, visibility into the health of your system is absolutely crucial. For years, I stubbornly relied on an incredibly messy, duct-taped chain of external services to tell me when things went wrong. I used Pushover (which requires paid licenses), unreliable Telegram bots, and complex SMTP email relays to know when my Proxmox cluster dropped a node or Nextcloud simply stopped syncing.
+            If you are running a home lab filled with critical self-hosted services, data pipelines, and scheduled backups, knowing when a backup or service fails matters. For years, I relied on a patchwork of external services to tell me when things went wrong. I used Pushover (which requires paid licenses), unreliable Telegram bots, and complex SMTP email relays to know when my Proxmox cluster dropped a node or Nextcloud simply stopped syncing.
           </p>
           <p>
-            The massive problem with this approach? The subscription costs for proprietary notification APIs slowly add up over time, and automated alert emails inevitably get buried under massive mountains of daily spam in my Gmail inbox. When my primary ZFS backup disk physically failed last year, I didn't even find out about the catastrophe until I went actively looking for a restored file two days later. The critical email alert had been silently routed straight to my junk folder by an overzealous algorithm.
+            The problem with that setup? The subscription costs for proprietary notification APIs slowly add up over time, and automated alert emails inevitably get buried under daily noise in my Gmail inbox. When my primary ZFS backup disk physically failed last year, I didn't even find out about the catastrophe until I went actively looking for a restored file two days later. The critical email alert had been silently routed straight to my junk folder by an overzealous algorithm.
           </p>
           <p>
             That frustrating outage is precisely when I decided to rip out all the paid, cloud-dependent services and deployed <strong>Gotify</strong> into my infrastructure. 
           </p>
           <p>
-            Gotify is a completely free, open-source, entirely self-hosted notification server written in the highly efficient Go programming language. It runs quietly in the background of your server using almost zero memory resources, and it pushes real-time, instantaneous alerts straight to your smartphone via persistent WebSockets. Because you own and control the server software natively, you maintain absolute control over the data privacy of your alerts, and there are absolutely no artificial usage limits, subscription tiers, or API request fees. It is liberating.
+            Gotify is a lightweight, open-source notification server written in Go. It uses minimal RAM and delivers real-time alerts to Android over WebSockets with zero third-party rate limits or subscription fees.
           </p>
           <p>
-            In this comprehensive, deep-dive guide, I will show you exactly how I architect and deploy Gotify via Docker Compose, set up segmented application tokens for security, hook the API natively into Proxmox VE for cluster health monitoring, and write highly custom bash scripts that alert you to system degradation before a minor hiccup becomes a full-blown weekend outage.
+            In this guide, I show how to deploy Gotify with Docker Compose, isolate sender tokens, wire it into Proxmox VE's native notification system, and trigger alerts from Bash backup scripts.
           </p>
 
           <h2>Prerequisites and Environment Setup</h2>
@@ -247,7 +250,7 @@
           <p><strong>Why did we configure the stack exactly like this?</strong></p>
           <ul>
             <li><code>image</code>: By specifically defining <code>gotify/server:latest</code>, I ensure the container automatically pulls the most stable, up-to-date branch when initialized, rather than risking an outdated, potentially vulnerable build.</li>
-            <li><code>environment</code>: The default administrative password for the web GUI desperately needs to be overwritten immediately upon boot. Do not, under any circumstances, leave this as the default "admin". Furthermore, I explicitly hardcode the Timezone variable (<code>TZ</code>) so that all incoming message timestamps accurately and natively reflect my local physical time zone. There is absolutely nothing more frustrating than auditing critical server crash logs and trying to calculate UTC offsets in your head while exhausted at 2:00 AM.</li>
+            <li><code>environment</code>: The default administrative password for the web GUI desperately needs to be overwritten immediately upon boot. Do not, under any circumstances, leave this as the default "admin". Furthermore, I explicitly hardcode the Timezone variable (<code>TZ</code>) so that all incoming message timestamps accurately and natively reflect my local physical time zone. Nothing is worse than auditing critical server crash logs and trying to calculate UTC offsets in your head while exhausted at 2:00 AM.</li>
             <li><code>volumes</code>: Gotify elegantly uses a lightweight SQLite database file stored internally at <code>/app/data</code>. By firmly binding this specific path to a local <code>./data</code> directory on the host filesystem, I guarantee that my configuration settings, user accounts, application tokens, and entire historical message database perfectly survive container updates, crashes, and server migrations.</li>
           </ul>
 
@@ -261,13 +264,13 @@
             With the container running happily, open your favorite web browser and navigate to the web interface at <code>http://YOUR-SERVER-IP:8080</code> (or your domain name, if you have already put it behind your reverse proxy). Log into the dashboard using the username <code>admin</code> and the highly secure password you defined in the environment variables of the Compose file.
           </p>
           <p>
-            The fundamental architecture of Gotify revolves around the concept of "Applications." Think of an Application as an isolated, individual sender identity. You absolutely do not want your massive Proxmox hypervisor cluster and your lightweight Uptime Kuma monitoring instance sharing the exact same sender token. By aggressively isolating them into separate Applications, you gain the ability to instantly revoke a single specific token if it ever gets compromised, without breaking your entire, lab-wide alerting pipeline. It also crucially allows you to upload custom, recognizable thumbnail icons to different services so you can visually identify the source of the alert on your phone's lock screen in a fraction of a second.
+            The fundamental architecture of Gotify revolves around the concept of "Applications." Think of an Application as an isolated, individual sender identity. You do not want your Proxmox cluster and your lightweight Uptime Kuma monitoring instance sharing the exact same sender token. By aggressively isolating them into separate Applications, you gain the ability to instantly revoke a single specific token if it ever gets compromised, without breaking your entire, lab-wide alerting pipeline. It also crucially allows you to upload custom, recognizable thumbnail icons to different services so you can visually identify the source of the alert on your phone's lock screen in a fraction of a second.
           </p>
           <ol>
             <li>Navigate to the <strong>Apps</strong> tab in the top navigation bar.</li>
             <li>Click the blue <strong>Create Application</strong> button.</li>
             <li>Name this specific application "Proxmox Cluster Health" and hit <strong>Create</strong>.</li>
-            <li>Gotify will instantly generate a highly complex cryptographic <strong>Token</strong> (it will always start with the letter <code>A</code>). Copy this entire token string; we absolutely need it for the next critical integration steps.</li>
+            <li>Gotify will instantly generate a highly complex cryptographic <strong>Token</strong> (it will always start with the letter <code>A</code>). Copy this entire token string; you will need it for the next steps.</li>
           </ol>
 
           <figure class="article-featured-figure">
@@ -280,7 +283,7 @@
 
           <h3>3. Native Alert Integration with Proxmox VE</h3>
           <p>
-            One of the most massive, workflow-changing wins for deploying Gotify is its native, built-in integration in modern versions of Proxmox VE (version 8.1 and higher). I no longer need to write fragile, custom Python wrapper scripts just to parse system logs and find out if a critical VM backup snapshot failed to execute during the night. Proxmox handles it natively.
+            One of the biggest practical wins with Gotify is its native, built-in integration in modern versions of Proxmox VE (version 8.1 and higher). I no longer need to write fragile, custom Python wrapper scripts just to parse system logs and find out if a critical VM backup snapshot failed to execute during the night. Proxmox handles it natively.
           </p>
           <p>
             Here is the exact process for how I configure it on my bare-metal cluster to ensure maximum visibility:
@@ -307,7 +310,7 @@
 
           <h3>4. Building Custom Bash Script Alerts</h3>
           <p>
-            While native integrations are fantastic, the true, raw beauty of Gotify is its spectacularly simple REST API. Literally anything that is capable of sending a basic HTTP POST request over a network can trigger a rich notification on your phone. Here is the exact, modular bash function I drop into the header of all my automated server maintenance and backup scripts:
+            Beyond Proxmox's native target, Gotify's plain HTTP REST API makes scripting trivial. Literally anything that is capable of sending a basic HTTP POST request over a network can trigger a rich notification on your phone. Here is the exact, modular bash function I drop into the header of all my automated server maintenance and backup scripts:
           </p>
 
           <pre><code class="language-bash">send_gotify_alert() {
@@ -336,7 +339,7 @@ else
 fi
 </code></pre>
           <p>
-            Pay very close attention to the <code>priority</code> flag in the script above. Gotify uses this integer value to explicitly dictate how the Android operating system on your phone handles the incoming alert. I strictly use <code>2</code> (or lower) for successful, routine jobs, they silently drop into my notification drawer without vibrating or making a sound, allowing me to review them at my leisure. However, I use <code>9</code> for catastrophic failures. On Android, a Priority 9 Gotify message is designed to aggressively override system-level "Do Not Disturb" settings and trigger a loud, persistent, impossible-to-ignore alarm tone until I physically acknowledge it. It is incredibly effective.
+            Pay very close attention to the <code>priority</code> flag in the script above. Gotify uses this integer value to explicitly dictate how the Android operating system on your phone handles the incoming alert. I strictly use <code>2</code> (or lower) for successful, routine jobs, they silently drop into my notification drawer without vibrating or making a sound, allowing me to review them at my leisure. However, I use <code>9</code> for critical failures. On Android, a Priority 9 Gotify message is designed to aggressively override system-level "Do Not Disturb" settings and trigger a loud, persistent, impossible-to-ignore alarm tone until I physically acknowledge it. That distinction keeps noisy success logs silent while waking you up for real failures.
           </p>
 
           <figure class="article-featured-figure">
@@ -349,7 +352,7 @@ fi
 
           <h2>Advanced Troubleshooting & Edge Case Resolution</h2>
           <p>
-            If you deploy this architecture in a real-world, highly complex home lab, you will eventually hit a networking or OS-level snag. Here are the most common, deeply frustrating pitfalls I have personally run into, and exactly how you fix them:
+            If you deploy this architecture in a real-world, highly complex home lab, you will eventually hit a networking or OS-level snag. Here are the three snags I ran into most often, and how to fix them:
           </p>
 
           <p><strong>Fatal WebSocket Disconnections Behind a Reverse Proxy:</strong></p>
@@ -357,12 +360,12 @@ fi
             If you expose Gotify via Nginx Proxy Manager, Traefik, or Caddy, you might eventually notice that push notifications magically stop arriving on your phone after a few hours of inactivity, requiring you to manually open the app to force a sync. This highly annoying behavior happens because your reverse proxy isn't explicitly configured to pass HTTP WebSocket (WSS) upgrade headers, causing the persistent, long-lived connection between your phone and the server to silently time out and drop.
           </p>
           <p>
-            <em>The Fix:</em> You must ensure that <code>Upgrade $http_upgrade</code> and <code>Connection "upgrade"</code> directives are actively set in your proxy host configuration blocks. If you are using the popular Nginx Proxy Manager GUI, this is incredibly simple: simply edit your proxy host details and aggressively toggle the "WebSockets Support" switch to the ON position.
+            <em>The Fix:</em> You must ensure that <code>Upgrade $http_upgrade</code> and <code>Connection "upgrade"</code> directives are actively set in your proxy host configuration blocks. If you are using the popular Nginx Proxy Manager GUI, open your proxy host settings and enable the "WebSockets Support" switch to the ON position.
           </p>
 
           <p><strong>Android's Aggressive Battery Optimization Killing the Background App:</strong></p>
           <p>
-            Modern versions of the Android operating system are notoriously, aggressively ruthless about killing background applications to save marginal amounts of battery life. Since the Gotify client app must maintain a constant, persistent background WebSocket connection to listen for incoming data, Android's power manager will eventually flag it as a battery drain and sever the connection forcefully to save power, breaking your notifications.
+            Modern versions of the Android operating system aggressively restrict background apps to save marginal amounts of battery life. Since the Gotify client app must maintain a constant, persistent background WebSocket connection to listen for incoming data, Android's power manager will eventually flag it as a battery drain and sever the connection forcefully to save power, breaking your notifications.
           </p>
           <p>
             <em>The Fix:</em> You must manually whitelist the application. Go into your Android system settings &rarr; Apps &rarr; Gotify &rarr; App Battery Usage &rarr; and explicitly set the policy to "Unrestricted" (or turn off battery optimization for the app, depending on your device manufacturer). This critically guarantees that the OS leaves the background socket connection alone, regardless of battery levels.
@@ -373,15 +376,15 @@ fi
             Occasionally, when migrating the stack to a brand new server host or pulling a major version bump in the Gotify Docker image, you can run into severe filesystem permissions issues where the container user cannot read the SQLite database, effectively locking you out of the web interface and throwing 500 internal server errors.
           </p>
           <p>
-            <em>The Fix:</em> Always thoroughly ensure the mounted <code>./data</code> directory on your host is owned by the correct user executing the Docker daemon. Running a targeted <code>sudo chown -R 1000:1000 ./data</code> command usually instantly resolves these insidious UID/GID permission mismatches.
+            <em>The Fix:</em> Ensure the mounted <code>./data</code> directory on your host is owned by the correct user executing the Docker daemon. Running a targeted <code>sudo chown -R 1000:1000 ./data</code> command usually instantly resolves UID/GID permission mismatches.
           </p>
 
           <h2>Conclusion and Next Steps for Your Architecture</h2>
           <p>
-            Gotify is an absolutely phenomenal, set-and-forget piece of core infrastructure that pays massive dividends the very first time it successfully alerts you to a failed hard drive array or a downed critical container while you are away from your desk. It gives me absolute, uncompromising control over my telemetry data and permanently severs my dependency on rate-limited, expensive cloud APIs.
+            Gotify is a reliable, set-and-forget piece of core infrastructure that pays off the very first time it successfully alerts you to a failed hard drive array or a downed critical container while you are away from your desk. It gives me absolute, uncompromising control over my telemetry data and permanently severs my dependency on rate-limited, expensive cloud APIs.
           </p>
           <p>
-            Now that Gotify is running, heavily tested locally, and fully integrated into your bash scripts, your absolute next step should be securely exposing it to the outside world so you aren't tied to your Wi-Fi. I highly recommend completely wrapping it in a <a href="cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel</a> so you can receive alerts securely anywhere in the world without opening a single dangerous inbound port on your router's firewall.
+            Now that Gotify is running, heavily tested locally, and fully integrated into your bash scripts, your next step should be securely exposing it to the outside world so you aren't tied to your Wi-Fi. I highly recommend completely wrapping it in a <a href="cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel</a> so you can receive alerts securely anywhere in the world without opening a single dangerous inbound port on your router's firewall.
           </p>
 
           <div class="callout callout-info" style="margin: 2rem 0;">
@@ -393,12 +396,12 @@ fi
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -414,7 +417,7 @@ fi
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software, home labs, and self-hosted tools simplified. Direct, step-by-step guides with zero fluff.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -449,6 +452,7 @@ fi
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

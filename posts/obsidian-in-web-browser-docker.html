@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Access your full desktop Obsidian vault from any web browser on Chromebooks, work laptops, or tablets using Docker and LinuxServer.io. Complete step-by-step tutorial."
@@ -123,6 +125,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -154,10 +157,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -168,14 +171,14 @@
               </svg>
               <span>August 10, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>10 Min Read</span>
+              <span>7 Min Read</span>
             </div>
           </div>
         </header>
@@ -194,24 +197,24 @@
             <strong>Obsidian</strong> is hands-down one of the most powerful, flexible, and privacy-respecting note-taking tools available today. Because all your notes are stored locally as plain <code>.md</code> Markdown text files directly on your hard drive, you have complete, uncompromising ownership over your thoughts and data. There is no proprietary database lock-in, and you don't have to worry about a cloud company arbitrarily raising their subscription fees and holding your data hostage.
           </p>
           <p>
-            However, Obsidian’s fantastic local-first architecture comes with one massive, incredibly frustrating drawback for many professional users: <strong>it relies entirely on native desktop and mobile applications</strong>. 
+            However, Obsidian’s fantastic local-first architecture comes with one major drawback for many professional users: <strong>it relies entirely on native desktop and mobile applications</strong>. 
           </p>
           <p>
             If you work in a strict corporate office where IT tightly restricts you from installing unauthorized <code>.exe</code> software, or if you rely on a lightweight Chromebook, an iPad, or a restrictive tablet to get your work done, accessing your personal knowledge base can feel nearly impossible. You are effectively locked out of your own second brain.
           </p>
           <p>
-            In this comprehensive, deep-dive guide, I am solving that exact problem permanently. By hosting Obsidian inside a lightweight Docker container using the brilliantly engineered official <strong>LinuxServer.io</strong> image, you can stream the full, uncompromised desktop Obsidian interface, including custom themes, community plugins, keyboard hotkeys, and the interactive graphical node view, directly inside <strong>any standard web browser</strong> in the world. 
+            Here is how I solved that problem in my own lab. By hosting Obsidian inside a lightweight Docker container using the brilliantly engineered official <strong>LinuxServer.io</strong> image, you can stream the full, uncompromised desktop Obsidian interface, including custom themes, community plugins, keyboard hotkeys, and the interactive graphical node view, directly inside <strong>any standard web browser</strong> in the world. 
           </p>
 
           <h2>How It Works Behind the Scenes: The Magic of KasmVNC</h2>
           <p>
-            You might be wondering how it is even technically possible to run a heavy desktop application inside a Google Chrome tab without significant lag. The talented team at <a href="https://fleet.linuxserver.io/image?name=linuxserver/obsidian" target="_blank" rel="noopener noreferrer">LinuxServer.io</a> has packaged the full Linux desktop version of Obsidian inside a container powered by an incredibly efficient display server technology called KasmVNC. 
+            You might be wondering how it is even technically possible to run a heavy desktop application inside a web browser tab without noticeable lag. The talented team at <a href="https://fleet.linuxserver.io/image?name=linuxserver/obsidian" target="_blank" rel="noopener noreferrer">LinuxServer.io</a> has packaged the full Linux desktop version of Obsidian inside a container powered by an incredibly efficient display server technology called KasmVNC. 
           </p>
           <p>
-            Instead of running a bulky, resource-heavy virtual machine that requires dedicating massive amounts of RAM and CPU cycles, the Docker container renders the graphical application headlessly on your home server. It then streams that interface frame-by-frame to your web browser with ultra-low latency via HTML5 and WebSockets. 
+            Instead of running a bulky, resource-heavy virtual machine that requires dedicating gigabytes of RAM and CPU cycles, the Docker container renders the graphical application headlessly on your home server. It then streams that interface frame-by-frame to your web browser with ultra-low latency via HTML5 and WebSockets. 
           </p>
           <p>
-            The result is indistinguishable from magic. You can type at full speed, drag and drop files naturally, open complex split panes, and utilize complex keyboard shortcuts exactly as if Obsidian were installed natively on your local machine. Because the heavy lifting is done on the server, even the cheapest, lowest-powered Chromebook can comfortably run your massive, 10,000-note vault readily.
+            In practice, it feels almost identical to the native app. You can type at full speed, drag and drop files naturally, open complex split panes, and utilize complex keyboard shortcuts exactly as if Obsidian were installed natively on your local machine. Because the heavy lifting is done on the server, even the cheapest, lowest-powered Chromebook can comfortably run your massive, 10,000-note vault readily.
           </p>
 
           <h2>Step 1: Architecting the Docker Compose Configuration</h2>
@@ -240,7 +243,7 @@
 
           <h3>Configuration Breakdown and Best Practices:</h3>
           <ul>
-            <li><code>PUID</code> & <code>PGID</code>: This is absolutely critical for file permissions. It must perfectly match your host user and group IDs. Run the command <code>id</code> in your host terminal to verify; <code>1000</code> is the standard on Ubuntu and Debian systems. If you get this wrong, the container will not be able to save your notes.</li>
+            <li><code>PUID</code> & <code>PGID</code>: This matters for file permissions. It must perfectly match your host user and group IDs. Run the command <code>id</code> in your host terminal to verify; <code>1000</code> is the standard on Ubuntu and Debian systems. If you get this wrong, the container will not be able to save your notes.</li>
             <li><code>CUSTOM_USER</code> & <code>PASSWORD</code>: This automatically sets up basic HTTP authentication in the KasmVNC layer so unauthorized strangers cannot easily access your private web session without entering your credentials. Do not leave the password field blank!</li>
             <li><code>TZ</code>: Hardcoding your local timezone ensures that file creation and modification dates perfectly match your physical location, making file sorting highly accurate.</li>
             <li><code>./config</code>: This volume persistently stores Obsidian's internal application settings, themes, and community plugin files natively on your host. If you delete the container to update it, this guarantees your settings survive.</li>
@@ -267,7 +270,7 @@
           <pre><code class="language-bash"># Create the config and vaults folders explicitly
 mkdir -p config vaults
 
-# Ensure your local host user completely owns the folders
+# Ensure your local host user owns the folders
 sudo chown -R 1000:1000 ./vaults ./config
 
 # Grant the necessary read, write, and execution permissions
@@ -306,7 +309,7 @@ sudo chmod -R 775 ./vaults ./config
             <li>Open any modern web browser (Google Chrome, Firefox, Safari, or Microsoft Edge) on any device connected to your network.</li>
             <li>Navigate to <code>http://YOUR-SERVER-IP:3000</code> (or <code>https://YOUR-SERVER-IP:3001</code> if you have manually set up local SSL certificates).</li>
             <li>You will be immediately prompted to authenticate. Enter the <code>CUSTOM_USER</code> and <code>PASSWORD</code> you defined in your <code>docker-compose.yml</code> file.</li>
-            <li>You will be greeted with the incredibly familiar Obsidian welcome screen streaming live in your browser tab!</li>
+            <li>You will be greeted with the familiar Obsidian welcome screen streaming live in your browser tab!</li>
             <li>Click <strong>Open folder as vault</strong>, navigate to the root directory, and select the <code>/vaults</code> folder you mapped earlier.</li>
           </ol>
 
@@ -316,10 +319,10 @@ sudo chmod -R 775 ./vaults ./config
 
           <h2>How to Access Your Web Obsidian Securely from Anywhere in the World</h2>
           <p>
-            Now that Obsidian is running flawlessly inside your web browser on your home network, how do you securely access it when you're physically sitting at your office desk or waiting in an airport terminal?
+            Now that Obsidian is running inside your web browser on your home network, how do you securely access it when you're physically sitting at your office desk or waiting in an airport terminal?
           </p>
           <p>
-            Historically, people would foolishly open a port on their router's firewall, which is incredibly dangerous and invites automated bots to hammer your server. Instead, you must pair this Docker deployment with an enterprise-grade <strong>Cloudflare Zero Trust Tunnel</strong>. 
+            Historically, people would foolishly open a port on their router's firewall, which invites automated bots to hammer your server. Instead, you must pair this Docker deployment with an enterprise-grade <strong>Cloudflare Zero Trust Tunnel</strong>. 
           </p>
           <p>
             By linking your local container's port <code>3000</code> to a custom external subdomain like <code>notes.yourdomain.com</code> and enforcing strict Cloudflare email OTP (One Time Password) authentication policies, you can safely log into your full desktop Obsidian workspace from any restricted corporate device in the world without requiring a VPN client. The tunnel makes your server completely invisible to internet scanners. If you haven't set one up yet, I highly recommend pausing here and reading my complete <a href="cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel Setup Guide</a>.
@@ -352,12 +355,12 @@ sudo chmod -R 775 ./vaults ./config
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -375,7 +378,7 @@ sudo chmod -R 775 ./vaults ./config
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for homelab enthusiasts and digital creators.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -423,6 +426,7 @@ sudo chmod -R 775 ./vaults ./config
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

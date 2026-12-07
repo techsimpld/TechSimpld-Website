@@ -12,7 +12,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -20,10 +21,6 @@
     gtag('js', new Date());
     gtag('config', 'G-1KFGHVDB66');
   </script>
-
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
-    crossorigin="anonymous"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -140,12 +137,12 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 30 tutorials by keyword (e.g. Proxmox, Dockhand, Arcane, Komodo)..." autocomplete="off" aria-label="Search tutorials">
+      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 25 tutorials by keyword (e.g. Proxmox, Dockhand, Arcane, Komodo)..." autocomplete="off" aria-label="Search tutorials">
     </div>
 
     <!-- Category Filter Controls -->
     <div class="category-filters">
-      <button class="filter-btn active" data-filter="all">All Topics (30)</button>
+      <button class="filter-btn active" data-filter="all">All Topics (25)</button>
       <button class="filter-btn" data-filter="obsidian">Obsidian &amp; PKM</button>
       <button class="filter-btn" data-filter="proxmox">Proxmox &amp; Home Lab</button>
       <button class="filter-btn" data-filter="docker">Docker &amp; Containers</button>
@@ -207,34 +204,6 @@
           </div>
         </article>
 
-        <!-- Post 28: Stop Using Chrome Manifest V3 vs Firefox -->
-        <article class="card" data-category="networking">
-          <div class="card-image-wrapper">
-            <a href="posts/stop-using-chrome-manifest-v3-firefox.html">
-              <picture>
-                <source srcset="images/stop-using-chrome-manifest-v3.webp" type="image/webp">
-                <img class="card-image" src="images/stop-using-chrome-manifest-v3.jpg" alt="Stop Using Chrome Manifest V3 vs Firefox Guide Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Privacy &amp; Security</span>
-              <span>-</span>
-              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
-            </div>
-            <h3 class="card-title"><a href="posts/stop-using-chrome-manifest-v3-firefox.html">The Honest Truth: Why You Should Stop Using Chrome (Manifest V3 vs. Firefox)</a></h3>
-            <p class="card-excerpt">
-              Manifest V3 permanently removed classic uBlock Origin from standard Chrome. See our side-by-side adblock-tester.com benchmark (100/100 on Firefox vs. 91/100 on Chrome), the 2024 to 2026 phase-out timeline, and how to migrate in 5 minutes.
-            </p>
-            <div class="card-footer"
-              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-              <span class="card-date">November 2026</span>
-              <a href="posts/stop-using-chrome-manifest-v3-firefox.html" id="readPostBtn-chrome-mv3" class="btn btn-outline btn-sm">Read Post</a>
-            </div>
-          </div>
-        </article>
-
         <!-- Post 27: Dockhand Docker Manager Portainer Alternative -->
         <article class="card" data-category="docker proxmox">
           <div class="card-image-wrapper">
@@ -291,34 +260,6 @@
           </div>
         </article>
 
-        <!-- Post 25: AdGuard Home 1.0 Beta Setup Guide -->
-        <article class="card" data-category="proxmox networking">
-          <div class="card-image-wrapper">
-            <a href="posts/adguard-home-1-0-beta-setup-guide.html">
-              <picture>
-                <source srcset="images/Setup%20Adguard.webp" type="image/webp">
-                <img class="card-image" src="images/Setup%20Adguard.png" alt="AdGuard Home 1.0 Beta Ubuntu LXC Setup Guide Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">DNS &amp; Security</span>
-              <span>-</span>
-              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
-            </div>
-            <h3 class="card-title"><a href="posts/adguard-home-1-0-beta-setup-guide.html">Setting Up AdGuard Home 1.0 Beta in an Ubuntu LXC Container</a></h3>
-            <p class="card-excerpt">
-              Deploy the redesigned AdGuard Home 1.0 Beta with zero Docker overhead. Fix Ubuntu port 53 stub conflicts, configure custom adlists, and explore 1-click service blocking.
-            </p>
-            <div class="card-footer"
-              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-              <span class="card-date">November 2026</span>
-              <a href="posts/adguard-home-1-0-beta-setup-guide.html" id="readPostBtn-adguard-1-0-beta" class="btn btn-outline btn-sm">Read Post</a>
-            </div>
-          </div>
-        </article>
-
         <!-- Post 24: Obsidian Flashcards True Recall FSRS -->
         <article class="card" data-category="obsidian">
           <div class="card-image-wrapper">
@@ -331,7 +272,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Obsidian &amp; PKM</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Obsidian &amp; PKM</span>
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
@@ -359,7 +300,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Virtualization</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Virtualization</span>
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
@@ -443,7 +384,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Obsidian</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Obsidian</span>
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
@@ -499,7 +440,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Obsidian Sync</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Obsidian Sync</span>
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
@@ -528,7 +469,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Self-Hosted</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Self-Hosted</span>
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
@@ -545,7 +486,7 @@
         </article>
 
         <!-- Post 16: Uptime Kuma Dashboard -->
-        <article class="card" data-category="proxmox">
+        <article class="card" data-category="proxmox networking">
           <div class="card-image-wrapper">
             <a href="posts/uptime-kuma-server-monitoring-setup.html">
               <picture>
@@ -601,7 +542,7 @@
         </article>
 
         <!-- Post 14: Gotify Self-Hosted Alerts -->
-        <article class="card" data-category="docker">
+        <article class="card" data-category="docker networking">
           <div class="card-image-wrapper">
             <a href="posts/gotify-self-hosted-push-notifications.html">
               <picture>
@@ -640,7 +581,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Self-Hosted</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Self-Hosted</span>
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
@@ -752,7 +693,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Self-Hosted</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Self-Hosted</span>
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
@@ -792,90 +733,6 @@
               style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
               <span class="card-date">June 2026</span>
               <a href="posts/docker-vs-podman.html" id="readPostBtn-docker-vs-podman" class="btn btn-outline btn-sm">Read Post</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tutorial 7: Pi-hole & YouTube Ads -->
-        <article class="card" data-category="networking">
-          <div class="card-image-wrapper">
-            <a href="posts/pihole-youtube-ads-truth.html">
-              <picture>
-                <source srcset="images/The%20Honest%20Truth%20About%20Pi-hole%20%26%20YouTube%20Ads.webp" type="image/webp">
-                <img class="card-image" src="images/The%20Honest%20Truth%20About%20Pi-hole%20%26%20YouTube%20Ads.png" alt="Pi-hole YouTube Ads Tutorial Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: #10b981;">Home Lab</span>
-              <span>•</span>
-              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
-            </div>
-            <h3 class="card-title"><a href="posts/pihole-youtube-ads-truth.html">The Honest Truth About Pi-hole & YouTube Ads</a></h3>
-            <p class="card-excerpt">
-              Stop wasting time trying to force Pi-hole to block YouTube ads. Here is why it fails, and the 3 best workarounds for PC, Smart TVs, and mobile.
-            </p>
-            <div class="card-footer"
-              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-              <span class="card-date">June 2026</span>
-              <a href="posts/pihole-youtube-ads-truth.html" id="readPostBtn-pihole-youtube-ads-truth" class="btn btn-outline btn-sm">Read Post</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tutorial 6: Pi-hole Smart Blocking & Custom Lists -->
-        <article class="card" data-category="networking">
-          <div class="card-image-wrapper">
-            <a href="posts/pihole-smart-blocking-custom-lists.html">
-              <picture>
-                <source srcset="images/Pi-hole%20Smart%20Blocking%20%26%20Custom%20Lists.webp" type="image/webp">
-                <img class="card-image" src="images/Pi-hole%20Smart%20Blocking%20%26%20Custom%20Lists.png" alt="Pi-hole Smart Blocking Tutorial Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: #10b981;">Home Lab</span>
-              <span>•</span>
-              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
-            </div>
-            <h3 class="card-title"><a href="posts/pihole-smart-blocking-custom-lists.html">Pi-hole Smart Blocking & Custom Lists</a></h3>
-            <p class="card-excerpt">
-              Customize your Pi-hole blocking rules with Group Management and expand your network protection with community blocklists.
-            </p>
-            <div class="card-footer"
-              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-              <span class="card-date">June 2026</span>
-              <a href="posts/pihole-smart-blocking-custom-lists.html" id="readPostBtn-pihole-smart-blocking-custom-lists" class="btn btn-outline btn-sm">Read Post</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tutorial 5: Pi-hole Deployment -->
-        <article class="card" data-category="networking proxmox">
-          <div class="card-image-wrapper">
-            <a href="posts/pihole-installation-guide.html">
-              <picture>
-                <source srcset="images/Stop%20Network%20Ads%20Deploy%20Pi-hole.webp" type="image/webp">
-                <img class="card-image" src="images/Stop%20Network%20Ads%20Deploy%20Pi-hole.png" alt="Pi-hole Tutorial Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: #10b981;">Home Lab</span>
-              <span>•</span>
-              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
-            </div>
-            <h3 class="card-title"><a href="posts/pihole-installation-guide.html">Stop Network Ads: Deploy Pi-hole on Proxmox LXC</a></h3>
-            <p class="card-excerpt">
-              Deploy Pi-hole inside a lightweight Linux Container on Proxmox to block ads network-wide before they hit your devices.
-            </p>
-            <div class="card-footer"
-              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-              <span class="card-date">June 2026</span>
-              <a href="posts/pihole-installation-guide.html" id="readPostBtn-pihole-installation-guide" class="btn btn-outline btn-sm">Read Post</a>
             </div>
           </div>
         </article>
@@ -948,7 +805,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Obsidian Workflow</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Obsidian Workflow</span>
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>

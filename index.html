@@ -12,7 +12,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -67,7 +68,7 @@
     "@type": "Organization",
     "name": "TechSimpld",
     "url": "https://techsimpld.com/",
-    "logo": "https://techsimpld.com/images/obsidian-vault.png",
+    "logo": "https://techsimpld.com/favicon.png",
     "sameAs": [
       "https://youtube.com/@TechSimpld",
       "https://github.com/techsimpld"
@@ -135,7 +136,7 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="badge">
-        <span class="logo-dot" style="background-color: var(--accent-purple); box-shadow: var(--glow-accent);"></span>
+        <span class="logo-dot" style="background-color: var(--accent-purple-text); box-shadow: var(--glow-accent);"></span>
         Real-World Home Lab Tutorials
       </div>
       <h1 class="hero-title">Build Your Home Lab.<br><span>Zero Fluff.</span></h1>
@@ -243,7 +244,33 @@
       </div>
       
       <div class="tutorials-grid">
-        <!-- Card 0: Dockhand vs Arcane vs Komodo -->
+        <!-- Card 0: Proxmox VE 9.3 Zero-Downtime Cluster Upgrade -->
+        <article class="card">
+          <div class="card-image-wrapper">
+            <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
+              <picture>
+                <source srcset="images/proxmox-9-3-zero-downtime-upgrade.webp" type="image/webp">
+                <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.jpg" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Preview" loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-category" style="color: var(--accent-cyan);">Proxmox &amp; Home Lab</span>
+              <span>•</span>
+              <span class="card-date">Nov 2026</span>
+            </div>
+            <h3 class="card-title"><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3: Zero-Downtime 3-Node Cluster Upgrade</a></h3>
+            <p class="card-excerpt">
+              Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Covers PBS 4.2.14, bulk live migration, APT History, and native HA Maintenance Mode.
+            </p>
+            <div class="card-footer">
+              <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html" class="card-readmore">Read Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 1: Dockhand vs Arcane vs Komodo -->
         <article class="card">
           <div class="card-image-wrapper">
             <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
@@ -269,58 +296,6 @@
           </div>
         </article>
 
-        <!-- Card 1: Stop Using Chrome (Manifest V3 vs Firefox) -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/stop-using-chrome-manifest-v3-firefox.html">
-              <picture>
-                <source srcset="images/stop-using-chrome-manifest-v3.webp" type="image/webp">
-                <img class="card-image" src="images/stop-using-chrome-manifest-v3.jpg" alt="Stop Using Chrome Manifest V3 vs Firefox Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Privacy &amp; Security</span>
-              <span>•</span>
-              <span class="card-date">Nov 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/stop-using-chrome-manifest-v3-firefox.html">The Honest Truth: Why You Should Stop Using Chrome</a></h3>
-            <p class="card-excerpt">
-              Manifest V3 ended classic uBlock Origin on Chrome. Compare webRequest vs. declarativeNetRequest, live 100/100 vs. 91/100 test scores, and how to switch to Firefox in 5 minutes.
-            </p>
-            <div class="card-footer">
-              <a href="posts/stop-using-chrome-manifest-v3-firefox.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 1: AdGuard Home 1.0 Beta -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/adguard-home-1-0-beta-setup-guide.html">
-              <picture>
-                <source srcset="images/Setup%20Adguard.webp" type="image/webp">
-                <img class="card-image" src="images/Setup%20Adguard.png" alt="Setting Up AdGuard Home 1.0 Beta Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">DNS &amp; Security</span>
-              <span>•</span>
-              <span class="card-date">Nov 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/adguard-home-1-0-beta-setup-guide.html">Setting Up AdGuard Home 1.0 Beta in an Ubuntu LXC</a></h3>
-            <p class="card-excerpt">
-              Deploy AdGuard Home's redesigned 1.0 Beta bare-metal in Proxmox. Fix Ubuntu port 53 stub conflicts, configure custom adlists, and explore 1-click service blocking.
-            </p>
-            <div class="card-footer">
-              <a href="posts/adguard-home-1-0-beta-setup-guide.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-
         <!-- Card 2: Obsidian Flashcards True Recall -->
         <article class="card">
           <div class="card-image-wrapper">
@@ -333,7 +308,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Obsidian &amp; PKM</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Obsidian &amp; PKM</span>
               <span>•</span>
               <span class="card-date">Nov 2026</span>
             </div>
@@ -500,16 +475,16 @@
         <article class="card">
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Track 02</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Track 02</span>
               <span>•</span>
               <span class="card-date">Network &amp; Security</span>
             </div>
-            <h3 class="card-title"><a href="posts/cloudflare-zero-trust-tunnel-guide.html">Zero-Trust Networking &amp; DNS Filtering</a></h3>
+            <h3 class="card-title"><a href="posts/cloudflare-zero-trust-tunnel-guide.html">Zero-Trust Networking &amp; Self-Hosted Infrastructure</a></h3>
             <p class="card-excerpt">
-              Eliminate exposed router ports and ISP tracking across your local subnet. Deploy redundant DNS sinkholes with AdGuard Home and Pi-hole, route external traffic through outbound Cloudflare Zero Trust tunnels, and monitor service uptime with self-hosted push alerts.
+              Eliminate exposed router ports and keep private services under your own roof. Route external traffic safely through outbound Cloudflare Zero Trust tunnels, self-host Nextcloud storage, and monitor service uptime with instant push alerts.
             </p>
             <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; font-size: 0.875rem; line-height: 1.9;">
-              <li>&rarr; <a href="posts/adguard-home-1-0-beta-setup-guide.html" style="color: var(--text-secondary);">AdGuard Home 1.0 Beta Ubuntu LXC Deployment</a></li>
+              <li>&rarr; <a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html" style="color: var(--text-secondary);">Nextcloud on Proxmox + Cloudflare Tunnel</a></li>
               <li>&rarr; <a href="posts/cloudflare-zero-trust-tunnel-guide.html" style="color: var(--text-secondary);">Cloudflare Zero Trust Remote Access Guide</a></li>
               <li>&rarr; <a href="posts/uptime-kuma-server-monitoring-setup.html" style="color: var(--text-secondary);">Uptime Kuma &amp; Gotify Instant Push Alerting</a></li>
             </ul>
@@ -578,7 +553,7 @@
         <article class="card">
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Hypervisor Capacity</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Hypervisor Capacity</span>
             </div>
             <h3 class="card-title"><a href="tools/proxmox-resource-sizer.html">Proxmox LXC &amp; VM Resource Sizer</a></h3>
             <p class="card-excerpt">
@@ -614,7 +589,7 @@
           <div class="badge badge-cyan" style="margin-bottom: 1rem;">20+ Years Enterprise IT Experience</div>
           <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Tested on Real Bare-Metal Hardware</h2>
           <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">
-            TechSimpld is built and maintained by a Microsoft Certified Systems Engineer (MCSA) with over two decades of experience managing enterprise virtualization and multi-datacenter storage architecture. Every command block, systemd unit, and network diagram published here is validated in our physical Proxmox testing cluster before publication.
+            TechSimpld is built and maintained by Chuck, a Microsoft Certified Systems Engineer (MCSA) with over two decades of experience managing enterprise virtualization and multi-datacenter storage architecture. Every command block, systemd unit, and network diagram published here is validated in our physical Proxmox testing cluster before publication.
           </p>
           <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
             We focus on practical, reproducible configurations for hobbyists and self-hosters who want enterprise reliability without enterprise licensing costs or cloud lock-in.
@@ -625,10 +600,10 @@
           <h3 style="font-size: 1.05rem; margin-bottom: 1rem; color: var(--text-primary);">Reference Home Lab Specifications</h3>
           <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.85;">
             <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Hypervisor Cluster:</strong> 3-Node Proxmox VE 9.2 Cluster (Dell OptiPlex 9020 hosts, Intel Core i7-4770 @ 3.40GHz, 32GB DDR3 RAM per node, Ceph SSD pools)
+              <strong style="color: var(--text-primary);">Hypervisor Cluster:</strong> 3-Node Proxmox VE 9.3 Cluster (Dell OptiPlex 9020 hosts, Intel Core i7-4770 @ 3.40GHz, 32GB DDR3 RAM per node, Ceph SSD pools)
             </li>
             <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Network &amp; DNS Stack:</strong> 1GbE VLAN-segmented switching, redundant Pi-hole &amp; AdGuard Home LXC resolvers, Cloudflare Zero Trust tunnels
+              <strong style="color: var(--text-primary);">Network &amp; Security Stack:</strong> 1GbE VLAN-segmented switching, local DNS resolvers, and outbound Cloudflare Zero Trust tunnels
             </li>
             <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
               <strong style="color: var(--text-primary);">Automation &amp; Observability:</strong> Terraform IaC provisioning, Docker &amp; Podman rootless stacks, Uptime Kuma &amp; Gotify alerting

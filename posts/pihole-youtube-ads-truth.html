@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -20,16 +21,12 @@
     gtag('config', 'G-1KFGHVDB66');
   </script>
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
-    crossorigin="anonymous"></script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Honest Truth About Pi-hole & YouTube Ads | TechSimpld</title>
   <meta name="description" content="Did you set up a Pi-hole only to realize it isn't blocking YouTube ads? Learn the honest truth about DNS blocking and discover 3 working workarounds.">
   <link rel="canonical" href="https://techsimpld.com/posts/pihole-youtube-ads-truth.html">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, follow">
 
   <!-- Open Graph / SEO -->
   <meta property="og:locale" content="en_US">
@@ -62,7 +59,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -73,7 +71,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Stop wasting time trying to force Pi-hole to block YouTube ads. Here is why it fails, and the 3 best workarounds for PC, Smart TVs, and mobile phones."
@@ -107,7 +105,7 @@
         "name": "What is the most effective ad-blocking strategy for YouTube on Smart TVs and mobile?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For Android TV and Fire TV devices, use open-source clients like SmartTube. For Android mobile, use ReVanced. For desktop browsers, pair Pi-hole (for background telemetry and tracker sinking) with uBlock Origin or Brave Browser for in-stream video filtering."
+          "text": "On desktop browsers, pair Pi-hole (for background telemetry and third-party tracker filtering) with uBlock Origin on Firefox or Brave Shields. On iOS and mobile devices, watching via a mobile browser with a content blocker is far safer than sideloading unverified third-party APKs. On Smart TVs and streaming boxes, YouTube Premium remains the only reliable, zero-maintenance way to remove pre-roll video ads."
         }
       }
     ]
@@ -154,6 +152,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -185,10 +184,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -199,14 +198,14 @@
               </svg>
               <span>June 22, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>6 Min Read</span>
+              <span>8 Min Read</span>
             </div>
           </div>
         </header>
@@ -272,9 +271,9 @@
             For this, I use <strong>uBlock Origin</strong> exclusively, and I strongly recommend you do the same. (Please be aware: Do not use "AdBlock Plus" or the standard "uBlock" extension, as those companies have controversial monetization models that sometimes allow paid "acceptable ads" to slip through the filter).
           </p>
           <ul>
-            <li>Open your primary desktop browser (whether that is Chrome, Firefox, Brave, or Edge).</li>
-            <li>Navigate to your browser's official extension store and search precisely for "uBlock Origin" (look for the maroon shield logo).</li>
-            <li>Click Install. You are completely done. There is zero configuration required out of the box.</li>
+            <li>Open your primary desktop browser (Firefox or Brave are recommended; standard Google Chrome now enforces Manifest V3, which restricts classic uBlock Origin to uBlock Origin Lite).</li>
+            <li>Navigate to your browser's official extension store (for example, Firefox Add-ons) and install <strong>uBlock Origin</strong> by Raymond Hill.</li>
+            <li>No manual filter tuning is required out of the box.</li>
           </ul>
           <p>
             This setup creates a brilliant layered defense. Your Pi-hole handles the background network telemetry and stops smart devices from phoning home, while uBlock Origin handles the heavy lifting of stripping the video ads right out of the YouTube web player. It is the perfect, frictionless combination for desktop users.
@@ -334,7 +333,7 @@
             <details class="faq-item">
               <summary class="faq-question">What is the most effective ad-blocking strategy for YouTube on Smart TVs and mobile?</summary>
               <div class="faq-answer">
-                For Android TV and Fire TV devices, use open-source clients like SmartTube. For Android mobile, use ReVanced. For desktop browsers, pair Pi-hole (for background telemetry and tracker sinking) with uBlock Origin or Brave Browser for in-stream video filtering.
+                On desktop browsers, pair Pi-hole (for background telemetry and third-party tracker filtering) with uBlock Origin on Firefox or Brave Shields. On iOS and mobile devices, watching via a mobile browser with a content blocker avoids the security risks of sideloading unverified APKs. On Smart TVs, YouTube Premium remains the only reliable, zero-maintenance solution.
               </div>
             </details>
           </section>
@@ -353,18 +352,18 @@
           <div class="callout callout-info" style="margin: 2rem 0;">
           <div class="callout-title">Prefer a Visual Walkthrough?</div>
             <p style="margin-bottom: 0;">
-              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=rpsO0WJvUJQ" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=rpsO0WJvUJQ" target="_blank" rel="noopener noreferrer">Watch the The Honest Truth About Pi-hole & YouTube Ads walkthrough on YouTube</a>.
             </p>
           </div>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -382,8 +381,7 @@
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for freemium SaaS
-            tools.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -420,6 +418,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Compare local open-weight LLMs via Ollama against cloud models like Claude. Learn how tokenization, chunk overlap, and VRAM limits impact real-world performance."
@@ -123,6 +125,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -154,10 +157,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>-</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -166,16 +169,16 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span>September 2026</span>
+              <span>September 28, 2026</span>
             </div>
-            <span>-</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>15 Min Read</span>
+              <span>6 Min Read</span>
             </div>
           </div>
         </header>
@@ -283,7 +286,7 @@
           <h3>1. Cloud Giants (Anthropic Claude, OpenAI GPT-4o)</h3>
           <ul>
             <li><strong>Infrastructure:</strong> Racks of enterprise-grade Nvidia H100 and B200 GPUs deployed in hyperscale data centers.</li>
-            <li><strong>Strengths:</strong> Massive parameter scales (hundreds of billions of parameters), colossal context windows (up to 200,000+ tokens), superior code generation, and complex multi-step reasoning.</li>
+            <li><strong>Strengths:</strong> Large parameter scales (hundreds of billions of parameters), colossal context windows (up to 200,000+ tokens), superior code generation, and complex multi-step reasoning.</li>
             <li><strong>Trade-offs:</strong> Your raw data leaves your home network. Requires active internet connectivity and per-token API charges or ongoing $20/month subscriptions.</li>
           </ul>
 
@@ -291,8 +294,8 @@
           <ul>
             <li><strong>Infrastructure:</strong> Runs locally on your workstation, MacBook (Apple Silicon Unified Memory), or homelab server using efficient C++ inference runtimes like <code>llama.cpp</code>.</li>
             <li><strong>Models:</strong> Llama 3, Mistral, Gemma, and DeepSeek running at 4-bit and 8-bit quantization (GGUF).</li>
-            <li><strong>Strengths:</strong> 100% data privacy. Zero subscription fees, zero API charges per prompt, and works completely offline during internet outages.</li>
-            <li><strong>Trade-offs:</strong> Bound by physical GPU VRAM and system memory bandwidth. Chokes on massive context inputs when files exceed local memory limits.</li>
+            <li><strong>Strengths:</strong> 100% data privacy. Zero subscription fees, zero API charges per prompt, and works offline during internet outages.</li>
+            <li><strong>Trade-offs:</strong> Bound by physical GPU VRAM and system memory bandwidth. Struggles with very long context inputs when files exceed local memory limits.</li>
           </ul>
 
           <h2>The Side-by-Side Stress Test: Software Crash Log Analysis</h2>
@@ -341,7 +344,7 @@
 
           <h3>Pick Cloud AI (Claude / Anthropic) When:</h3>
           <ul>
-            <li>You need deep analytical reasoning across massive documents, books, or multi-file repositories.</li>
+            <li>You need deep analytical reasoning across long documents, books, or multi-file repositories.</li>
             <li>You are debugging extensive multi-thousand-line crash dumps or complex software architectures.</li>
             <li>You need multimodal image recognition (auditing rack layouts, reading wiring diagrams).</li>
           </ul>
@@ -363,7 +366,7 @@
 
           <h2>Summary and Next Steps</h2>
           <p>
-            Local AI gives you unmatched privacy, total data sovereignty, and zero ongoing costs. Cloud AI gives you massive scale, deep reasoning, and near-infinite context windows. Knowing how they differ under the hood ensures you deploy the right tool for the right job in your personal productivity lab.
+            Local AI gives you unmatched privacy, total data sovereignty, and zero ongoing costs. Cloud AI gives you frontier scale, deep reasoning, and near-infinite context windows. Knowing how they differ under the hood ensures you deploy the right tool for the right job in your personal productivity lab.
           </p>
 
           <h2>Helpful Resources & Further Reading</h2>
@@ -382,12 +385,12 @@
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -404,7 +407,7 @@
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. Direct, step-by-step guides for homelabs, Docker, and self-hosted tools.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -440,6 +443,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

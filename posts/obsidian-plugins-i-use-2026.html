@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -65,7 +66,8 @@
     "dateModified": "2026-11-02T10:00:00-05:00",
     "author": {
       "@type": "Person",
-      "name": "TechSimpld",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
       "url": "https://techsimpld.com/about.html",
       "jobTitle": "MCSA Certified Systems Engineer",
       "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
@@ -76,7 +78,7 @@
       "name": "TechSimpld",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techsimpld.com/images/obsidian-vault.png"
+        "url": "https://techsimpld.com/favicon.png"
       }
     },
     "description": "Transform Obsidian from a basic notepad into a fully automated, visual project management system using Kanban, Dataview, and Templater."
@@ -123,6 +125,7 @@
         <li><a href="/" class="nav-link">Home</a></li>
         <li><a href="../about.html" class="nav-link">About</a></li>
         <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
         <li><a href="../resources.html" class="nav-link">Resources</a></li>
         <li><a href="../tools.html" class="nav-link">Tools</a></li>
         <li><a href="../contact.html" class="nav-link">Contact</a></li>
@@ -154,10 +157,10 @@
 
           <div class="article-meta">
             <div class="article-meta-item">
-              <div class="author-avatar">TS</div>
-              <span>By <strong>TechSimpld</strong></span>
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -168,14 +171,14 @@
               </svg>
               <span>June 5, 2026</span>
             </div>
-            <span>•</span>
+            <span>&bull;</span>
             <div class="article-meta-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>8 Min Read</span>
+              <span>7 Min Read</span>
             </div>
           </div>
         </header>
@@ -191,13 +194,13 @@
             <figcaption class="article-featured-caption">Core community plugins powering dynamic note queries and automated Markdown templates in Obsidian.</figcaption>
           </figure>
           <p>
-            Out of the box, Obsidian is a remarkably solid, blazing-fast plain text editor. If you are just writing basic grocery lists or throwing down quick, unformatted thoughts, the core application is perfectly fine. But when I attempted to use it in a professional capacity, to manage complex YouTube video production schedules, intricate long-term homelab project planning, and my daily task execution, the minimalist, plain text approach completely fell apart. Without heavy customization, a growing vault rapidly turns into a chaotic, unsearchable mess of Markdown files that are impossible to navigate efficiently.
+            Out of the box, Obsidian is a fast plain-text Markdown editor. If you are just writing basic grocery lists or throwing down quick, unformatted thoughts, the core application is perfectly fine. But when I attempted to use it in a professional capacity, to manage complex YouTube video production schedules, intricate long-term homelab project planning, and my daily task execution, the minimalist, plain-text setup broke down. Without heavy customization, a growing vault rapidly turns into a chaotic, unsearchable mess of Markdown files that are impossible to navigate efficiently.
           </p>
           <p>
-            The real, undeniable power of Obsidian does not actually lie in the core application itself. The magic lies entirely in the <strong>Community Plugins</strong> ecosystem. These are third-party extensions, written by incredibly talented developers, that completely transform Obsidian from a basic digital notepad into a fully automated, visual project management system that rivals expensive enterprise software.
+            The real, undeniable power of Obsidian does not actually lie in the core application itself. The magic lies entirely in the <strong>Community Plugins</strong> ecosystem. These are third-party extensions, built by community developers, that turn a plain Markdown folder into a structured project tracker.
           </p>
           <p>
-            Over the past few years, I have personally tested dozens of different plugins. I can confidently tell you that 90% of them are unnecessary distractions that will only slow down your workflow and clutter your interface. In this guide, I am going to show you the exact three core plugins that I rely on every single day. We are going to set them up together, step-by-step, in under 15 minutes. By the time we are done, you will have a system that automates your daily logs, visually organizes your active projects, and dynamically indexes your notes so you never lose information again. Best of all, absolutely no coding background is required.
+            Over the past few years, I have personally tested dozens of different plugins. I can confidently tell you that 90% of them are unnecessary distractions that will only slow down your workflow and clutter your interface. In this guide, I walk through the three community plugins I use every day to automate daily notes, track multi-step builds, and index project files without writing custom scripts.
           </p>
 
           <h2>Prerequisite: Enabling Community Plugins</h2>
@@ -208,15 +211,15 @@
             <li>Open the main <strong>Settings</strong> menu by clicking the gear icon in the bottom left corner of the app.</li>
             <li>Click on <strong>Community plugins</strong> located in the left sidebar navigation.</li>
             <li>You will see a warning message about security. Click the button to <strong>Turn off Safe Mode</strong>.</li>
-            <li>Once Safe Mode is disabled, click the <strong>Browse</strong> button to access the massive directory of available plugins.</li>
+            <li>Once Safe Mode is disabled, click the <strong>Browse</strong> button to browse the community plugin directory.</li>
           </ul>
 
           <h2>1. Kanban: Visual Project Management Mastery</h2>
           <p>
-            If you have ever used Trello, Asana, or the board view in Notion, you already know how absolutely crucial visual task management is for complex work. Standard bullet point checklists are terrible for tracking projects that span multiple days or involve several moving parts. Staring at a list of 40 text-based tasks is demoralizing. 
+            If you have ever used Trello, Asana, or the board view in Notion, you know how much easier visual boards are for multi-step projects. Standard bullet point checklists are terrible for tracking projects that span multiple days or involve several moving parts. Staring at a list of 40 text-based tasks is demoralizing. 
           </p>
           <p>
-            The <strong>Kanban</strong> plugin (developed by <em>mgmeyers</em>) completely fixes this problem. It miraculously converts a standard, plain Markdown note into a highly interactive, drag-and-drop kanban board. I use this plugin exclusively to manage my entire YouTube content calendar, my server deployment pipelines, and my weekly personal goals.
+            The <strong>Kanban</strong> plugin (developed by <em>mgmeyers</em>) turns a standard Markdown note into a drag-and-drop board. I use this plugin exclusively to manage my entire YouTube content calendar, my server deployment pipelines, and my weekly personal goals.
           </p>
           <h3>How to Implement the Kanban Plugin:</h3>
           <ul>
@@ -238,10 +241,10 @@
 
           <h2>2. Dataview: Dynamic Database Engine for Markdown</h2>
           <p>
-            If there is one plugin that defines the power of Obsidian, it is Dataview. Developed by <em>blacksmithgu</em>, Dataview is arguably the most powerful plugin in the entire ecosystem. It effectively acts as a live, real-time SQL query engine specifically for your plain text notes.
+            Developed by <em>blacksmithgu</em>, Dataview acts like a lightweight query engine over your Markdown frontmatter and tags.
           </p>
           <p>
-            Before I discovered Dataview, if I wanted a list of every active project I was working on, I had to manually maintain an "Index" note. Every time I started a new project, I had to remember to go to the Index note and manually type out a link to the new project. When a project was finished, I had to manually delete the link. It was tedious and prone to human error. With Dataview, I completely abandoned manual indexing. Now, I just tag my project notes with <code>#project</code>, and I write a tiny script to pull them all into a table automatically.
+            Before I discovered Dataview, if I wanted a list of every active project I was working on, I had to manually maintain an "Index" note. Every time I started a new project, I had to remember to go to the Index note and manually type out a link to the new project. When a project was finished, I had to manually delete the link. It was tedious and prone to human error. With Dataview, I stopped maintaining manual index notes. Now, I just tag my project notes with <code>#project</code>, and I write a tiny script to pull them all into a table automatically.
           </p>
           <h3>How to Implement Dataview:</h3>
           <ul>
@@ -253,12 +256,12 @@ LIST
 FROM "Recipes"
 ```</code></pre>
           <p>
-            The absolute second you click your mouse outside of that code block, Dataview will execute the script and render a live, clickable list of every single file located inside your "Recipes" folder. If you create a brand new recipe file tomorrow, you do not have to touch this query; the new file will magically appear in the list automatically. You can build complex tables sorting by date modified, filtering by tags, or excluding specific folders. It completely eliminates manual indexing and ensures nothing ever gets lost in your vault.
+            The absolute second you click your mouse outside of that code block, Dataview will execute the script and render a live, clickable list of every single file located inside your "Recipes" folder. If you create a brand new recipe file tomorrow, you do not have to touch this query; the new file will magically appear in the list automatically. You can build complex tables sorting by date modified, filtering by tags, or excluding specific folders. It eliminates manual indexing and ensures nothing ever gets lost in your vault.
           </p>
 
           <h2>3. Templater: True Workflow Automation</h2>
           <p>
-            Obsidian ships with a core template feature built-in, but to be frank, it is incredibly weak and limited. The community plugin <strong>Templater</strong> (built by <em>SilentVoid13</em>) is a massive, essential upgrade because it allows you to execute dynamic Javascript commands at the exact moment a template is inserted into a file.
+            Obsidian's built-in Templates plugin covers only basic date insertion. <strong>Templater</strong> (by <em>SilentVoid13</em>) adds dynamic JavaScript expressions because it allows you to execute dynamic Javascript commands at the exact moment a template is inserted into a file.
           </p>
           <p>
             I rely heavily on Templater to automatically generate my daily logs and meeting notes. Instead of manually typing out today's date, copying formatting, and structuring headers every single morning before I start working, Templater handles all the heavy lifting for me the second I trigger it.
@@ -294,9 +297,9 @@ FROM "Recipes"
             Setting up these advanced plugins can sometimes be tricky. Here are the most common issues you will run into, and how to quickly resolve them:
           </p>
           <ul>
-            <li><strong>My Dataview tables are completely empty:</strong> This is almost always a syntax error. Dataview tags and folder paths are strictly case-sensitive. A query looking for <code>#project</code> will completely ignore a note tagged with <code>#Project</code>. Double-check your spelling, and ensure you have not placed accidental spaces in your YAML frontmatter variables at the top of your files.</li>
+            <li><strong>My Dataview tables are empty:</strong> This is almost always a syntax error. Dataview tags and folder paths are strictly case-sensitive. A query looking for <code>#project</code> will ignore a note tagged with <code>#Project</code>. Double-check your spelling, and ensure you have not placed accidental spaces in your YAML frontmatter variables at the top of your files.</li>
             <li><strong>Templater tags aren't resolving into dates:</strong> If you trigger a template and see the raw <code>&lt;% %&gt;</code> code sitting on the page instead of the actual date, you likely made a common mistake: you used Obsidian's default core "Insert template" command. You must specifically use the <em>Templater: Open Insert Template modal</em> command (I highly recommend binding this to <code>Alt+N</code> in your hotkey settings) for the Javascript scripts to actually execute.</li>
-            <li><strong>My overall vault performance is lagging:</strong> While the three specific plugins we discussed today are highly optimized and very fast, installing 40 other random plugins just because they look cool will absolutely cripple Obsidian's speed and drain your laptop battery. Treat plugins like physical tools in a workshop: only install what you actively, consistently use.</li>
+            <li><strong>My overall vault performance is lagging:</strong> While the three specific plugins we discussed today are highly optimized and very fast, installing 40 other random plugins just because they look cool slows down Obsidian startup and adds unnecessary mobile sync overhead. Treat plugins like physical tools in a workshop: only install what you actively, consistently use.</li>
           </ul>
 
           <figure class="article-featured-figure">
@@ -317,7 +320,7 @@ FROM "Recipes"
           
           <div style="margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
             <h4 style="margin-top: 0; color: var(--accent-cyan);">Ready to deploy this system?</h4>
-            <p style="font-size: 0.95rem; margin-bottom: 1.2rem;">If you want to skip the entire manual setup process, you can download my completely pre-configured vault below. Kanban, Dataview, Templater, and my custom CSS themes are already installed, linked, and ready to use immediately.</p>
+            <p style="font-size: 0.95rem; margin-bottom: 1.2rem;">If you want to skip the entire manual setup process, you can download my pre-configured starter vault below. Kanban, Dataview, Templater, and my custom CSS themes are already installed, linked, and ready to use immediately.</p>
             <a href="../downloads/obsidian-starter-vault.zip" download id="downloadObsidianStarterVaultBtn" class="btn btn-primary btn-download" data-resource="Obsidian Starter Vault">
               Download Starter Vault (ZIP)
             </a>
@@ -326,25 +329,25 @@ FROM "Recipes"
           <h2>Official Plugin Resources & Documentation</h2>
           <ul>
             <li><a href="https://obsidian.md/plugins" target="_blank" rel="noopener noreferrer">Official Obsidian Community Plugin Directory</a></li>
-            <li><a href="https://blacksmithgu.github.io/obsidian-dataview/" target="_blank" rel="noopener noreferrer">Dataview Comprehensive Documentation</a></li>
+            <li><a href="https://blacksmithgu.github.io/obsidian-dataview/" target="_blank" rel="noopener noreferrer">Dataview Official Documentation</a></li>
             <li><a href="https://silentvoid13.github.io/Templater/" target="_blank" rel="noopener noreferrer">Templater Official Documentation</a></li>
           </ul>
 
           <div class="callout callout-info" style="margin: 2rem 0;">
           <div class="callout-title">Prefer a Visual Walkthrough?</div>
             <p style="margin-bottom: 0;">
-              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=zpqJfBVppTg" target="_blank" rel="noopener noreferrer">TechSimpld YouTube Tutorial Player</a>.
+              Watch the full build on YouTube: <a href="https://www.youtube.com/watch?v=zpqJfBVppTg" target="_blank" rel="noopener noreferrer">Watch the 3 Obsidian Plugins I Use in 2026 walkthrough on YouTube</a>.
             </p>
           </div>
         </div>
 
         <div class="author-bio-box">
-          <div class="author-bio-avatar" aria-hidden="true">TS</div>
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
           <div class="author-bio-content">
-            <h3>Written by TechSimpld</h3>
+            <h3>Written by Chuck</h3>
             <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
             <p>
-              TechSimpld is maintained by a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily Obsidian production vaults.
             </p>
             <div class="author-bio-links">
               <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
@@ -362,8 +365,7 @@ FROM "Recipes"
         <div class="sidebar-widget">
           <h4 class="widget-title">About TechSimpld</h4>
           <p style="font-size: 0.9rem; margin-bottom: 1rem;">
-            Software and productivity, simplified. We build and share direct, step-by-step guides for freemium SaaS
-            tools.
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
           </p>
           <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
         </div>
@@ -400,6 +402,7 @@ FROM "Recipes"
           <li><a href="/">Home</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
           <li><a href="../resources.html">Resources</a></li>
           <li><a href="../tools.html">Tools</a></li>
           <li><a href="../contact.html">Contact</a></li>

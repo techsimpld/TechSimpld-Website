@@ -11,7 +11,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -374,7 +375,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Obsidian Wallpaper</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Obsidian Wallpaper</span>
               <span>•</span>
               <span style="color: #10b981; font-weight: 600;">Free Image</span>
             </div>
@@ -430,13 +431,13 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: #10b981;">Ad Blocking</span>
+              <span class="card-category" style="color: #10b981;">DNS &amp; Telemetry</span>
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Curated Lists</span>
             </div>
-            <h3 class="card-title">Pi-hole Curated Adlists & Safe Whitelists</h3>
+            <h3 class="card-title">Pi-hole Telemetry &amp; Malware Blocklists</h3>
             <p class="card-excerpt">
-              Tested community blocklists that block telemetry, smart TV trackers, and malware without breaking home banking, streaming video platforms, or Apple/Google services.
+              Tested community DNS blocklists that filter smart TV tracking, malware domains, and telemetry without breaking home banking, streaming apps, or cloud services.
             </p>
             <div class="card-footer"
               style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
@@ -514,7 +515,7 @@
           </div>
           <div class="card-content">
             <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple);">Knowledge Base</span>
+              <span class="card-category" style="color: var(--accent-purple-text);">Knowledge Base</span>
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Docker Blueprint</span>
             </div>
@@ -538,7 +539,7 @@
       <article class="prose" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; padding: 2.25rem; max-width: 100%;">
         <h2 id="resourcesGuideHeading" style="margin-top: 0;">How to Use, Customize, and Verify These Lab Resources</h2>
         <p>
-          Every archive, YAML file, and cheatsheet on this page is exported directly from our 3-node Proxmox VE 9.2 home lab and daily Obsidian production vaults. Before dropping any template onto a live server or personal workstation, review the quick setup notes below so your paths, permissions, and DNS rules match your own environment.
+          Every archive, YAML file, and cheatsheet on this page is exported directly from our 3-node Proxmox VE 9.3 home lab and daily Obsidian production vaults. Before dropping any template onto a live server or personal workstation, review the quick setup notes below so your paths, permissions, and DNS rules match your own environment.
         </p>
 
         <h3>1. Importing the Obsidian Starter Vault Safely</h3>
@@ -559,12 +560,12 @@
           <li><strong>Build custom stacks on the fly:</strong> If you only need two or three services with custom ports and a single companion <code>.env</code> file, generate a tailored stack in your browser with the <a href="tools/docker-compose-generator.html">Docker Compose &amp; .env Generator</a>.</li>
         </ul>
 
-        <h3>3. Applying Pi-hole Blocklists Without Breaking Everyday Apps</h3>
+        <h3>3. Applying DNS Telemetry &amp; Malware Lists Safely</h3>
         <p>
-          Over-aggressive adlists are the number one reason households turn off local DNS filtering. The URLs inside <code>pihole-blocklists.txt</code> focus on telemetry, malware, and smart TV tracking while keeping streaming services, online banking, and mobile push notifications intact.
+          Over-aggressive DNS filter lists are the number one reason households turn off local DNS resolvers. The URLs inside <code>pihole-blocklists.txt</code> focus on telemetry, malware, and smart TV tracking while keeping streaming services, online banking, and mobile push notifications intact.
         </p>
         <p>
-          Add one or two lists at a time under <strong>Adlists</strong> in Pi-hole (or <strong>DNS blocklists</strong> in AdGuard Home), run <code>pihole -g</code> to rebuild Gravity, and monitor the Query Log for 24 hours. Keep the whitelist section from the file handy so you can restore broken subdomains quickly, or follow our <a href="posts/pihole-smart-blocking-custom-lists.html">Pi-hole Smart Blocking &amp; Custom Lists Guide</a> to assign stricter blocklists only to IoT devices while keeping work laptops on a lighter group.
+          Add one or two lists at a time under <strong>Adlists</strong> in your local DNS resolver, run <code>pihole -g</code> to rebuild Gravity, and monitor the Query Log for 24 hours. Keep the whitelist section from the file handy so you can restore broken subdomains quickly.
         </p>
 
         <h3>4. Using the Proxmox CLI Cheatsheet &amp; Cloudflare Checklist</h3>
@@ -597,6 +598,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="posts.html">Posts</a></li>
+          <li><a href="studio.html">Studio</a></li>
           <li><a href="resources.html">Resources</a></li>
           <li><a href="tools.html">Tools</a></li>
           <li><a href="contact.html">Contact</a></li>

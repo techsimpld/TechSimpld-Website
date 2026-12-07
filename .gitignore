@@ -36,6 +36,8 @@ _templates/
 AGENTS.md
 CLAUDE.md
 GEMINI.md
+DESIGN.md
+skills-lock.json
 .antigravitycli/
 brand.md
 brand-*.md

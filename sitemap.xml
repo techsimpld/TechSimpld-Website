@@ -85,12 +85,6 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://techsimpld.com/posts/adguard-home-1-0-beta-setup-guide.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://techsimpld.com/posts/obsidian-flashcards-true-recall-fsrs.html</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -116,24 +110,6 @@
   </url>
   <url>
     <loc>https://techsimpld.com/posts/obsidian-plugins-i-use-2026.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://techsimpld.com/posts/pihole-installation-guide.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://techsimpld.com/posts/pihole-smart-blocking-custom-lists.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://techsimpld.com/posts/pihole-youtube-ads-truth.html</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -243,12 +219,6 @@
   <url>
     <loc>https://techsimpld.com/posts/arcane-docker-watchtower-replacement.html</loc>
     <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://techsimpld.com/posts/stop-using-chrome-manifest-v3-firefox.html</loc>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

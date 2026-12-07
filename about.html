@@ -12,7 +12,8 @@
       'analytics_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'wait_for_update': 500
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
@@ -20,10 +21,6 @@
     gtag('js', new Date());
     gtag('config', 'G-1KFGHVDB66');
   </script>
-
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
-    crossorigin="anonymous"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,15 +55,23 @@
     "name": "About TechSimpld",
     "url": "https://techsimpld.com/about.html",
     "image": "https://techsimpld.com/images/proxmox01-host-specs.png",
-    "description": "Learn more about TechSimpld, our 20-year IT background, and our mission to simplify productivity software, Obsidian, and self-hosted home labs.",
+    "description": "Learn more about Chuck, founder of TechSimpld, our 20-year IT background, and our mission to simplify productivity software, Obsidian, and self-hosted home labs.",
     "mainEntity": {
-      "@type": "Organization",
-      "name": "TechSimpld",
-      "url": "https://techsimpld.com/",
+      "@type": "Person",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
+      "jobTitle": "MCSA Certified Systems Engineer",
+      "url": "https://techsimpld.com/about.html",
       "sameAs": [
         "https://youtube.com/@TechSimpld",
         "https://github.com/techsimpld"
-      ]
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "TechSimpld",
+        "url": "https://techsimpld.com/",
+        "logo": "https://techsimpld.com/favicon.png"
+      }
     }
   }
   </script>
@@ -141,9 +146,7 @@
 
       <h2>The Mission</h2>
       <p>
-        I started TechSimpld because I noticed a massive gap in the tech community: there simply aren't enough
-        tutorials speaking directly to the hobbyist or the non-power user. Far too often, guides are written with the
-        assumption that you already have years of IT experience under your belt.
+        Hi, I'm <strong>Chuck</strong>, the Systems Engineer behind TechSimpld. I started this site because I noticed a massive gap in the tech community: there simply aren't enough tutorials speaking directly to the hobbyist or the non-power user. Far too often, guides are written with the assumption that you already have years of IT experience under your belt.
       </p>
       <p>
         My goal is to break down those barriers. I create step-by-step, easy-to-follow content that helps everyday
@@ -186,7 +189,7 @@
         Every architecture recommendation and tutorial on this site runs directly in our physical testing lab. The environment is built to mirror enterprise-grade reliability while remaining accessible and budget-conscious for home labbers:
       </p>
       <ul>
-        <li><strong>Compute Nodes:</strong> 3-Node Proxmox VE 9.2 High-Availability (HA) cluster (<code>proxmox01</code>, <code>proxmox02</code>, <code>proxmox03</code>) built from refurbished Dell OptiPlex 9020 hosts, each equipped with an Intel Core i7-4770 CPU @ 3.40 GHz (4 cores / 8 threads) and 32 GB of DDR3 memory (96 GB total cluster RAM).</li>
+        <li><strong>Compute Nodes:</strong> 3-Node Proxmox VE 9.3 High-Availability (HA) cluster (<code>proxmox01</code>, <code>proxmox02</code>, <code>proxmox03</code>) built from refurbished Dell OptiPlex 9020 hosts, each equipped with an Intel Core i7-4770 CPU @ 3.40 GHz (4 cores / 8 threads) and 32 GB of DDR3 memory (96 GB total cluster RAM).</li>
         <li><strong>Storage &amp; Backups:</strong> Distributed Ceph storage pools backed by local SSDs across all three nodes, paired with a dedicated Proxmox Backup Server (PBS) running automated nightly deduplicated snapshots.</li>
         <li><strong>Networking &amp; Security:</strong> 1 GbE VLAN-segmented managed switching (isolating home LAN traffic, lab VMs/LXCs on VLAN 100, and Ceph replication traffic on VLAN 200), redundant Pi-hole and AdGuard Home LXC DNS sinks, and encrypted Cloudflare Zero Trust Tunnels with zero open inbound ports.</li>
 
@@ -233,6 +236,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="posts.html">Posts</a></li>
+          <li><a href="studio.html">Studio</a></li>
           <li><a href="resources.html">Resources</a></li>
           <li><a href="tools.html">Tools</a></li>
           <li><a href="contact.html">Contact</a></li>
