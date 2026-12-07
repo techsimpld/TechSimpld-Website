@@ -110,19 +110,19 @@
   display: block;
   width: 100%;
   padding: 0;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: zoom-in;
   text-align: left;
-  box-shadow: var(--neu-extrude-md);
+  box-shadow: none;
   transition: var(--transition-smooth);
 }
 
 .studio-shot-btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--neu-extrude-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .studio-shot-btn img {
@@ -196,15 +196,15 @@
 }
 
 .studio-compare-panel {
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--neu-extrude-md);
+  box-shadow: none;
   padding: 2rem;
 }
 
 .studio-compare-panel.is-selfhosted {
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border-color: rgba(6, 182, 212, 0.35);
 }
 
@@ -327,10 +327,10 @@
 
 /* Tabbed Quickstart Installer */
 .studio-install-shell {
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--neu-extrude-md);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -339,16 +339,16 @@
   flex-wrap: wrap;
   gap: 0.65rem;
   padding: 1rem 1.25rem;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
 }
 
 .studio-tab-btn {
   appearance: none;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   color: var(--text-secondary);
   border: 1px solid var(--border-hairline);
-  box-shadow: var(--neu-extrude-sm);
+  box-shadow: none;
   border-radius: var(--radius-sm);
   padding: 0.65rem 1.1rem;
   min-height: 44px;
@@ -368,7 +368,7 @@
   background: var(--bg-inset);
   color: var(--accent-cyan);
   border-color: rgba(6, 182, 212, 0.4);
-  box-shadow: var(--neu-inset-sm);
+  box-shadow: none;
 }
 
 .studio-tab-panel {
@@ -402,7 +402,7 @@
   position: relative;
   background: var(--bg-inset);
   border: 1px solid var(--border-hairline);
-  box-shadow: var(--neu-inset-md);
+  box-shadow: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
@@ -413,17 +413,17 @@
   align-items: center;
   padding: 0.5rem 0.9rem;
   border-bottom: 1px solid var(--border-color);
-  background: rgba(27, 31, 46, 0.65);
+  background: rgba(10, 11, 15, 0.65);
   font-size: 0.8rem;
   color: var(--text-secondary);
 }
 
 .studio-copy-btn {
   appearance: none;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   color: var(--text-primary);
   border: 1px solid var(--border-hairline);
-  box-shadow: var(--neu-extrude-sm);
+  box-shadow: none;
   border-radius: 8px;
   padding: 0.35rem 0.75rem;
   min-height: 36px;
@@ -463,10 +463,10 @@
 }
 
 .studio-spec-block {
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  box-shadow: var(--neu-extrude-md);
+  box-shadow: none;
   padding: 1.75rem;
 }
 
@@ -516,14 +516,14 @@
 .studio-faq-item {
   background: var(--gradient-card);
   border: 1px solid var(--border-color);
-  box-shadow: var(--neu-extruded-sm);
+  box-shadow: none;
   border-radius: var(--radius-md);
   overflow: hidden;
   transition: var(--transition-smooth);
 }
 
 .studio-faq-item[open] {
-  box-shadow: var(--neu-inset-sm);
+  box-shadow: none;
   border-color: var(--border-focus);
 }
 
@@ -570,7 +570,7 @@
 }
 
 .studio-faq-answer code {
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
@@ -580,10 +580,10 @@
 
 /* Closing Release CTA Band */
 .studio-cta-band {
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
-  box-shadow: var(--neu-extrude-lg);
+  box-shadow: var(--shadow-md);
   padding: 2.75rem;
   display: flex;
   justify-content: space-between;
@@ -679,7 +679,7 @@
 
 .studio-lightbox-body {
   padding: 1rem;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
 }
 
 .studio-lightbox-body img {

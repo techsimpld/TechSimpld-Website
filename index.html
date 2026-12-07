@@ -30,7 +30,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechSimpld | Home Lab Tutorials, Self-Hosted Tools &amp; TechSimpld Studio</title>
   <meta name="description"
-    content="Step-by-step, no-fluff guides for Proxmox, Docker, and Obsidian, plus TechSimpld Studio: our free, open-source self-hosted YouTube analytics and creator CRM.">
+    content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
   <link rel="canonical" href="https://techsimpld.com/">
   <link rel="me" href="https://mastodon.social/@TechSimpld">
   <link rel="alternate" type="application/rss+xml" title="TechSimpld RSS Feed" href="https://techsimpld.com/feed.xml">
@@ -43,14 +43,14 @@
   <meta property="og:url" content="https://techsimpld.com/">
   <meta property="og:title" content="TechSimpld | Home Lab Tutorials, Self-Hosted Tools &amp; TechSimpld Studio">
   <meta property="og:description"
-    content="Step-by-step, no-fluff guides for Proxmox, Docker, and Obsidian, plus TechSimpld Studio: our free, open-source self-hosted YouTube analytics and creator CRM.">
+    content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
   <meta property="og:image" content="https://techsimpld.com/images/studio-analytics-ctr.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TechSimpld | Home Lab Tutorials, Self-Hosted Tools &amp; TechSimpld Studio">
   <meta name="twitter:description"
-    content="Step-by-step, no-fluff guides for Proxmox, Docker, and Obsidian, plus TechSimpld Studio: our free, open-source self-hosted YouTube analytics and creator CRM.">
+    content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
   <meta name="twitter:image" content="https://techsimpld.com/images/studio-analytics-ctr.jpg">
 
   <!-- Structured Data (JSON-LD) -->
@@ -86,7 +86,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
+  <!-- Google Fonts Preconnect & Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
@@ -130,139 +130,70 @@
       </div>
     </div>
   </header>
+
   <!-- Main Content Layout -->
   <main class="main-layout">
 
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Compact Action-First Hero -->
+    <section class="hero-compact" aria-labelledby="homeHeroTitle">
       <div class="badge">
-        <span class="logo-dot" style="background-color: var(--accent-purple-text); box-shadow: var(--glow-accent);"></span>
-        Real-World Home Lab Tutorials
+        <span class="logo-dot" style="background-color: var(--accent-cyan);"></span>
+        Lab-Tested Guides &amp; Self-Hosted Utilities
       </div>
-      <h1 class="hero-title">Build Your Home Lab.<br><span>Zero Fluff.</span></h1>
-      <p class="hero-tagline" style="margin-bottom: 2.5rem;">
-        I test, deploy, and break self-hosted software in my own lab so you do not have to. Get step-by-step, production-ready guides for Proxmox, Docker, and Obsidian, built for people who value their time and data privacy.
+      <h1 class="hero-title" id="homeHeroTitle">Build Your Home Lab.<br><span>Zero Fluff.</span></h1>
+      <p class="hero-tagline">
+        Practical, reproducible guides for Proxmox VE, Docker, and Obsidian—tested on bare-metal hardware by Chuck before publication.
       </p>
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="posts.html" class="btn btn-primary btn-lg">Read the Latest Guides</a>
-        <a href="studio.html" class="btn btn-outline btn-lg">TechSimpld Studio (Open Source)</a>
+      <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
+        <a href="posts.html" class="btn btn-primary btn-lg">Browse All 25 Guides</a>
+        <a href="tools.html" class="btn btn-outline btn-lg">Open Free Web Tools</a>
       </div>
+
+      <!-- Quick-Jump Topic Bar -->
+      <nav class="quick-topics" aria-label="Jump to homepage sections">
+        <a href="#recent-tutorials" class="quick-topic-pill">Latest Guides</a>
+        <a href="#learning-tracks" class="quick-topic-pill">Start Here Tracks</a>
+        <a href="#lab-tools" class="quick-topic-pill">5 Browser Tools</a>
+        <a href="#open-source-downloads" class="quick-topic-pill">TechSimpld Studio &amp; Vault</a>
+        <a href="#about-lab" class="quick-topic-pill">Lab Hardware</a>
+      </nav>
     </section>
 
-    <!-- Open-Source Release Spotlight: TechSimpld Studio -->
-    <section id="techsimpld-studio-release" style="margin: 3.5rem 0 4.5rem;">
+    <!-- 1. Latest Lab-Tested Guides (Front & Center) -->
+    <section id="recent-tutorials" style="margin: 0 0 4.5rem;">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Open-Source Release: TechSimpld Studio</h2>
-          <p class="section-subtitle">Self-hosted YouTube creator analytics, retention optimizer, and audience CRM built on FastAPI and SQLite</p>
+          <h2 class="section-title">Latest Lab-Tested Guides</h2>
+          <p class="section-subtitle">Recent walkthroughs with exact commands, Compose files, and real cluster screenshots</p>
         </div>
-        <a href="studio.html" class="section-link">
-          Full Release Page
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="featured-resource">
-        <div class="resource-info">
-          <div class="badge badge-cyan">MIT Open Source</div>
-          <h2>Self-Host Your Own YouTube Creator Studio</h2>
-          <p>
-            Skip paid browser extensions like VidIQ and TubeBuddy. TechSimpld Studio runs locally on Docker, Proxmox LXC, or Windows, storing every channel snapshot, retention curve, transcript, and viewer comment inside your own SQLite database.
-          </p>
-          <ul class="resource-features">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              48-hour launch velocity tracking, CTR pulse, and timezone-aware Best Time to Publish heatmap
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              Retention &amp; End-Screen Optimizer with outro cliff detection and Audience Tech Stack CRM
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              Multi-model AI via LiteLLM (local Ollama, Claude, OpenAI, Gemini) and Gotify alerts
-            </li>
-          </ul>
-
-          <div class="resource-stats">
-            <div class="stat-item">
-              <span class="stat-label">License</span>
-              <span class="stat-value" style="color: var(--accent-cyan); font-weight: 600;">MIT (Free)</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">Runtime</span>
-              <span class="stat-value">Docker / Python 3.11+</span>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
-            <a href="https://github.com/techsimpld/TechSimpld-Studio" target="_blank" rel="noopener noreferrer"
-              class="btn btn-primary" id="homeStudioGithubBtn">
-              View on GitHub
-            </a>
-            <a href="studio.html" id="homeStudioDetailsBtn" class="btn btn-outline">Screenshots &amp; Quickstart</a>
-          </div>
-        </div>
-        <div class="resource-preview">
-          <a href="studio.html" aria-label="View TechSimpld Studio release page and screenshots">
-            <picture>
-              <source srcset="images/studio-analytics-ctr.webp" type="image/webp">
-              <img class="resource-preview-img" src="images/studio-analytics-ctr.jpg"
-                alt="TechSimpld Studio Channel Analytics and CTR dashboard preview" width="1024" height="630"
-                loading="lazy" decoding="async">
-            </picture>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Recent Tutorials Section -->
-    <section id="recent-tutorials" style="margin: 4rem 0;">
-      <div class="section-header">
-        <h2 class="section-title">Latest Deployments & Guides</h2>
         <a href="posts.html" class="section-link">
-          View All Posts
+          View All 25 Guides
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </a>
       </div>
-      
+
       <div class="tutorials-grid">
-        <!-- Card 0: Proxmox VE 9.3 Zero-Downtime Cluster Upgrade -->
+        <!-- Card 1: Proxmox VE 9.3 -->
         <article class="card">
           <div class="card-image-wrapper">
             <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
               <picture>
                 <source srcset="images/proxmox-9-3-zero-downtime-upgrade.webp" type="image/webp">
-                <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.jpg" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.jpg" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Preview" loading="eager" decoding="async">
               </picture>
             </a>
           </div>
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-cyan);">Proxmox &amp; Home Lab</span>
-              <span>•</span>
-              <span class="card-date">Nov 2026</span>
+              <span>&bull;</span>
+              <span class="card-date">Nov 30, 2026</span>
             </div>
             <h3 class="card-title"><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3: Zero-Downtime 3-Node Cluster Upgrade</a></h3>
             <p class="card-excerpt">
-              Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Covers PBS 4.2.14, bulk live migration, APT History, and native HA Maintenance Mode.
+              Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Covers PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.
             </p>
             <div class="card-footer">
               <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html" class="card-readmore">Read Guide &rarr;</a>
@@ -270,7 +201,7 @@
           </div>
         </article>
 
-        <!-- Card 1: Dockhand vs Arcane vs Komodo -->
+        <!-- Card 2: Dockhand vs Arcane vs Komodo -->
         <article class="card">
           <div class="card-image-wrapper">
             <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
@@ -283,8 +214,8 @@
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-cyan);">Docker &amp; Containers</span>
-              <span>•</span>
-              <span class="card-date">Nov 2026</span>
+              <span>&bull;</span>
+              <span class="card-date">Nov 28, 2026</span>
             </div>
             <h3 class="card-title"><a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">Ditching Portainer? Dockhand vs. Arcane vs. Komodo</a></h3>
             <p class="card-excerpt">
@@ -296,7 +227,7 @@
           </div>
         </article>
 
-        <!-- Card 2: Obsidian Flashcards True Recall -->
+        <!-- Card 3: Obsidian Flashcards True Recall -->
         <article class="card">
           <div class="card-image-wrapper">
             <a href="posts/obsidian-flashcards-true-recall-fsrs.html">
@@ -309,12 +240,12 @@
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-purple-text);">Obsidian &amp; PKM</span>
-              <span>•</span>
-              <span class="card-date">Nov 2026</span>
+              <span>&bull;</span>
+              <span class="card-date">Nov 2, 2026</span>
             </div>
             <h3 class="card-title"><a href="posts/obsidian-flashcards-true-recall-fsrs.html">Obsidian Flashcards Made Simple: True Recall &amp; FSRS</a></h3>
             <p class="card-excerpt">
-              Turn your notes into flashcards with zero markdown clutter. Master the modern FSRS algorithm vs SM-2, auto-generate cards with local AI, and track study streaks.
+              Turn your notes into flashcards with zero Markdown clutter. Master the modern FSRS algorithm vs. SM-2, auto-generate cards with local AI, and track study streaks.
             </p>
             <div class="card-footer">
               <a href="posts/obsidian-flashcards-true-recall-fsrs.html" class="card-readmore">Read Guide &rarr;</a>
@@ -322,7 +253,7 @@
           </div>
         </article>
 
-        <!-- Card 3: Gotify Alerts -->
+        <!-- Card 4: Gotify Alerts -->
         <article class="card">
           <div class="card-image-wrapper">
             <a href="posts/gotify-self-hosted-push-notifications.html">
@@ -335,12 +266,12 @@
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-cyan);">Self-Hosted Alerts</span>
-              <span>•</span>
-              <span class="card-date">Sept 2026</span>
+              <span>&bull;</span>
+              <span class="card-date">Sept 15, 2026</span>
             </div>
             <h3 class="card-title"><a href="posts/gotify-self-hosted-push-notifications.html">Stop Relying on Paid Alerts: Deploy Gotify</a></h3>
             <p class="card-excerpt">
-              I ripped out my paid notification services and deployed Gotify. Learn how to push real-time alerts from Proxmox and Bash scripts straight to your phone.
+              Replace paid notification services with self-hosted Gotify. Push real-time alerts from Proxmox VE and Bash backup scripts straight to your phone.
             </p>
             <div class="card-footer">
               <a href="posts/gotify-self-hosted-push-notifications.html" class="card-readmore">Read Guide &rarr;</a>
@@ -350,98 +281,15 @@
       </div>
     </section>
 
-    <!-- Featured Resource Section -->
-    <section id="featured-download" style="margin: 5rem 0 4rem;">
-      <div class="section-header">
-        <h2 class="section-title">Featured Download</h2>
-        <a href="resources.html" class="section-link">
-          All Free Resources
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="featured-resource">
-        <div class="resource-info">
-          <div class="badge badge-cyan">Featured Configuration</div>
-          <h2>The TechSimpld Obsidian Starter Vault</h2>
-          <p>
-            Skip the endless tweaking. Get my personal Obsidian configuration folder to access a fully designed personal wiki environment containing optimized stylesheets, markdown templates, and hotkeys.
-          </p>
-          <ul class="resource-features">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              Standardized folder organization layout (Inbox, Notes, Templates, Attachments)
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              Custom CSS Theme (Minimal dark-slate aesthetics matching premium productivity apps)
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              Pre-configured community plugins (Dataview, Templater, Style Settings)
-            </li>
-          </ul>
-
-          <div class="resource-stats">
-            <div class="stat-item">
-              <span class="stat-label">Status</span>
-              <span class="stat-value" style="color: var(--accent-cyan); font-weight: 600;">Available</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">Format</span>
-              <span class="stat-value">ZIP Archive</span>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
-            <a href="downloads/obsidian-starter-vault.zip" download class="btn btn-primary btn-download" id="downloadFeaturedVaultBtn"
-              data-resource="Obsidian Starter Vault">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.5rem; vertical-align: middle;">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Download Vault (ZIP)
-            </a>
-            <a href="posts/obsidian-starter-vault-tutorial.html" id="viewStarterVaultPostBtn" class="btn btn-outline">View Setup Guide</a>
-          </div>
-        </div>
-        <div class="resource-preview">
-          <picture>
-            <source srcset="images/obsidian-vault.webp" type="image/webp">
-            <img class="resource-preview-img" src="images/obsidian-vault.png" alt="Obsidian Vault Showcase Preview" loading="lazy" decoding="async">
-          </picture>
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- Core Architecture & Learning Tracks Section -->
-    <section style="margin-top: 5rem;">
+    <!-- 2. Start Here: Guided Learning Tracks -->
+    <section id="learning-tracks" style="margin: 0 0 4.5rem;">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Core Architecture Tracks</h2>
-          <p class="section-subtitle">Structured engineering paths for self-hosted infrastructure and local-first software</p>
+          <h2 class="section-title">Start Here: Core Learning Tracks</h2>
+          <p class="section-subtitle">Pick a track to follow in order instead of hunting through the archive</p>
         </div>
         <a href="posts.html" class="section-link">
-          Browse All 25 Guides
+          Browse Full Archive
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -454,16 +302,16 @@
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-cyan);">Track 01</span>
-              <span>•</span>
+              <span>&bull;</span>
               <span class="card-date">Virtualization &amp; IaC</span>
             </div>
             <h3 class="card-title"><a href="posts/budget-proxmox-home-lab-setup.html">Proxmox VE Clusters &amp; LXC Architecture</a></h3>
             <p class="card-excerpt">
-              Build high-availability hypervisor nodes on low-power mini PCs. Learn when to isolate kernel workloads in full KVM virtual machines versus bare-metal Linux Containers (LXC), automate provisioning with Terraform Infrastructure as Code, and maintain quorum across multi-node clusters.
+              Build a 3-node Proxmox cluster on low-power desktops, benchmark LXCs vs. KVM VMs, and automate provisioning with Terraform.
             </p>
             <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; font-size: 0.875rem; line-height: 1.9;">
               <li>&rarr; <a href="posts/budget-proxmox-home-lab-setup.html" style="color: var(--text-secondary);">3-Node Budget Proxmox Cluster Blueprint</a></li>
-              <li>&rarr; <a href="posts/container-vs-vm-which-should-you-use.html" style="color: var(--text-secondary);">LXC Containers vs Virtual Machines Benchmarks</a></li>
+              <li>&rarr; <a href="posts/container-vs-vm-which-should-you-use.html" style="color: var(--text-secondary);">LXC Containers vs. Virtual Machines Benchmarks</a></li>
               <li>&rarr; <a href="posts/infrastructure-as-code-terraform-homelab.html" style="color: var(--text-secondary);">Automated Provisioning with Terraform</a></li>
             </ul>
             <div class="card-footer">
@@ -476,16 +324,16 @@
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-purple-text);">Track 02</span>
-              <span>•</span>
-              <span class="card-date">Network &amp; Security</span>
+              <span>&bull;</span>
+              <span class="card-date">Network &amp; Infrastructure</span>
             </div>
-            <h3 class="card-title"><a href="posts/cloudflare-zero-trust-tunnel-guide.html">Zero-Trust Networking &amp; Self-Hosted Infrastructure</a></h3>
+            <h3 class="card-title"><a href="posts/cloudflare-zero-trust-tunnel-guide.html">Zero-Trust Networking &amp; Monitoring</a></h3>
             <p class="card-excerpt">
-              Eliminate exposed router ports and keep private services under your own roof. Route external traffic safely through outbound Cloudflare Zero Trust tunnels, self-host Nextcloud storage, and monitor service uptime with instant push alerts.
+              Expose internal lab services with zero open router ports, deploy Nextcloud on Proxmox, and wire up instant uptime alerting.
             </p>
             <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; font-size: 0.875rem; line-height: 1.9;">
-              <li>&rarr; <a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html" style="color: var(--text-secondary);">Nextcloud on Proxmox + Cloudflare Tunnel</a></li>
               <li>&rarr; <a href="posts/cloudflare-zero-trust-tunnel-guide.html" style="color: var(--text-secondary);">Cloudflare Zero Trust Remote Access Guide</a></li>
+              <li>&rarr; <a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html" style="color: var(--text-secondary);">Nextcloud on Proxmox + Cloudflare Tunnel</a></li>
               <li>&rarr; <a href="posts/uptime-kuma-server-monitoring-setup.html" style="color: var(--text-secondary);">Uptime Kuma &amp; Gotify Instant Push Alerting</a></li>
             </ul>
             <div class="card-footer">
@@ -498,17 +346,17 @@
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-cyan);">Track 03</span>
-              <span>•</span>
+              <span>&bull;</span>
               <span class="card-date">Local-First PKM</span>
             </div>
             <h3 class="card-title"><a href="posts/obsidian-second-brain-setup.html">Obsidian Knowledge Base &amp; Local AI</a></h3>
             <p class="card-excerpt">
-              Own your technical documentation in plain offline Markdown files that never lock you into a proprietary cloud. Configure encrypted multi-device synchronization via self-hosted CouchDB, integrate local Ollama LLMs for private note analysis, and retain knowledge with FSRS flashcards.
+              Own your notes in plain offline Markdown, sync across devices for free with CouchDB LiveSync, and pair with local Ollama models.
             </p>
             <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; font-size: 0.875rem; line-height: 1.9;">
-              <li>&rarr; <a href="posts/obsidian-second-brain-setup.html" style="color: var(--text-secondary);">Zero-Lag Obsidian Second Brain Setup</a></li>
+              <li>&rarr; <a href="posts/obsidian-second-brain-setup.html" style="color: var(--text-secondary);">Obsidian Second Brain Workflow</a></li>
               <li>&rarr; <a href="posts/sync-obsidian-for-free-couchdb.html" style="color: var(--text-secondary);">Free Self-Hosted CouchDB LiveSync</a></li>
-              <li>&rarr; <a href="posts/local-llm-vs-cloud-ai-ollama-claude.html" style="color: var(--text-secondary);">Local Ollama LLMs vs Cloud AI in Obsidian</a></li>
+              <li>&rarr; <a href="posts/local-llm-vs-cloud-ai-ollama-claude.html" style="color: var(--text-secondary);">Local Ollama LLMs vs. Cloud AI in Obsidian</a></li>
             </ul>
             <div class="card-footer">
               <a href="posts.html" class="card-readmore">Explore Obsidian Track &rarr;</a>
@@ -518,15 +366,15 @@
       </div>
     </section>
 
-    <!-- Interactive Home Lab Web Utilities Section -->
-    <section style="margin-top: 5rem;">
+    <!-- 3. All 5 Free Client-Side Browser Tools -->
+    <section id="lab-tools" style="margin: 0 0 4.5rem;">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Client-Side Home Lab Utilities</h2>
-          <p class="section-subtitle">Browser-native calculators and configuration generators that run 100% locally with zero server telemetry</p>
+          <h2 class="section-title">Free Browser-Based Lab Utilities</h2>
+          <p class="section-subtitle">All 5 calculators and generators run 100% locally in your browser with zero uploads or logins</p>
         </div>
         <a href="tools.html" class="section-link">
-          Launch Web Tools
+          View Tools Directory
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -534,82 +382,107 @@
         </a>
       </div>
 
-      <div class="tutorials-grid">
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Container Stack Builder</span>
-            </div>
-            <h3 class="card-title"><a href="tools/docker-compose-generator.html">Docker Compose &amp; .env Generator</a></h3>
-            <p class="card-excerpt">
-              Select from curated self-hosted services (Nextcloud, Uptime Kuma, Gotify, Pi-hole, AdGuard, Jellyfin) to generate production-ready <code>docker-compose.yml</code> and separated <code>.env</code> secret files with custom volume mounts, restart policies, and PUID/PGID permissions.
+      <div class="home-tools-grid">
+        <a href="tools/docker-compose-generator.html" class="home-tool-tile">
+          <span class="home-tool-tag">Containers</span>
+          <h3>Docker Compose &amp; .env Generator</h3>
+          <p>Build multi-service Compose stacks with normalized paths, PUID/PGID, and port overrides.</p>
+        </a>
+        <a href="tools/proxmox-resource-sizer.html" class="home-tool-tile">
+          <span class="home-tool-tag">Virtualization</span>
+          <h3>Proxmox LXC &amp; VM Sizer</h3>
+          <p>Model vCPU overcommit, ZFS/host RAM headroom, and generate <code>pct create</code> commands.</p>
+        </a>
+        <a href="tools/subnet-calculator.html" class="home-tool-tile">
+          <span class="home-tool-tag">Networking</span>
+          <h3>IPv4 Subnet &amp; VLAN Calculator</h3>
+          <p>Split CIDR ranges into clean VLANs and map static IPs outside your DHCP pool.</p>
+        </a>
+        <a href="tools/server-power-calculator.html" class="home-tool-tile">
+          <span class="home-tool-tag">Hardware TCO</span>
+          <h3>Server Power &amp; TCO Calculator</h3>
+          <p>Calculate weighted 24/7 wattage, monthly kWh cost, and 3-year mini PC vs. rack ROI.</p>
+        </a>
+        <a href="tools/obsidian-markdown-formatter.html" class="home-tool-tile">
+          <span class="home-tool-tag">Obsidian PKM</span>
+          <h3>Markdown &amp; Frontmatter Formatter</h3>
+          <p>Convert CSV/TSV into clean GFM tables and normalize YAML Properties for Dataview.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Open-Source Software & Starter Downloads -->
+    <section id="open-source-downloads" style="margin: 0 0 4.5rem;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Open-Source Projects &amp; Downloads</h2>
+          <p class="section-subtitle">Self-hosted software and starter configurations maintained alongside our guides</p>
+        </div>
+        <a href="resources.html" class="section-link">
+          All Free Resources
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="home-spotlight-pair">
+        <article class="home-spotlight-card">
+          <div>
+            <div class="badge badge-cyan" style="margin-bottom: 0.5rem;">MIT Open Source</div>
+            <h3>TechSimpld Studio (Self-Hosted YouTube Analytics &amp; CRM)</h3>
+            <p>
+              FastAPI and SQLite creator dashboard running locally on Docker, Proxmox LXC, or Windows. Track 48-hour launch velocity, CTR, retention curves, and audience comments without paid browser extensions.
             </p>
-            <div class="card-footer">
-              <a href="tools/docker-compose-generator.html" class="card-readmore">Open Compose Generator &rarr;</a>
-            </div>
+          </div>
+          <div class="home-spotlight-actions">
+            <a href="studio.html" id="homeStudioDetailsBtn" class="btn btn-primary btn-sm">Screenshots &amp; Quickstart</a>
+            <a href="https://github.com/techsimpld/TechSimpld-Studio" target="_blank" rel="noopener noreferrer" id="homeStudioGithubBtn" class="btn btn-outline btn-sm">View on GitHub</a>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple-text);">Hypervisor Capacity</span>
-            </div>
-            <h3 class="card-title"><a href="tools/proxmox-resource-sizer.html">Proxmox LXC &amp; VM Resource Sizer</a></h3>
-            <p class="card-excerpt">
-              Calculate host CPU core overcommitment ratios, ZFS ARC memory reservations, and NVMe storage allocations before deploying workloads. Compare memory footprints between unprivileged LXC containers and full KVM virtual machines with ready-to-run <code>pct create</code> CLI commands.
+        <article class="home-spotlight-card">
+          <div>
+            <div class="badge" style="margin-bottom: 0.5rem;">Free ZIP Archive</div>
+            <h3>The TechSimpld Obsidian Starter Vault</h3>
+            <p>
+              Pre-configured 4-folder architecture (Inbox, Notes, Templates, System) with daily note Templater blueprints, Dataview project rollups, and dark CSS snippets ready to open as a fresh vault.
             </p>
-            <div class="card-footer">
-              <a href="tools/proxmox-resource-sizer.html" class="card-readmore">Open Proxmox Sizer &rarr;</a>
-            </div>
           </div>
-        </article>
-
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Network &amp; Power Planning</span>
-            </div>
-            <h3 class="card-title"><a href="tools/subnet-calculator.html">IPv4 Subnet &amp; Server Power Calculators</a></h3>
-            <p class="card-excerpt">
-              Plan RFC 1918 VLAN boundaries, CIDR netmasks, and DHCP pools with our visual subnet splitter, or model 24/7 home server electricity draw, kWh utility rates, and 3-year hardware TCO breakeven against legacy enterprise rack gear using the <a href="tools/server-power-calculator.html" style="color: var(--accent-cyan);">Power &amp; Cost Calculator</a>.
-            </p>
-            <div class="card-footer">
-              <a href="tools/subnet-calculator.html" class="card-readmore">Open Network &amp; Power Tools &rarr;</a>
-            </div>
+          <div class="home-spotlight-actions">
+            <a href="downloads/obsidian-starter-vault.zip" download class="btn btn-primary btn-sm btn-download" id="downloadFeaturedVaultBtn" data-resource="Obsidian Starter Vault">Download Vault (ZIP)</a>
+            <a href="posts/obsidian-starter-vault-tutorial.html" id="viewStarterVaultPostBtn" class="btn btn-outline btn-sm">Read Setup Guide</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Engineering Standards & Physical Testing Lab Section -->
-    <section style="margin-top: 5rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; padding: 2.5rem;">
+    <!-- 5. Meet Chuck & The Physical Testing Lab -->
+    <section id="about-lab" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.25rem;">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center;">
         <div>
           <div class="badge badge-cyan" style="margin-bottom: 1rem;">20+ Years Enterprise IT Experience</div>
-          <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Tested on Real Bare-Metal Hardware</h2>
+          <h2 style="font-size: 1.65rem; margin-bottom: 0.85rem;">Tested on Real Bare-Metal Hardware</h2>
           <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">
-            TechSimpld is built and maintained by Chuck, a Microsoft Certified Systems Engineer (MCSA) with over two decades of experience managing enterprise virtualization and multi-datacenter storage architecture. Every command block, systemd unit, and network diagram published here is validated in our physical Proxmox testing cluster before publication.
+            TechSimpld is built and maintained by Chuck, a Microsoft Certified Systems Engineer (MCSA) with over two decades of experience managing enterprise virtualization and multi-datacenter storage architecture. Every command block, Compose stack, and upgrade walkthrough here is validated on our physical Proxmox cluster before publication.
           </p>
-          <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
-            We focus on practical, reproducible configurations for hobbyists and self-hosters who want enterprise reliability without enterprise licensing costs or cloud lock-in.
-          </p>
-          <a href="about.html" class="btn btn-outline">Read Our Lab Architecture &amp; Mission &rarr;</a>
+          <a href="about.html" class="btn btn-outline btn-sm">Meet Chuck &amp; Read Lab Specs &rarr;</a>
         </div>
-        <div style="background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem;">
-          <h3 style="font-size: 1.05rem; margin-bottom: 1rem; color: var(--text-primary);">Reference Home Lab Specifications</h3>
-          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.85;">
+        <div style="background: var(--bg-inset); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.35rem;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.85rem; color: var(--text-primary);">Reference Home Lab Specifications</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.8;">
             <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Hypervisor Cluster:</strong> 3-Node Proxmox VE 9.3 Cluster (Dell OptiPlex 9020 hosts, Intel Core i7-4770 @ 3.40GHz, 32GB DDR3 RAM per node, Ceph SSD pools)
+              <strong style="color: var(--text-primary);">Hypervisor Cluster:</strong> 3-Node Proxmox VE 9.3 Cluster (Dell OptiPlex 9020, Intel Core i7-4770, 32GB DDR3 per node, Ceph SSD pools)
             </li>
             <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Network &amp; Security Stack:</strong> 1GbE VLAN-segmented switching, local DNS resolvers, and outbound Cloudflare Zero Trust tunnels
+              <strong style="color: var(--text-primary);">Network &amp; Security:</strong> 1GbE VLAN-segmented switching, local DNS resolvers, and outbound Cloudflare Zero Trust tunnels
             </li>
             <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Automation &amp; Observability:</strong> Terraform IaC provisioning, Docker &amp; Podman rootless stacks, Uptime Kuma &amp; Gotify alerting
+              <strong style="color: var(--text-primary);">Automation &amp; Backups:</strong> Proxmox Backup Server (PBS), Terraform IaC, Docker/Podman stacks, Uptime Kuma &amp; Gotify
             </li>
             <li>
-              <strong style="color: var(--text-primary);">Documentation System:</strong> Local-first Obsidian vaults synced via self-hosted CouchDB LiveSync
+              <strong style="color: var(--text-primary);">Documentation:</strong> Local-first Obsidian vaults synced via self-hosted CouchDB LiveSync
             </li>
           </ul>
         </div>
@@ -626,8 +499,7 @@
           TechSimpld<span class="logo-dot"></span>
         </a>
         <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
+          Software and productivity, simplified. Clean, lab-tested tutorials and tools for home lab builders.
         </p>
       </div>
       <div>
@@ -643,7 +515,7 @@
         </ul>
       </div>
       <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
+        <h4 class="footer-heading">Contact &amp; Legal</h4>
         <ul class="footer-links">
           <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
