@@ -75,6 +75,8 @@
   --rack-surface-hover: #2D3238;
   --rack-inset: #15171A;
   --rack-rail: #121417;
+  --rack-nav-bg: #181A1D;
+  --rack-footer-bg: #141618;
   --rack-border: #393F46;
   --rack-border-subtle: #2E3339;
   --rack-border-active: #FFD21F;
@@ -104,11 +106,34 @@
   --rack-surface: #FFFFFF;
   --rack-surface-hover: #ECE8DC;
   --rack-inset: #E8E3D5;
+  --rack-nav-bg: #EDE9DE;
+  --rack-footer-bg: #E8E3D5;
   --rack-border: #CFC9B8;
   --rack-border-subtle: #DED9C9;
   --rack-ink: #1D2023;
   --rack-ink-secondary: #3A3F45;
   --rack-ink-muted: #5A6067;
+}
+
+[data-theme="paper"] a:focus-visible,
+[data-theme="paper"] button:focus-visible,
+[data-theme="paper"] input:focus-visible,
+[data-theme="paper"] select:focus-visible,
+[data-theme="paper"] summary:focus-visible {
+  outline-color: #8A6D00;
+}
+
+[data-theme="paper"] .rack-theme-btn:hover {
+  border-color: var(--rack-ink);
+  color: var(--rack-ink);
+}
+
+[data-theme="paper"] .rack-footer-head {
+  color: #8A6D00;
+}
+
+[data-theme="paper"] .rack-footer-links a:hover {
+  color: #8A6D00;
 }
 
 *, *::before, *::after {
@@ -333,7 +358,7 @@ summary:focus-visible {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #181A1D;
+  background: var(--rack-nav-bg);
   border-bottom: 1px solid var(--rack-border);
 }
 
@@ -1273,7 +1298,7 @@ summary:focus-visible {
 
 /* Footer */
 .rack-footer {
-  background: #141618;
+  background: var(--rack-footer-bg);
   border-top: 1px solid var(--rack-border);
   padding: 3rem 0 2rem;
 }
@@ -1837,7 +1862,7 @@ summary:focus-visible {
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    background: #181A1D;
+    background: var(--rack-nav-bg);
     border-bottom: 1px solid var(--rack-border);
     padding: 0.75rem 1.25rem 1rem;
     gap: 0.25rem;
