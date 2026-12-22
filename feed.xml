@@ -5,8 +5,15 @@
     <link>https://techsimpld.com/</link>
     <description>Step-by-step, zero-fluff tutorials for Proxmox VE, Docker, self-hosting, network security, and Obsidian.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 10:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 15:00:00 -0500</lastBuildDate>
     <atom:link href="https://techsimpld.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026 TechSimpld Homelab Architecture: Practical Isolation, Proxmox VE, and AI-Assisted Ops</title>
+      <link>https://techsimpld.com/posts/2026-techsimpld-homelab-architecture.html</link>
+      <guid isPermaLink="true">https://techsimpld.com/posts/2026-techsimpld-homelab-architecture.html</guid>
+      <pubDate>Tue, 22 Dec 2026 15:00:00 -0500</pubDate>
+      <description>Inside my 2026 homelab architecture: 3 Dell OptiPlex 9020 nodes running Proxmox VE, strict Layer-2 VLAN isolation with zero inter-VLAN routing, Cloudflare Zero Trust, PBS backups to Synology, and MCP AI ops.</description>
+    </item>
     <item>
       <title>Turn an Old iPad Into a Skylight Calendar Alternative for $3</title>
       <link>https://techsimpld.com/posts/diy-skylight-calendar-old-ipad.html</link>

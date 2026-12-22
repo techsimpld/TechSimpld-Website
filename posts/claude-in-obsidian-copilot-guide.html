@@ -63,7 +63,7 @@
       "https://techsimpld.com/images/claude-obsidian-step-3.webp"
     ],
     "datePublished": "2026-09-22T10:00:00+00:00",
-    "dateModified": "2026-11-02T10:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -95,13 +95,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -109,41 +105,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
 
     <!-- 2-Column Blog Layout -->
     <div class="blog-container">
@@ -193,23 +188,38 @@
             </picture>
             <figcaption class="article-featured-caption">Connecting Claude AI and the Obsidian Copilot plugin to query local Markdown notes with context-aware RAG.</figcaption>
           </figure>
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record &amp; Actual API Costs</div>
+            <p style="margin: 0;">
+              <strong>Plugin &amp; billing:</strong> Copilot by Logan Yang + <strong>$5.00</strong> prepaid Anthropic API credits (30-day key) &bull;
+              <strong>Reorganize note (Haiku 4.5):</strong> <strong>$0.04</strong> &bull;
+              <strong>Split note into 2 notes + index (Haiku 4.5):</strong> <strong>$0.04</strong> &bull;
+              <strong>Auto-mode 5-folder project (3m 30s):</strong> <strong>~$0.25</strong> &bull;
+              <strong>Photo &rarr; 3-node Proxmox doc (Sonnet 5):</strong> <strong>19 seconds</strong>.
+            </p>
+          </div>
+
           <p>
-            Most people using artificial intelligence to assist their personal knowledge management workflow do it the hard way. They write rough notes in Obsidian, copy chunks of text into a browser tab running Claude or ChatGPT, wait for an answer, and then copy and paste the formatted response back into their vault.
+            I got tired of copying notes out of Obsidian, pasting them into a browser tab, and paying a flat $20/month just to ask a few questions a week. So I loaded the <strong>$5.00 minimum</strong> in pay-as-you-go Anthropic API credits, created a 30-day key named <code>Obsidian Copilot</code>, and wired Claude directly into my vault with the free <strong>Copilot</strong> plugin by Logan Yang.
           </p>
           <p>
-            Beyond being tedious, many creators and researchers pay a flat $20 monthly subscription fee just to ask a handful of questions or generate occasional summaries. If you only interact with AI models a few times a week, you are paying an exorbitant markup for capacity you never use.
+            Below is the exact setup plus what it actually cost me across four real tests, including the one gotcha where <strong>Claude Haiku 4.5</strong> couldn't inspect my pasted lab photo and I had to switch to <strong>Claude Sonnet 5</strong>.
           </p>
-          <p>
-            In this guide, we are eliminating that friction entirely. By purchasing inexpensive pay-as-you-go developer credits directly from Anthropic, generating an API key, and connecting it to Obsidian using the open-source <strong>Copilot</strong> community plugin, Claude lives directly inside your markdown notes. You pay only fractions of a cent per request, and the assistant can directly read, organize, link, and create notes right inside your vault.
-          </p>
+
+          <div class="callout callout-warning" style="margin: 1.5rem 0;">
+            <div class="callout-title">Gotcha: Image Paste Needs Sonnet 5, Not Haiku 4.5</div>
+            <p style="margin: 0;">
+              When I tried pasting a photo of my three OptiPlex Proxmox hosts into Copilot chat on <strong>Claude Haiku 4.5</strong>, it wouldn't let me attach and analyze the image. Enabling <strong>Claude Sonnet 5</strong> in Copilot's BYOK settings solved it. Sonnet parsed the photo and wrote a clean 3-node hardware summary note in <strong>19 seconds</strong>.
+            </p>
+          </div>
 
           <h2>Web Subscriptions vs. Direct API Tokens: The Math</h2>
           <p>
-            Understanding the distinction between consumer web chat subscriptions and developer platform APIs is the key to massive cost savings:
+            Understanding the distinction between consumer web chat subscriptions and developer platform APIs is why the API saves so much money:
           </p>
           <ul>
             <li><strong>Claude Pro / ChatGPT Plus:</strong> A flat $20 every 30 days regardless of whether you send 10 prompts or 1,000 prompts. You are restricted to a web browser window and forced to manually shuffle text back and forth.</li>
-            <li><strong>Anthropic Developer API (Pay-As-You-Go):</strong> You purchase a $5 prepaid credit balance. Tokens are billed strictly by volume (input tokens sent, output tokens received). Using cost-efficient models like <em>Claude 3.5 Haiku</em>, a typical note summary costs roughly $0.002 to $0.04. That initial $5 balance can comfortably last casual to moderate note-takers several months.</li>
+            <li><strong>Anthropic Developer API (Pay-As-You-Go):</strong> You purchase a $5 prepaid credit balance. Tokens are billed strictly by volume (input tokens sent, output tokens received). On <em>Claude Haiku 4.5</em>, reorganizing a messy note cost me <strong>$0.04</strong>, splitting it into linked notes cost another <strong>$0.04</strong>, and a 3.5-minute auto-mode project build ran about <strong>$0.25</strong>. That $5 balance goes a long way for casual note-taking.</li>
           </ul>
 
           <h2>Core Capabilities of an Embedded Vault Agent</h2>
@@ -219,7 +229,7 @@
           <ol>
             <li><strong>Active Note Refactoring:</strong> Highlighting a messy bulleted meeting transcript and asking Claude to restructure it into action items, decisions, and clear headings directly inside the active document.</li>
             <li><strong>Automated Split Notes & Indexing:</strong> Taking a long, unstructured research note (e.g., character profiles and world lore) and commanding the model to split the content into individual atomic notes while automatically updating the primary note into an index with clickable <code>[[Wikilinks]]</code>.</li>
-            <li><strong>Multimodal Homelab Documentation:</strong> Feeding a photograph of your server rack, networking switch, or Proxmox dashboard to <em>Claude 3.5 Sonnet</em> to automatically generate structured hardware specifications and configuration markdown tables.</li>
+            <li><strong>Multimodal Homelab Documentation:</strong> Feeding a photograph of my three Proxmox nodes to <em>Claude Sonnet 5</em> to generate structured hardware specs and configuration tables in 19 seconds.</li>
             <li><strong>Autonomous Project Scaffolding:</strong> Granting the agent permission to create subfolders, legal documents, deployment checklists, and project matrices from a single prompt in minutes.</li>
           </ol>
 
@@ -323,7 +333,7 @@
           <pre><code class="language-markdown"># Project Master Index
 
 ## Quick Links
-- [[Characters]] - Comprehensive roster and affiliations
+- [[Characters]] - Full roster and affiliations
 - [[Locations]] - Regional mapping and infrastructure</code></pre>
 
           <h2>Real-World Walkthrough 3: Multimodal Homelab Audits with Sonnet</h2>
@@ -420,40 +430,52 @@
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 

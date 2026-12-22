@@ -63,7 +63,7 @@
       "https://techsimpld.com/images/nextcloud-aio-step-3.webp"
     ],
     "datePublished": "2026-09-15T08:00:00-04:00",
-    "dateModified": "2026-11-02T10:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -95,13 +95,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -109,41 +105,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
 
     <div class="blog-container">
 
@@ -192,21 +187,29 @@
             </picture>
             <figcaption class="article-featured-caption">Private Nextcloud cloud storage running on Proxmox VE with Redis caching and Cloudflare Zero Trust access.</figcaption>
           </figure>
-          <p>
-            Almost everyone reaches a point where they get fed up with commercial cloud storage. Google Drive, Dropbox, and iCloud start out convenient, but before long, you hit the free 15 GB ceiling. Suddenly you are nagged with pop-ups telling you that your emails will stop sending unless you hand over $2.99 or $9.99 a month for extra gigabytes.
-          </p>
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record</div>
+            <p style="margin: 0;">
+              <strong>Test LXC:</strong> Unprivileged Ubuntu LXC on Proxmox (2 vCPU, 2 GB RAM, 1 GB swap, 50 GB boot + 50 GB <code>/data</code>) &bull;
+              <strong>Stack:</strong> Nextcloud AIO (Hub 26, Collabora Office on; Talk &amp; Whiteboard disabled) &bull;
+              <strong>Tunnel port:</strong> Apache bound to <code>0.0.0.0:11000</code> &bull;
+              <strong>Gotcha hit:</strong> Split out a separate 50 GB <code>/data</code> disk after hitting space issues on earlier tries, and had to recreate a Cloudflare Tunnel after a domain typo.
+            </p>
+          </div>
 
           <p>
-            Beyond subscription fatigue, there is the privacy question: your photos, tax returns, contracts, and medical documents sit on someone else's computers, subject to algorithmic content scans and changes in terms of service.
+            After hitting free-tier storage walls on Google Drive and Dropbox one too many times, I deployed <strong>Nextcloud All-in-One (AIO)</strong> inside an unprivileged Ubuntu LXC on my Proxmox cluster and exposed it over a <strong>Cloudflare Tunnel</strong> with no open router ports and no SSL redirect loops.
+          </p>
+          <p>
+            To keep a 2 vCPU / 2 GB RAM container responsive, I disabled Nextcloud Talk and Whiteboard, kept Collabora Office enabled, and pointed <code>NEXTCLOUD_DATA_DIR</code> at a dedicated <strong>50 GB <code>/data</code> drive</strong> (I ran out of boot-disk space on earlier attempts, so separating data paid off immediately). I also made a typo in my Cloudflare Tunnel domain on the first pass. If you hit a 404 or SSL mismatch after AIO turns green, double-check that hostname character by character before blaming Apache.
           </p>
 
-          <p>
-            A proven self-hosted remedy is <strong>Nextcloud</strong>. When you self-host Nextcloud on your own hardware, storage is only limited by the size of the hard drives you plug in. There are no monthly subscription bills, and your files belong strictly to you.
-          </p>
-
-          <p>
-            In this guide, I will walk you through setting up <strong>Nextcloud All-in-One (AIO)</strong> inside an Ubuntu LXC container on Proxmox, and exposing it securely over the internet using <strong>Cloudflare Tunnels</strong>, with zero open router ports and zero port forwarding headaches.
-          </p>
+          <div class="callout callout-warning" style="margin: 1.5rem 0;">
+            <div class="callout-title">Who Should Skip Cloudflare Tunnel for Nextcloud</div>
+            <p style="margin: 0;">
+              Cloudflare's free plan caps individual HTTP upload sizes (100 MB per request), though Nextcloud's chunked uploads work around most files. If you routinely sync huge multi-gigabyte video libraries or want maximum LAN speed with zero proxy in the path, use <strong>Tailscale or WireGuard</strong> instead of a public Cloudflare Tunnel.
+            </p>
+          </div>
 
           <!-- Mermaid Architecture Diagram -->
           <div class="mermaid-container">
@@ -227,8 +230,8 @@ flowchart TD
         end
     end
 
-    classDef edge fill:#1f2336,stroke:#06b6d4,stroke-width:2px,color:#f8fafc;
-    classDef lxc fill:#0f111a,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc;
+    classDef edge fill:#393F46,stroke:#C9C6BC,stroke-width:2px,color:#f8fafc;
+    classDef lxc fill:#25292E,stroke:#FFD21F,stroke-width:2px,color:#f8fafc;
     class Client,CF edge;
     class LXC,AIO_Master,Apache,PHP,PG,Redis,Storage lxc;
             </pre>
@@ -504,39 +507,52 @@ curl -I -k http://127.0.0.1:11000</code></pre>
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
@@ -548,11 +564,11 @@ curl -I -k http://127.0.0.1:11000</code></pre>
       theme: 'dark',
       themeVariables: {
         darkMode: true,
-        background: '#0f111a',
-        primaryColor: '#1f2336',
-        primaryBorderColor: '#8b5cf6',
+        background: '#25292E',
+        primaryColor: '#393F46',
+        primaryBorderColor: '#FFD21F',
         primaryTextColor: '#f8fafc',
-        lineColor: '#06b6d4'
+        lineColor: '#C9C6BC'
       }
     });
   </script>

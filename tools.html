@@ -37,14 +37,14 @@
   <meta property="og:title" content="Client-Side Home Lab &amp; Obsidian Web Tools | TechSimpld">
   <meta property="og:description"
     content="Free browser-based utilities for self-hosters: Docker Compose generator, Proxmox resource sizer, subnet calculator, power TCO, and Markdown formatter.">
-  <meta property="og:image" content="https://techsimpld.com/images/proxmox01-host-specs.png">
+  <meta property="og:image" content="https://techsimpld.com/images/proxmox-9-3-cluster-summary.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Client-Side Home Lab &amp; Obsidian Web Tools | TechSimpld">
   <meta name="twitter:description"
     content="Free browser-based utilities for self-hosters: Docker Compose generator, Proxmox resource sizer, subnet calculator, power TCO, and Markdown formatter.">
-  <meta name="twitter:image" content="https://techsimpld.com/images/proxmox01-host-specs.png">
+  <meta name="twitter:image" content="https://techsimpld.com/images/proxmox-9-3-cluster-summary.webp">
 
   <!-- Structured Data (JSON-LD): CollectionPage -->
   <script type="application/ld+json">
@@ -69,7 +69,7 @@
   }
   </script>
 
-  <!-- Redirect legacy hash links (#docker, #proxmox, #subnet, #power, #markdown) to dedicated pages -->
+  <!-- Redirect legacy hash links (#docker, #proxmox, #subnet, #power, #markdown) -->
   <script>
     (function () {
       var map = {
@@ -96,226 +96,257 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/tools.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/rack.css">
 </head>
 
-<body class="tools-page">
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="/" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="posts.html" class="rack-nav-link">Guides</a></li>
+          <li><a href="tools.html" class="rack-nav-link active">Tools</a></li>
+          <li><a href="resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
 
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="about.html" class="nav-link">About</a></li>
-        <li><a href="posts.html" class="nav-link">Posts</a></li>
-        <li><a href="studio.html" class="nav-link">Studio</a></li>
-        <li><a href="resources.html" class="nav-link">Resources</a></li>
-        <li><a href="tools.html" class="nav-link active">Tools</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <div class="rack-nav-right">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="tools-container tool-standalone-main">
+  <main id="main-content">
 
-    <section class="tools-hero">
-      <div class="tools-hero-row">
-        <div>
-          <h1 class="tools-title">Home Lab &amp; Builder <span>Web Tools</span></h1>
-          <p class="tool-intro-lead">
-            Five dedicated, browser-based utilities built from real workflows on our 3-node Proxmox VE home lab. Every calculation, YAML export, and Markdown transformation executes locally in your browser with zero server uploads, logins, or tracking.
-          </p>
+    <section class="rack-page-head">
+      <div class="rack-container">
+        <div class="rack-page-head-row">
+          <div>
+            <div class="guide-meta-row">
+              <span class="tape-label">100% Client-Side</span>
+              <span class="status-led">Zero Uploads</span>
+            </div>
+            <h1 class="rack-page-title">Home Lab <span class="hl">Web Tools</span></h1>
+            <p class="rack-page-lead">
+              Five browser-based utilities built from workflows on our 3-node Dell OptiPlex 9020 Proxmox cluster. Every calculation, YAML export, and Markdown transformation runs locally in your browser.
+            </p>
+          </div>
+          <span class="tape-label tape-label--mono">5 Dedicated Tools</span>
         </div>
-        <div class="tools-count-meta">5 Dedicated Tools</div>
       </div>
     </section>
 
-    <!-- Directory Grid -->
-    <section aria-label="Available Home Lab Tools">
-      <div class="tools-directory-grid">
+    <section class="rack-section" aria-label="Available home lab tools">
+      <div class="rack-container">
+        <div class="rack-tools-grid">
 
-        <!-- Featured Tool 1: Docker Compose Generator -->
-        <article class="tools-directory-card tools-directory-card-featured">
-          <div class="tools-directory-cat">Containers &amp; Self-Hosting</div>
-          <h2>Docker Compose &amp; .env Generator</h2>
+          <!-- Featured Tool 1: Docker Compose Generator -->
+          <article class="rack-tool-panel rack-tool-panel--featured">
+            <div class="guide-meta-row">
+              <span class="tape-label">Containers</span>
+            </div>
+            <h2 class="rack-tool-title">Docker Compose &amp; .env Generator</h2>
+            <p class="rack-tool-desc">
+              Assemble multi-service <code>docker-compose.yml</code> stacks paired with a clean <code>.env</code> template for popular self-hosted apps. Normalize base storage paths, set PUID/PGID ownership once, override conflicting host ports, and download both files ready for <code>docker compose up -d</code>.
+            </p>
+            <div class="rack-tool-preview" aria-label="Sample output">services: caddy, gotify, uptime-kuma &nbsp;&rarr;&nbsp; docker-compose.yml + .env</div>
+            <div class="rack-tool-chips">
+              <span class="tape-label tape-label--mono">YAML + .env Split</span>
+              <span class="tape-label tape-label--mono">Custom Services</span>
+              <span class="tape-label tape-label--mono">Port Overrides</span>
+              <span class="tape-label tape-label--mono">Bridge Networking</span>
+            </div>
+            <div class="rack-tool-actions">
+              <a href="tools/docker-compose-generator.html" class="btn-rack btn-rack--primary">Open Docker Generator</a>
+              <a href="posts/arcane-docker-watchtower-replacement.html" class="btn-rack btn-rack--ghost">Read Arcane Guide</a>
+            </div>
+          </article>
+
+          <!-- Tool 2: Proxmox Resource Sizer -->
+          <article class="rack-tool-panel">
+            <div class="guide-meta-row">
+              <span class="tape-label tape-label--steel">Virtualization</span>
+            </div>
+            <h2 class="rack-tool-title">Proxmox LXC &amp; VM Resource Sizer</h2>
+            <p class="rack-tool-desc">
+              Model CPU overcommit ratios, RAM headroom for Proxmox host services and ZFS ARC, and storage pool commitments across LXC containers and QEMU VMs. Includes an unprivileged <code>pct create</code> shell command generator.
+            </p>
+            <div class="rack-tool-preview" aria-label="Sample output">pct create 104 local-lvm --cores 2 --memory 2048</div>
+            <div class="rack-tool-chips">
+              <span class="tape-label tape-label--mono">RAM &amp; ZFS Headroom</span>
+              <span class="tape-label tape-label--mono">vCPU Ratio Check</span>
+              <span class="tape-label tape-label--mono">pct create CLI</span>
+            </div>
+            <div class="rack-tool-actions">
+              <a href="tools/proxmox-resource-sizer.html" class="btn-rack btn-rack--primary">Open Proxmox Sizer</a>
+              <a href="posts/budget-proxmox-home-lab-setup.html" class="btn-rack btn-rack--ghost">Cluster Guide</a>
+            </div>
+          </article>
+
+          <!-- Tool 3: Subnet Calculator -->
+          <article class="rack-tool-panel">
+            <div class="guide-meta-row">
+              <span class="tape-label tape-label--steel">Networking</span>
+            </div>
+            <h2 class="rack-tool-title">IPv4 Subnet &amp; VLAN Calculator</h2>
+            <p class="rack-tool-desc">
+              Calculate CIDR network IDs, broadcast addresses, usable host ranges, wildcard masks, and RFC 1918 scope instantly using 32-bit unsigned bitwise math. Split prefixes evenly into VLAN blocks for lab segmentation.
+            </p>
+            <div class="rack-tool-preview" aria-label="Sample output">192.168.100.0/24 &nbsp;&rarr;&nbsp; 254 usable &middot; .1 - .254</div>
+            <div class="rack-tool-chips">
+              <span class="tape-label tape-label--mono">CIDR /8 to /30</span>
+              <span class="tape-label tape-label--mono">VLAN Subdividing</span>
+              <span class="tape-label tape-label--mono">RFC 1918 Check</span>
+            </div>
+            <div class="rack-tool-actions">
+              <a href="tools/subnet-calculator.html" class="btn-rack btn-rack--primary">Open Subnet Calculator</a>
+              <a href="posts/2026-techsimpld-homelab-architecture.html" class="btn-rack btn-rack--ghost">VLAN Architecture</a>
+            </div>
+          </article>
+
+          <!-- Tool 4: Server Power Calculator -->
+          <article class="rack-tool-panel">
+            <div class="guide-meta-row">
+              <span class="tape-label tape-label--steel">Power &amp; TCO</span>
+            </div>
+            <h2 class="rack-tool-title">Home Server Power &amp; Electricity Cost Calculator</h2>
+            <p class="rack-tool-desc">
+              Blend idle wattage and active load hours into a realistic 24-hour weighted average, multiply by 365 days and your local kWh rate, and add upfront hardware cost for a practical 3-year total cost comparison.
+            </p>
+            <div class="rack-tool-preview" aria-label="Sample output">34.2 W avg &nbsp;&rarr;&nbsp; $3.99/mo &middot; $47.88/yr</div>
+            <div class="rack-tool-chips">
+              <span class="tape-label tape-label--mono">Weighted 24h Avg</span>
+              <span class="tape-label tape-label--mono">Hardware Presets</span>
+              <span class="tape-label tape-label--mono">3-Year TCO</span>
+            </div>
+            <div class="rack-tool-actions">
+              <a href="tools/server-power-calculator.html" class="btn-rack btn-rack--primary">Open Power Calculator</a>
+              <a href="posts/budget-proxmox-home-lab-setup.html" class="btn-rack btn-rack--ghost">OptiPlex Guide</a>
+            </div>
+          </article>
+
+          <!-- Tool 5: Obsidian Markdown Formatter -->
+          <article class="rack-tool-panel">
+            <div class="guide-meta-row">
+              <span class="tape-label tape-label--steel">Obsidian</span>
+            </div>
+            <h2 class="rack-tool-title">Obsidian Markdown &amp; Frontmatter Formatter</h2>
+            <p class="rack-tool-desc">
+              Align messy Markdown tables, clean up YAML frontmatter properties, and normalize note headers directly in the browser without uploading your private vault notes anywhere.
+            </p>
+            <div class="rack-tool-preview" aria-label="Sample output">| node&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | ram&nbsp;&nbsp; | role&nbsp;&nbsp;&nbsp;&nbsp; |</div>
+            <div class="rack-tool-chips">
+              <span class="tape-label tape-label--mono">Table Alignment</span>
+              <span class="tape-label tape-label--mono">YAML Frontmatter</span>
+              <span class="tape-label tape-label--mono">Zero Uploads</span>
+            </div>
+            <div class="rack-tool-actions">
+              <a href="tools/obsidian-markdown-formatter.html" class="btn-rack btn-rack--primary">Open Markdown Formatter</a>
+              <a href="posts/obsidian-second-brain-setup.html" class="btn-rack btn-rack--ghost">Obsidian Guide</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Methodology & Lab Origin -->
+        <article class="rack-prose-panel rack-methodology">
+          <h2>How These Tools Work &amp; Why They Run 100% Client-Side</h2>
           <p>
-            Assemble multi-service <code>docker-compose.yml</code> stacks paired with a clean <code>.env</code> template for popular self-hosted apps. Normalize base storage paths, set PUID/PGID ownership once, override conflicting host ports, and download both files ready for <code>docker compose up -d</code>.
+            Home lab documentation routinely contains internal network addresses, VLAN layouts, service names, and configuration paths that should never be uploaded to a third-party web server. Every utility on TechSimpld is written in plain client-side JavaScript with zero external API calls. Once a tool page finishes loading, you can even disconnect from the internet and continue generating Compose files, calculating subnets, or formatting Obsidian notes.
           </p>
-          <div class="tools-directory-meta">
-            <span class="tools-directory-chip">YAML + .env Split</span>
-            <span class="tools-directory-chip">Custom Services</span>
-            <span class="tools-directory-chip">Port Overrides</span>
-            <span class="tools-directory-chip">Bridge Networking</span>
-          </div>
-          <div class="tools-directory-actions">
-            <a href="tools/docker-compose-generator.html" class="tool-btn tool-btn-primary">Open Docker Compose Generator</a>
-            <a href="posts/arcane-docker-watchtower-replacement.html" class="tool-btn tool-btn-secondary">Read Arcane Docker Guide</a>
-          </div>
-        </article>
 
-        <!-- Tool 2: Proxmox Resource Sizer -->
-        <article class="tools-directory-card">
-          <div class="tools-directory-cat">Virtualization</div>
-          <h2>Proxmox LXC &amp; VM Resource Sizer</h2>
+          <h3>Methodology Behind the Calculators</h3>
+          <ul>
+            <li><strong>Proxmox Capacity Math:</strong> The resource sizer reserves 2.0 GB of physical host RAM for Proxmox VE system daemons and 20 GB of boot storage before computing guest allocation percentages, flagging warnings at 80% memory commitment so ZFS ARC or Ceph OSDs are not starved into OOM events.</li>
+            <li><strong>CIDR &amp; Subnet Calculations:</strong> IPv4 parsing uses 32-bit unsigned bitwise operations to compute exact network IDs, broadcast addresses, wildcard masks, and RFC 1918 scope classification, then splits any prefix evenly into smaller VLAN blocks.</li>
+            <li><strong>Weighted 24/7 Power &amp; TCO Modeling:</strong> Rather than multiplying peak CPU TDP by 24 hours (which drastically overstates real bills), the power calculator blends idle wattage and active load hours into a true 24-hour weighted average, multiplies by 365 days, and adds upfront hardware cost for a realistic 3-year TCO.</li>
+            <li><strong>Docker Compose &amp; .env Separation:</strong> Generated stacks intentionally pull secrets, timezones, and host paths into a companion <code>.env</code> file so your <code>docker-compose.yml</code> stays portable and safe to back up.</li>
+          </ul>
+
+          <h3>Built Directly From Our Physical Lab</h3>
           <p>
-            Model CPU overcommit ratios, RAM headroom for Proxmox host services and ZFS ARC, and storage pool commitments across LXC containers and QEMU VMs. Includes an unprivileged <code>pct create</code> shell command generator.
+            Every preset and rule of thumb inside these tools comes from day-to-day testing on our 3-node Dell OptiPlex 9020 Proxmox VE cluster (93.75 GiB total RAM, Ceph SSD storage, VLAN 100 lab network, and VLAN 200 replication network). Read the full hardware breakdown on the <a href="about.html">About TechSimpld</a> page, or browse all 28 step-by-step guides in the <a href="posts.html">Guides Archive</a>.
           </p>
-          <div class="tools-directory-meta">
-            <span class="tools-directory-chip">RAM &amp; ZFS Headroom</span>
-            <span class="tools-directory-chip">vCPU Ratio Check</span>
-            <span class="tools-directory-chip">pct create CLI</span>
-          </div>
-          <div class="tools-directory-actions">
-            <a href="tools/proxmox-resource-sizer.html" class="tool-btn tool-btn-primary">Open Proxmox Sizer</a>
-            <a href="posts/budget-proxmox-home-lab-setup.html" class="tool-btn tool-btn-secondary">Read Cluster Guide</a>
-          </div>
         </article>
-
-        <!-- Tool 3: IPv4 Subnet Calculator -->
-        <article class="tools-directory-card">
-          <div class="tools-directory-cat">Networking &amp; VLANs</div>
-          <h2>IPv4 Subnet &amp; VLAN Calculator</h2>
-          <p>
-            Calculate CIDR network boundaries, usable host ranges, broadcast addresses, and wildcard masks. Visualizes a collision-free static IP map alongside a VLAN sub-dividing matrix for isolating lab servers and IoT devices.
-          </p>
-          <div class="tools-directory-meta">
-            <span class="tools-directory-chip">CIDR &amp; Binary</span>
-            <span class="tools-directory-chip">Static vs. DHCP Map</span>
-            <span class="tools-directory-chip">VLAN Splitting</span>
-          </div>
-          <div class="tools-directory-actions">
-            <a href="tools/subnet-calculator.html" class="tool-btn tool-btn-primary">Open Subnet Calculator</a>
-            <a href="posts/cloudflare-zero-trust-tunnel-guide.html" class="tool-btn tool-btn-secondary">Read Zero Trust Guide</a>
-          </div>
-        </article>
-
-        <!-- Tool 4: Server Power & TCO Calculator -->
-        <article class="tools-directory-card">
-          <div class="tools-directory-cat">Hardware &amp; Efficiency</div>
-          <h2>Home Server Power &amp; TCO Calculator</h2>
-          <p>
-            Estimate true 24/7 weighted wattage, monthly and annual electricity bills, and 3-year Total Cost of Ownership. Compares mini PCs and tiny desktops against older 2U rack servers to show exact breakeven months.
-          </p>
-          <div class="tools-directory-meta">
-            <span class="tools-directory-chip">Idle vs. Peak Math</span>
-            <span class="tools-directory-chip">3-Year TCO</span>
-            <span class="tools-directory-chip">Rack Payoff ROI</span>
-          </div>
-          <div class="tools-directory-actions">
-            <a href="tools/server-power-calculator.html" class="tool-btn tool-btn-primary">Open Power Calculator</a>
-            <a href="posts/local-llm-vs-cloud-ai-ollama-claude.html" class="tool-btn tool-btn-secondary">Read Hardware Cost Guide</a>
-          </div>
-        </article>
-
-        <!-- Tool 5: Obsidian Markdown Formatter -->
-        <article class="tools-directory-card">
-          <div class="tools-directory-cat">PKM &amp; Documentation</div>
-          <h2>Obsidian Markdown &amp; Frontmatter Formatter</h2>
-          <p>
-            Turn messy CSV exports, spreadsheet rows, and unaligned tables into clean GitHub-Flavored Markdown. Includes a YAML frontmatter normalizer for Obsidian Properties and Dataview queries plus a note cleanup mode.
-          </p>
-          <div class="tools-directory-meta">
-            <span class="tools-directory-chip">CSV / TSV to GFM</span>
-            <span class="tools-directory-chip">YAML Properties</span>
-            <span class="tools-directory-chip">Zero Uploads</span>
-          </div>
-          <div class="tools-directory-actions">
-            <a href="tools/obsidian-markdown-formatter.html" class="tool-btn tool-btn-primary">Open Markdown Formatter</a>
-            <a href="posts/obsidian-second-brain-setup.html" class="tool-btn tool-btn-secondary">Read Obsidian Guide</a>
-          </div>
-        </article>
-
       </div>
     </section>
-
-    <!-- Visible Methodology & Architecture Section -->
-    <article class="tool-editorial-guide">
-      <h2>How These Tools Work &amp; Why They Run 100% Client-Side</h2>
-      <p>
-        Home lab documentation routinely contains internal network addresses, VLAN layouts, service names, and configuration paths that should never be uploaded to a third-party web server. Every utility on TechSimpld is written in plain client-side JavaScript with zero external API calls. Once a tool page finishes loading, you can even disconnect from the internet and continue generating Compose files, calculating subnets, or formatting Obsidian notes.
-      </p>
-
-      <h3>Methodology Behind the Calculators</h3>
-      <ul>
-        <li><strong>Proxmox Capacity Math:</strong> The resource sizer reserves 2.0 GB of physical host RAM for Proxmox VE system daemons and 20 GB of boot storage before computing guest allocation percentages, flagging warnings at 80% memory commitment so ZFS ARC or Ceph OSDs are not starved into OOM events.</li>
-        <li><strong>CIDR &amp; Subnet Calculations:</strong> IPv4 parsing uses 32-bit unsigned bitwise operations to compute exact network IDs, broadcast addresses, wildcard masks, and RFC 1918 scope classification, then splits any prefix evenly into smaller VLAN blocks.</li>
-        <li><strong>Weighted 24/7 Power &amp; TCO Modeling:</strong> Rather than multiplying peak CPU TDP by 24 hours (which drastically overstates real bills), the power calculator blends idle wattage and active load hours into a true 24-hour weighted average, multiplies by 365 days, and adds upfront hardware cost for a realistic 3-year TCO.</li>
-        <li><strong>Docker Compose &amp; .env Separation:</strong> Generated stacks intentionally pull secrets, timezones, and host paths into a companion <code>.env</code> file so your <code>docker-compose.yml</code> stays portable and safe to back up.</li>
-      </ul>
-
-      <h3>Built Directly From Our Physical Lab</h3>
-      <p>
-        Every preset and rule of thumb inside these tools comes from day-to-day testing on our 3-node Dell OptiPlex 9020 Proxmox VE cluster (96 GB total RAM, Ceph SSD storage, VLAN 100 lab network, and VLAN 200 replication network). Read the full hardware breakdown on the <a href="about.html">About TechSimpld</a> page, or browse all 25 step-by-step guides in the <a href="posts.html">Tutorials Archive</a>.
-      </p>
-    </article>
 
   </main>
 
-  <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials, blueprints, and interactive tools for digital creators and builders.
-        </p>
+  <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="/" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="posts/2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="posts.html">Browse All 28 Guides</a></li>
+            <li><a href="tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="about.html">About &amp; Testing Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="posts.html">Posts</a></li>
-          <li><a href="studio.html">Studio</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact &amp; Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Client-side tools processed 100% in your browser.</div>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script defer src="js/scripts.js"></script>
 </body>
 

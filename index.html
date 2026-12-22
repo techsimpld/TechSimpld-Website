@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
   <!-- Google tag (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -30,7 +29,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechSimpld | Home Lab Guides, Tools &amp; Studio</title>
   <meta name="description"
-    content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
+    content="28 step-by-step home lab guides for Proxmox VE 9.3, Docker, and Obsidian, tested on three Dell OptiPlex 9020 nodes by Chuck, plus 5 free client-side tools.">
   <link rel="canonical" href="https://techsimpld.com/">
   <link rel="me" href="https://mastodon.social/@TechSimpld">
   <link rel="alternate" type="application/rss+xml" title="TechSimpld RSS Feed" href="https://techsimpld.com/feed.xml">
@@ -43,15 +42,15 @@
   <meta property="og:url" content="https://techsimpld.com/">
   <meta property="og:title" content="TechSimpld | Home Lab Guides, Tools &amp; Studio">
   <meta property="og:description"
-    content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
-  <meta property="og:image" content="https://techsimpld.com/images/studio-analytics-ctr.jpg">
+    content="Three old Dells. 28 guides. Tested on bare-metal Proxmox VE 9.3 hardware first, plus 5 free client-side tools and TechSimpld Studio.">
+  <meta property="og:image" content="https://techsimpld.com/images/proxmox-9-3-cluster-summary.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TechSimpld | Home Lab Guides, Tools &amp; Studio">
   <meta name="twitter:description"
-    content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
-  <meta name="twitter:image" content="https://techsimpld.com/images/studio-analytics-ctr.jpg">
+    content="Three old Dells. 28 guides. Tested on bare-metal Proxmox VE 9.3 hardware first, plus 5 free client-side tools and TechSimpld Studio.">
+  <meta name="twitter:image" content="https://techsimpld.com/images/proxmox-9-3-cluster-summary.webp">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -59,7 +58,12 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "TechSimpld",
-    "url": "https://techsimpld.com/"
+    "url": "https://techsimpld.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://techsimpld.com/posts.html?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
   }
   </script>
   <script type="application/ld+json">
@@ -71,12 +75,15 @@
     "logo": "https://techsimpld.com/favicon.png",
     "sameAs": [
       "https://youtube.com/@TechSimpld",
-      "https://github.com/techsimpld"
+      "https://github.com/techsimpld",
+      "https://mastodon.social/@TechSimpld",
+      "https://bsky.app/profile/techsimpld.bsky.social",
+      "https://x.com/TechSimpld"
     ]
   }
   </script>
 
-  <!-- DNS Prefetch & Preconnect for Speed -->
+  <!-- DNS Prefetch & Preconnect -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
@@ -86,465 +93,492 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
-  <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/rack.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+  <!-- Navigation Header (5 clean items + quiet YouTube link) -->
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="/" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="posts.html" class="rack-nav-link">Guides</a></li>
+          <li><a href="tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
 
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link active">Home</a></li>
-        <li><a href="about.html" class="nav-link">About</a></li>
-        <li><a href="posts.html" class="nav-link">Posts</a></li>
-        <li><a href="studio.html" class="nav-link">Studio</a></li>
-        <li><a href="resources.html" class="nav-link">Resources</a></li>
-        <li><a href="tools.html" class="nav-link">Tools</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <div class="rack-nav-right">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main id="main-content">
 
-    <!-- Compact Action-First Hero -->
-    <section class="hero-compact" aria-labelledby="homeHeroTitle">
-      <div class="badge">
-        <span class="logo-dot" style="background-color: var(--accent-cyan);"></span>
-        Lab-Tested Guides &amp; Self-Hosted Utilities
-      </div>
-      <h1 class="hero-title" id="homeHeroTitle">Build Your Home Lab.<br><span>Zero Fluff.</span></h1>
-      <p class="hero-tagline">
-        Practical, reproducible guides for Proxmox VE, Docker, and Obsidian—tested on bare-metal hardware by Chuck before publication.
-      </p>
-      <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
-        <a href="posts.html" class="btn btn-primary btn-lg">Browse All 27 Guides</a>
-        <a href="tools.html" class="btn btn-outline btn-lg">Open Free Web Tools</a>
-      </div>
+    <!-- HERO: Headline + Search + Interactive CSS-Drawn Lab Rack -->
+    <section class="rack-hero" aria-labelledby="homeHeroTitle">
+      <div class="rack-container">
+        <div class="rack-hero-grid">
 
-      <!-- Quick-Jump Topic Bar -->
-      <nav class="quick-topics" aria-label="Jump to homepage sections">
-        <a href="#recent-tutorials" class="quick-topic-pill">Latest Guides</a>
-        <a href="#learning-tracks" class="quick-topic-pill">Start Here Tracks</a>
-        <a href="#lab-tools" class="quick-topic-pill">5 Browser Tools</a>
-        <a href="#open-source-downloads" class="quick-topic-pill">TechSimpld Studio &amp; Vault</a>
-        <a href="#about-lab" class="quick-topic-pill">Lab Hardware</a>
-      </nav>
-    </section>
-
-    <!-- 1. Latest Lab-Tested Guides (Front & Center) -->
-    <section id="recent-tutorials" style="margin: 0 0 4.5rem;">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Latest Lab-Tested Guides</h2>
-          <p class="section-subtitle">Recent walkthroughs with exact commands, Compose files, and real cluster screenshots</p>
-        </div>
-        <a href="posts.html" class="section-link">
-          View All 27 Guides
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="tutorials-grid">
-        <!-- Card 1: DIY Skylight Calendar -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/diy-skylight-calendar-old-ipad.html">
-              <picture>
-                <source srcset="images/diy-skylight-calendar-ipad.webp" type="image/webp">
-                <img class="card-image" src="images/diy-skylight-calendar-ipad.jpg" alt="Turn an Old iPad Into a Skylight Calendar Alternative for $3" loading="eager" decoding="async" width="1280" height="720">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Self-Hosting &amp; DIY</span>
-              <span>&bull;</span>
-              <span class="card-date">Dec 14, 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/diy-skylight-calendar-old-ipad.html">Turn an Old iPad Into a Skylight Calendar for $3</a></h3>
-            <p class="card-excerpt">
-              Skip the $300+ hardware and $80/year subscription. Build a custom family calendar, chore chart, recipe box, and shopping list in 3 plain web files with Claude Opus 5.5.
-            </p>
-            <div class="card-footer">
-              <a href="posts/diy-skylight-calendar-old-ipad.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2: OpenClaw vs Hermes Agent -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/openclaw-vs-hermes-agent-proxmox.html">
-              <picture>
-                <source srcset="images/openclaw-vs-hermes-proxmox.webp" type="image/webp">
-                <img class="card-image" src="images/openclaw-vs-hermes-proxmox.jpg" alt="OpenClaw vs Hermes Agent in Proxmox LXC" loading="lazy" decoding="async" width="1280" height="720">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Proxmox &amp; AI Agents</span>
-              <span>&bull;</span>
-              <span class="card-date">Dec 10, 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/openclaw-vs-hermes-agent-proxmox.html">OpenClaw vs. Hermes Agent in Proxmox LXC</a></h3>
-            <p class="card-excerpt">
-              Two disposable LXCs, one Claude Sonnet 5.5 API key, four real sysadmin tests—including Docker Compose debugging, sudo guardrails, cron, and full root Nginx builds.
-            </p>
-            <div class="card-footer">
-              <a href="posts/openclaw-vs-hermes-agent-proxmox.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3: Proxmox VE 9.3 -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
-              <picture>
-                <source srcset="images/proxmox-9-3-zero-downtime-upgrade.webp" type="image/webp">
-                <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.webp" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Preview" loading="lazy" decoding="async" width="1280" height="720">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Proxmox &amp; Home Lab</span>
-              <span>&bull;</span>
-              <span class="card-date">Nov 30, 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3: Zero-Downtime 3-Node Cluster Upgrade</a></h3>
-            <p class="card-excerpt">
-              Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Covers PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.
-            </p>
-            <div class="card-footer">
-              <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 4: Dockhand vs Arcane vs Komodo -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
-              <picture>
-                <source srcset="images/dockhand-arcane-komodo-showdown.webp" type="image/webp">
-                <img class="card-image" src="images/dockhand-arcane-komodo-showdown.webp" alt="Dockhand vs Arcane vs Komodo Portainer Alternatives Preview" loading="lazy" decoding="async" width="1024" height="571">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Docker &amp; Containers</span>
-              <span>&bull;</span>
-              <span class="card-date">Nov 28, 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">Ditching Portainer? Dockhand vs. Arcane vs. Komodo</a></h3>
-            <p class="card-excerpt">
-              Side-by-side 4-LXC Proxmox test of the top three Portainer replacements. Compare licensing, dashboards, Docker Swarm, and sanitized Compose stacks.
-            </p>
-            <div class="card-footer">
-              <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Self-Hosted Alerts</span>
-              <span>&bull;</span>
-              <span class="card-date">Sept 15, 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/gotify-self-hosted-push-notifications.html">Stop Relying on Paid Alerts: Deploy Gotify</a></h3>
-            <p class="card-excerpt">
-              Replace paid notification services with self-hosted Gotify. Push real-time alerts from Proxmox VE and Bash backup scripts straight to your phone.
-            </p>
-            <div class="card-footer">
-              <a href="posts/gotify-self-hosted-push-notifications.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 2. Start Here: Guided Learning Tracks -->
-    <section id="learning-tracks" style="margin: 0 0 4.5rem;">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Start Here: Core Learning Tracks</h2>
-          <p class="section-subtitle">Pick a track to follow in order instead of hunting through the archive</p>
-        </div>
-        <a href="posts.html" class="section-link">
-          Browse Full Archive
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="tutorials-grid">
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Track 01</span>
-              <span>&bull;</span>
-              <span class="card-date">Virtualization &amp; IaC</span>
-            </div>
-            <h3 class="card-title"><a href="posts/budget-proxmox-home-lab-setup.html">Proxmox VE Clusters &amp; LXC Architecture</a></h3>
-            <p class="card-excerpt">
-              Build a 3-node Proxmox cluster on low-power desktops, benchmark LXCs vs. KVM VMs, and automate provisioning with Terraform.
-            </p>
-            <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; font-size: 0.875rem; line-height: 1.9;">
-              <li>&rarr; <a href="posts/budget-proxmox-home-lab-setup.html" style="color: var(--text-secondary);">3-Node Budget Proxmox Cluster Blueprint</a></li>
-              <li>&rarr; <a href="posts/container-vs-vm-which-should-you-use.html" style="color: var(--text-secondary);">LXC Containers vs. Virtual Machines Benchmarks</a></li>
-              <li>&rarr; <a href="posts/infrastructure-as-code-terraform-homelab.html" style="color: var(--text-secondary);">Automated Provisioning with Terraform</a></li>
-            </ul>
-            <div class="card-footer">
-              <a href="posts.html" class="card-readmore">Explore Proxmox Track &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple-text);">Track 02</span>
-              <span>&bull;</span>
-              <span class="card-date">Network &amp; Infrastructure</span>
-            </div>
-            <h3 class="card-title"><a href="posts/cloudflare-zero-trust-tunnel-guide.html">Zero-Trust Networking &amp; Monitoring</a></h3>
-            <p class="card-excerpt">
-              Expose internal lab services with zero open router ports, deploy Nextcloud on Proxmox, and wire up instant uptime alerting.
-            </p>
-            <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; font-size: 0.875rem; line-height: 1.9;">
-              <li>&rarr; <a href="posts/cloudflare-zero-trust-tunnel-guide.html" style="color: var(--text-secondary);">Cloudflare Zero Trust Remote Access Guide</a></li>
-              <li>&rarr; <a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html" style="color: var(--text-secondary);">Nextcloud on Proxmox + Cloudflare Tunnel</a></li>
-              <li>&rarr; <a href="posts/uptime-kuma-server-monitoring-setup.html" style="color: var(--text-secondary);">Uptime Kuma &amp; Gotify Instant Push Alerting</a></li>
-            </ul>
-            <div class="card-footer">
-              <a href="posts.html" class="card-readmore">Explore Networking Track &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-cyan);">Track 03</span>
-              <span>&bull;</span>
-              <span class="card-date">Local-First PKM</span>
-            </div>
-            <h3 class="card-title"><a href="posts/obsidian-second-brain-setup.html">Obsidian Knowledge Base &amp; Local AI</a></h3>
-            <p class="card-excerpt">
-              Own your notes in plain offline Markdown, sync across devices for free with CouchDB LiveSync, and pair with local Ollama models.
-            </p>
-            <ul style="list-style: none; padding: 0; margin: 0 0 1.25rem 0; font-size: 0.875rem; line-height: 1.9;">
-              <li>&rarr; <a href="posts/obsidian-second-brain-setup.html" style="color: var(--text-secondary);">Obsidian Second Brain Workflow</a></li>
-              <li>&rarr; <a href="posts/sync-obsidian-for-free-couchdb.html" style="color: var(--text-secondary);">Free Self-Hosted CouchDB LiveSync</a></li>
-              <li>&rarr; <a href="posts/local-llm-vs-cloud-ai-ollama-claude.html" style="color: var(--text-secondary);">Local Ollama LLMs vs. Cloud AI in Obsidian</a></li>
-            </ul>
-            <div class="card-footer">
-              <a href="posts.html" class="card-readmore">Explore Obsidian Track &rarr;</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. All 5 Free Client-Side Browser Tools -->
-    <section id="lab-tools" style="margin: 0 0 4.5rem;">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Free Browser-Based Lab Utilities</h2>
-          <p class="section-subtitle">All 5 calculators and generators run 100% locally in your browser with zero uploads or logins</p>
-        </div>
-        <a href="tools.html" class="section-link">
-          View Tools Directory
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="home-tools-grid">
-        <a href="tools/docker-compose-generator.html" class="home-tool-tile">
-          <span class="home-tool-tag">Containers</span>
-          <h3>Docker Compose &amp; .env Generator</h3>
-          <p>Build multi-service Compose stacks with normalized paths, PUID/PGID, and port overrides.</p>
-        </a>
-        <a href="tools/proxmox-resource-sizer.html" class="home-tool-tile">
-          <span class="home-tool-tag">Virtualization</span>
-          <h3>Proxmox LXC &amp; VM Sizer</h3>
-          <p>Model vCPU overcommit, ZFS/host RAM headroom, and generate <code>pct create</code> commands.</p>
-        </a>
-        <a href="tools/subnet-calculator.html" class="home-tool-tile">
-          <span class="home-tool-tag">Networking</span>
-          <h3>IPv4 Subnet &amp; VLAN Calculator</h3>
-          <p>Split CIDR ranges into clean VLANs and map static IPs outside your DHCP pool.</p>
-        </a>
-        <a href="tools/server-power-calculator.html" class="home-tool-tile">
-          <span class="home-tool-tag">Hardware TCO</span>
-          <h3>Server Power &amp; TCO Calculator</h3>
-          <p>Calculate weighted 24/7 wattage, monthly kWh cost, and 3-year mini PC vs. rack ROI.</p>
-        </a>
-        <a href="tools/obsidian-markdown-formatter.html" class="home-tool-tile">
-          <span class="home-tool-tag">Obsidian PKM</span>
-          <h3>Markdown &amp; Frontmatter Formatter</h3>
-          <p>Convert CSV/TSV into clean GFM tables and normalize YAML Properties for Dataview.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- 4. Open-Source Software & Starter Downloads -->
-    <section id="open-source-downloads" style="margin: 0 0 4.5rem;">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Open-Source Projects &amp; Downloads</h2>
-          <p class="section-subtitle">Self-hosted software and starter configurations maintained alongside our guides</p>
-        </div>
-        <a href="resources.html" class="section-link">
-          All Free Resources
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="home-spotlight-pair">
-        <article class="home-spotlight-card">
           <div>
-            <div class="badge badge-cyan" style="margin-bottom: 0.5rem;">MIT Open Source</div>
-            <h3>TechSimpld Studio (Self-Hosted YouTube Analytics &amp; CRM)</h3>
-            <p>
-              FastAPI and SQLite creator dashboard running locally on Docker, Proxmox LXC, or Windows. Track 48-hour launch velocity, CTR, retention curves, and audience comments without paid browser extensions.
+            <div class="rack-hero-kicker">
+              <span class="tape-label tape-label--steel">Proxmox &middot; Docker &middot; Obsidian</span>
+              <span class="status-led" id="heroClusterLed">3 Nodes Online</span>
+            </div>
+            <h1 class="rack-hero-title" id="homeHeroTitle">
+              Three old Dells.<br>
+              <span class="hl">28 guides.</span><br>
+              Tested here first.
+            </h1>
+            <p class="rack-hero-lead">
+              Real commands, real failure notes, and five browser-based calculators from Chuck's Proxmox VE, Docker, and Obsidian lab.
             </p>
+            <div class="rack-hero-actions">
+              <a href="posts.html" class="btn-rack btn-rack--primary">Open Guides</a>
+              <form class="rack-search-form" action="posts.html" method="get" role="search">
+                <label for="homeSearchInput" class="skip-link">Search guides</label>
+                <input id="homeSearchInput" name="q" type="search" placeholder="Search Proxmox, Docker, Obsidian..." autocomplete="off">
+                <span class="rack-kbd" aria-hidden="true">/</span>
+              </form>
+            </div>
           </div>
-          <div class="home-spotlight-actions">
-            <a href="studio.html" id="homeStudioDetailsBtn" class="btn btn-primary btn-sm">Screenshots &amp; Quickstart</a>
-            <a href="https://github.com/techsimpld/TechSimpld-Studio" target="_blank" rel="noopener noreferrer" id="homeStudioGithubBtn" class="btn btn-outline btn-sm">View on GitHub</a>
-          </div>
-        </article>
 
-        <article class="home-spotlight-card">
-          <div>
-            <div class="badge" style="margin-bottom: 0.5rem;">Free ZIP Archive</div>
-            <h3>The TechSimpld Obsidian Starter Vault</h3>
-            <p>
-              Pre-configured 4-folder architecture (Inbox, Notes, Templates, System) with daily note Templater blueprints, Dataview project rollups, and dark CSS snippets ready to open as a fresh vault.
-            </p>
+          <!-- 5-Unit Lab Hardware Status Panel -->
+          <div class="rack-chassis" aria-label="TechSimpld lab hardware summary">
+            <div class="rack-chassis-bar">
+              <span class="rack-live-label" id="rackLiveLabel">SNAPSHOT &middot; HOMELAB-01</span>
+              <span data-lab-bar-meta data-lab-skeleton>OPTIPLEX 9020 CLUSTER</span>
+            </div>
+            <div class="rack-stack">
+
+              <div class="rack-unit rack-unit--static" data-lab-node="proxmox01">
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+                <span class="rack-unit-main">
+                  <span class="rack-unit-top">
+                    <span class="rack-unit-name">proxmox01</span>
+                    <span class="tape-label tape-label--steel">Node 01</span>
+                  </span>
+                  <span class="rack-unit-spec" data-lab-node-spec data-lab-skeleton>OptiPlex 9020 &middot; i7-4770 (8 threads) &middot; 32 GB RAM</span>
+                </span>
+                <span class="rack-unit-dest">
+                  <span class="status-led" data-lab-node-led data-lab-skeleton>Online</span>
+                  <span class="rack-unit-spec" data-lab-node-meta data-lab-skeleton>Ceph OSD</span>
+                </span>
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+              </div>
+
+              <div class="rack-unit rack-unit--static" data-lab-node="proxmox02">
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+                <span class="rack-unit-main">
+                  <span class="rack-unit-top">
+                    <span class="rack-unit-name">proxmox02</span>
+                    <span class="tape-label tape-label--steel">Node 02</span>
+                  </span>
+                  <span class="rack-unit-spec" data-lab-node-spec data-lab-skeleton>OptiPlex 9020 &middot; i7-4770 (8 threads) &middot; 32 GB RAM</span>
+                </span>
+                <span class="rack-unit-dest">
+                  <span class="status-led" data-lab-node-led data-lab-skeleton>Online</span>
+                  <span class="rack-unit-spec" data-lab-node-meta data-lab-skeleton>Ceph OSD</span>
+                </span>
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+              </div>
+
+              <div class="rack-unit rack-unit--static" data-lab-node="proxmox03">
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+                <span class="rack-unit-main">
+                  <span class="rack-unit-top">
+                    <span class="rack-unit-name">proxmox03</span>
+                    <span class="tape-label tape-label--steel">Node 03</span>
+                  </span>
+                  <span class="rack-unit-spec" data-lab-node-spec data-lab-skeleton>OptiPlex 9020 &middot; i7-4770 (8 threads) &middot; 32 GB RAM</span>
+                </span>
+                <span class="rack-unit-dest">
+                  <span class="status-led" data-lab-node-led data-lab-skeleton>Online</span>
+                  <span class="rack-unit-spec" data-lab-node-meta data-lab-skeleton>Ceph OSD</span>
+                </span>
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+              </div>
+
+              <div class="rack-unit rack-unit--static">
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+                <span class="rack-unit-main">
+                  <span class="rack-unit-top">
+                    <span class="rack-unit-name">switch-01</span>
+                    <span class="tape-label tape-label--steel">VLAN 100 / 200</span>
+                  </span>
+                  <span class="rack-unit-spec">Managed 1 GbE &middot; Lab + Ceph Replication Isolation</span>
+                </span>
+                <span class="rack-unit-dest">
+                  <span class="rack-unit-ports" aria-hidden="true">
+                    <span class="rack-port rack-port--active"></span>
+                    <span class="rack-port rack-port--active"></span>
+                    <span class="rack-port rack-port--active"></span>
+                    <span class="rack-port"></span>
+                    <span class="rack-port rack-port--active"></span>
+                    <span class="rack-port"></span>
+                  </span>
+                  <span class="rack-unit-spec">L2 Isolated</span>
+                </span>
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+              </div>
+
+              <div class="rack-unit rack-unit--static">
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+                <span class="rack-unit-main">
+                  <span class="rack-unit-top">
+                    <span class="rack-unit-name">pbs-backup</span>
+                    <span class="tape-label tape-label--steel">Backups</span>
+                  </span>
+                  <span class="rack-unit-spec">Proxmox Backup Server &middot; Nightly Deduplicated Snapshots</span>
+                </span>
+                <span class="rack-unit-dest">
+                  <span class="status-led" data-lab-pbs-led data-lab-skeleton>Online</span>
+                  <span class="rack-unit-spec" data-lab-ceph data-lab-skeleton>Ceph HEALTH_OK</span>
+                </span>
+                <span class="rack-unit-ear" aria-hidden="true"><span class="rack-screw"></span><span class="rack-screw"></span></span>
+              </div>
+
+            </div>
+            <div class="rack-chassis-foot">
+              <a href="https://labstats.techsimpld.com/status.json" target="_blank" rel="noopener noreferrer" class="rack-json-link" data-lab-foot-meta data-lab-skeleton>3 VMs &middot; 16 LXC Containers &middot; PVE 9.3.1</a>
+              <a href="posts/2026-techsimpld-homelab-architecture.html" class="rack-chassis-link">Full Lab Architecture &rarr;</a>
+            </div>
           </div>
-          <div class="home-spotlight-actions">
-            <a href="downloads/obsidian-starter-vault.zip" download class="btn btn-primary btn-sm btn-download" id="downloadFeaturedVaultBtn" data-resource="Obsidian Starter Vault">Download Vault (ZIP)</a>
-            <a href="posts/obsidian-starter-vault-tutorial.html" id="viewStarterVaultPostBtn" class="btn btn-outline btn-sm">Read Setup Guide</a>
-          </div>
-        </article>
+
+        </div>
       </div>
     </section>
 
-    <!-- 5. Meet Chuck & The Physical Testing Lab -->
-    <section id="about-lab" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.25rem;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center;">
-        <div>
-          <div class="badge badge-cyan" style="margin-bottom: 1rem;">20+ Years Enterprise IT Experience</div>
-          <h2 style="font-size: 1.65rem; margin-bottom: 0.85rem;">Tested on Real Bare-Metal Hardware</h2>
-          <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">
-            TechSimpld is built and maintained by Chuck, a Microsoft Certified Systems Engineer (MCSA) with over two decades of experience managing enterprise virtualization and multi-datacenter storage architecture. Every command block, Compose stack, and upgrade walkthrough here is validated on our physical Proxmox cluster before publication.
-          </p>
-          <a href="about.html" class="btn btn-outline btn-sm">Meet Chuck &amp; Read Lab Specs &rarr;</a>
+    <!-- 1. Featured Guide + 4 Smaller Rack Rows -->
+    <section class="rack-section" id="latest-guides" aria-labelledby="latestGuidesTitle">
+      <div class="rack-container">
+        <div class="rack-section-head">
+          <div>
+            <h2 class="rack-section-title" id="latestGuidesTitle">Latest Guides</h2>
+            <p class="rack-section-sub">One flagship walkthrough plus four recent lab builds.</p>
+          </div>
+          <a href="posts.html" class="rack-section-link">All 28 Guides &rarr;</a>
         </div>
-        <div style="background: var(--bg-inset); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.35rem;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.85rem; color: var(--text-primary);">Reference Home Lab Specifications</h3>
-          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.8;">
-            <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Hypervisor Cluster:</strong> 3-Node Proxmox VE 9.3 Cluster (Dell OptiPlex 9020, Intel Core i7-4770, 32GB DDR3 per node, Ceph SSD pools)
-            </li>
-            <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Network &amp; Security:</strong> 1GbE VLAN-segmented switching, local DNS resolvers, and outbound Cloudflare Zero Trust tunnels
-            </li>
-            <li style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
-              <strong style="color: var(--text-primary);">Automation &amp; Backups:</strong> Proxmox Backup Server (PBS), Terraform IaC, Docker/Podman stacks, Uptime Kuma &amp; Gotify
-            </li>
-            <li>
-              <strong style="color: var(--text-primary);">Documentation:</strong> Local-first Obsidian vaults synced via self-hosted CouchDB LiveSync
-            </li>
-          </ul>
+
+        <div class="guides-rack-grid">
+          <!-- Featured Guide -->
+          <article class="guide-featured">
+            <a href="posts/2026-techsimpld-homelab-architecture.html" class="guide-featured-media">
+              <picture>
+                <source srcset="images/homelab-arch-hero.webp" type="image/webp">
+                <img src="images/homelab-arch-hero.jpg" alt="2026 TechSimpld Homelab Architecture Overview" width="1280" height="720" loading="eager" decoding="async">
+              </picture>
+            </a>
+            <div class="guide-featured-body">
+              <div class="guide-meta-row">
+                <span class="tape-label tape-label--steel">Architecture</span>
+                <span class="tape-label tape-label--mono">Dec 22, 2026</span>
+              </div>
+              <h3 class="guide-featured-title">
+                <a href="posts/2026-techsimpld-homelab-architecture.html">2026 TechSimpld Homelab Architecture</a>
+              </h3>
+              <p class="guide-featured-excerpt">
+                The full blueprint behind the three OptiPlex 9020 nodes: Layer-2 VLAN isolation, Ceph SSD pools, Cloudflare Zero Trust tunnels, PBS backups, and self-hosted alerting.
+              </p>
+              <a href="posts/2026-techsimpld-homelab-architecture.html" class="guide-featured-link">Read the Blueprint &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 4 Smaller Guides -->
+          <div class="guide-list-stack">
+            <a href="posts/diy-skylight-calendar-old-ipad.html" class="guide-row">
+              <span class="guide-row-thumb">
+                <img src="images/diy-skylight-calendar-ipad.webp" alt="DIY Skylight Calendar on old iPad" width="320" height="200" loading="lazy" decoding="async">
+              </span>
+              <span>
+                <span class="tape-label tape-label--steel">DIY</span>
+                <span class="guide-row-title">Turn an Old iPad Into a Skylight Calendar for $3</span>
+                <span class="guide-row-meta">Dec 14, 2026 &middot; 3 plain web files</span>
+              </span>
+            </a>
+
+            <a href="posts/openclaw-vs-hermes-agent-proxmox.html" class="guide-row">
+              <span class="guide-row-thumb">
+                <img src="images/openclaw-vs-hermes-proxmox.webp" alt="OpenClaw vs Hermes Agent in Proxmox LXC" width="320" height="200" loading="lazy" decoding="async">
+              </span>
+              <span>
+                <span class="tape-label tape-label--steel">AI Agents</span>
+                <span class="guide-row-title">OpenClaw vs. Hermes Agent in Proxmox LXC</span>
+                <span class="guide-row-meta">Dec 10, 2026 &middot; 4 live sysadmin tests</span>
+              </span>
+            </a>
+
+            <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html" class="guide-row">
+              <span class="guide-row-thumb">
+                <img src="images/proxmox-9-3-zero-downtime-upgrade.webp" alt="Proxmox VE 9.3 zero-downtime upgrade" width="320" height="200" loading="lazy" decoding="async">
+              </span>
+              <span>
+                <span class="tape-label tape-label--steel">Proxmox</span>
+                <span class="guide-row-title">Proxmox VE 9.3: Zero-Downtime Cluster Upgrade</span>
+                <span class="guide-row-meta">Nov 30, 2026 &middot; 0 min VM downtime</span>
+              </span>
+            </a>
+
+            <a href="posts/gotify-self-hosted-push-notifications.html" class="guide-row">
+              <span class="guide-row-thumb">
+                <img src="images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.webp" alt="Deploy Gotify for instant push notifications" width="320" height="200" loading="lazy" decoding="async">
+              </span>
+              <span>
+                <span class="tape-label tape-label--steel">Alerts</span>
+                <span class="guide-row-title">Stop Relying on Paid Alerts: Deploy Gotify</span>
+                <span class="guide-row-meta">Sep 15, 2026 &middot; REST push alerts</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Patch Panel: 3 Learning Tracks -->
+    <section class="rack-section" id="tracks" aria-labelledby="tracksTitle">
+      <div class="rack-container">
+        <div class="rack-section-head">
+          <div>
+            <h2 class="rack-section-title" id="tracksTitle">Patch Panel: Learning Tracks</h2>
+            <p class="rack-section-sub">Follow the numbered cables in order instead of digging through 28 pages.</p>
+          </div>
+        </div>
+
+        <div class="patch-grid">
+          <div class="patch-panel">
+            <div class="patch-panel-head">
+              <h3 class="patch-title">Proxmox &amp; Compute</h3>
+              <span class="tape-label tape-label--mono">TRK-01</span>
+            </div>
+            <ol class="patch-stops">
+              <li class="patch-stop"><a href="posts/budget-proxmox-home-lab-setup.html"><span class="patch-num">1</span><span>Budget 3-Node OptiPlex 9020 Cluster</span></a></li>
+              <li class="patch-stop"><a href="posts/container-vs-vm-which-should-you-use.html"><span class="patch-num">2</span><span>Containers vs. VMs (Real Benchmarks)</span></a></li>
+              <li class="patch-stop"><a href="posts/infrastructure-as-code-terraform-homelab.html"><span class="patch-num">3</span><span>Automate LXCs with Terraform</span></a></li>
+              <li class="patch-stop"><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html"><span class="patch-num">4</span><span>Zero-Downtime Upgrade to PVE 9.3</span></a></li>
+            </ol>
+          </div>
+
+          <div class="patch-panel">
+            <div class="patch-panel-head">
+              <h3 class="patch-title">Network &amp; Security</h3>
+              <span class="tape-label tape-label--mono">TRK-02</span>
+            </div>
+            <ol class="patch-stops">
+              <li class="patch-stop"><a href="posts/pihole-installation-guide.html"><span class="patch-num">1</span><span>Deploy Pi-hole DNS in Proxmox LXC</span></a></li>
+              <li class="patch-stop"><a href="posts/cloudflare-zero-trust-tunnel-guide.html"><span class="patch-num">2</span><span>Cloudflare Zero Trust Remote Access</span></a></li>
+              <li class="patch-stop"><a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html"><span class="patch-num">3</span><span>Nextcloud AIO Behind Tunnel</span></a></li>
+              <li class="patch-stop"><a href="posts/uptime-kuma-server-monitoring-setup.html"><span class="patch-num">4</span><span>Uptime Kuma + Gotify Push Alerts</span></a></li>
+            </ol>
+          </div>
+
+          <div class="patch-panel">
+            <div class="patch-panel-head">
+              <h3 class="patch-title">Docker &amp; Obsidian</h3>
+              <span class="tape-label tape-label--mono">TRK-03</span>
+            </div>
+            <ol class="patch-stops">
+              <li class="patch-stop"><a href="posts/dockhand-docker-manager-portainer-alternative.html"><span class="patch-num">1</span><span>Replace Portainer with Dockhand</span></a></li>
+              <li class="patch-stop"><a href="posts/arcane-docker-watchtower-replacement.html"><span class="patch-num">2</span><span>Safe Auto-Updates with Arcane</span></a></li>
+              <li class="patch-stop"><a href="posts/sync-obsidian-for-free-couchdb.html"><span class="patch-num">3</span><span>Self-Hosted Obsidian Sync (CouchDB)</span></a></li>
+              <li class="patch-stop"><a href="posts/claude-in-obsidian-copilot-guide.html"><span class="patch-num">4</span><span>Claude API Inside Obsidian Copilot</span></a></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Compact Tools Strip -->
+    <section class="rack-section" id="lab-tools" aria-labelledby="labToolsTitle">
+      <div class="rack-container">
+        <div class="tools-strip">
+          <div>
+            <h2 class="tools-strip-title" id="labToolsTitle">5 Free Browser Tools</h2>
+            <p class="tools-strip-desc">
+              Docker Compose generator, Proxmox resource sizer, IPv4 subnet calculator, power cost estimator, and Markdown formatter. 100% client-side.
+            </p>
+          </div>
+          <a href="tools.html" class="btn-rack btn-rack--ghost">Open Tools &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Drive Trays: Free Downloads + Studio -->
+    <section class="rack-section" id="downloads" aria-labelledby="downloadsTitle">
+      <div class="rack-container">
+        <div class="rack-section-head">
+          <div>
+            <h2 class="rack-section-title" id="downloadsTitle">Drive Trays: Downloads &amp; Studio</h2>
+            <p class="rack-section-sub">Free packs you can pull down and keep, plus our open-source creator app.</p>
+          </div>
+          <a href="resources.html" class="rack-section-link">All Downloads &rarr;</a>
+        </div>
+
+        <div class="trays-layout">
+          <div class="drive-tray-list">
+            <a href="resources.html" class="drive-tray">
+              <span class="drive-latch" aria-hidden="true"></span>
+              <span>
+                <span class="drive-title">Obsidian Starter Vault</span>
+                <span class="drive-meta">ZIP &middot; Folders, templates &amp; Dataview dashboards</span>
+              </span>
+              <span class="tape-label tape-label--steel">View &rarr;</span>
+            </a>
+
+            <a href="resources.html" class="drive-tray">
+              <span class="drive-latch" aria-hidden="true"></span>
+              <span>
+                <span class="drive-title">Homelab Docker Compose Pack</span>
+                <span class="drive-meta">ZIP &middot; Ready-to-edit YAML stacks &amp; .env samples</span>
+              </span>
+              <span class="tape-label tape-label--steel">View &rarr;</span>
+            </a>
+
+            <a href="resources.html" class="drive-tray">
+              <span class="drive-latch" aria-hidden="true"></span>
+              <span>
+                <span class="drive-title">Proxmox VE CLI Cheatsheet</span>
+                <span class="drive-meta">MD &middot; qm, pct, cluster &amp; storage commands</span>
+              </span>
+              <span class="tape-label tape-label--steel">View &rarr;</span>
+            </a>
+
+            <a href="resources.html" class="drive-tray">
+              <span class="drive-latch" aria-hidden="true"></span>
+              <span>
+                <span class="drive-title">Cloudflare Zero Trust Checklist</span>
+                <span class="drive-meta">MD &middot; Tunnel hardening &amp; access policies</span>
+              </span>
+              <span class="tape-label tape-label--steel">View &rarr;</span>
+            </a>
+          </div>
+
+          <article class="studio-bay">
+            <div>
+              <div class="guide-meta-row rack-mb-sm">
+                <span class="tape-label tape-label--steel">Open Source</span>
+                <span class="tape-label tape-label--mono">MIT License</span>
+              </div>
+              <h3 class="guide-featured-title">TechSimpld Studio</h3>
+              <p class="guide-featured-excerpt rack-mt-xs">
+                Self-hosted YouTube analytics and sponsor CRM built for creators who want their own channel data on local hardware.
+              </p>
+            </div>
+            <img src="images/studio-analytics-ctr.jpg" alt="TechSimpld Studio analytics dashboard preview" width="1280" height="720" loading="lazy" decoding="async">
+            <a href="studio.html" class="btn-rack btn-rack--ghost">Explore Studio &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Lab Proof & About Chuck -->
+    <section class="rack-section" id="lab-proof" aria-labelledby="labProofTitle">
+      <div class="rack-container">
+        <div class="lab-proof-grid">
+          <figure class="lab-proof-figure">
+            <picture>
+              <source srcset="images/proxmox-9-3-cluster-summary.webp" type="image/webp">
+              <img src="images/proxmox-9-3-cluster-summary.webp" alt="Live Proxmox VE 9.3.1 datacenter summary showing 3 nodes online and Ceph HEALTH_OK" width="1280" height="605" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>homelab cluster &middot; PVE 9.3.1 &middot; 3 nodes online &middot; Ceph HEALTH_OK &middot; 3 VMs / 15 LXCs</figcaption>
+          </figure>
+
+          <div>
+            <div class="guide-meta-row rack-mb-sm">
+              <span class="tape-label tape-label--steel">MCSA</span>
+              <span class="tape-label tape-label--mono">20+ yrs Enterprise IT</span>
+            </div>
+            <h2 class="rack-section-title" id="labProofTitle">Who Tests This</h2>
+            <p class="rack-hero-lead rack-mt-sm">
+              I'm Chuck, a Microsoft Certified Server Admin (MCSA) and Systems Engineer managing virtual machines and enterprise storage across five data centers. Every command block and Compose stack here gets deployed on these three Dell OptiPlex 9020 boxes before it lands on the site.
+            </p>
+            <div class="rack-hero-actions">
+              <a href="about.html" class="btn-rack btn-rack--primary">Lab Specs &amp; Policy</a>
+              <a href="contact.html" class="btn-rack btn-rack--ghost">Report a Broken Guide</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, lab-tested tutorials and tools for home lab builders.
-        </p>
+  <!-- Useful Footer -->
+  <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="/" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="posts/2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="posts.html">Browse All 28 Guides</a></li>
+            <li><a href="tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="about.html">About &amp; Testing Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="posts.html">Posts</a></li>
-          <li><a href="studio.html">Studio</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact &amp; Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script defer src="js/scripts.js"></script>
+  <script defer src="js/lab-status.js"></script>
 </body>
 
 </html>

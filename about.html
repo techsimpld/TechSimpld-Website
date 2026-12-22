@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
   <!-- Google tag (gtag.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -38,14 +37,14 @@
   <meta property="og:title" content="About TechSimpld | IT Background &amp; Home Lab Mission">
   <meta property="og:description"
     content="Learn more about TechSimpld, our 20-year IT background, and our mission to simplify productivity software, Obsidian, and self-hosted home labs.">
-  <meta property="og:image" content="https://techsimpld.com/images/obsidian-vault.png">
+  <meta property="og:image" content="https://techsimpld.com/images/proxmox-9-3-cluster-summary.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About TechSimpld | IT Background &amp; Home Lab Mission">
   <meta name="twitter:description"
     content="Learn more about TechSimpld, our 20-year IT background, and our mission to simplify productivity software, Obsidian, and self-hosted home labs.">
-  <meta name="twitter:image" content="https://techsimpld.com/images/obsidian-vault.png">
+  <meta name="twitter:image" content="https://techsimpld.com/images/proxmox-9-3-cluster-summary.webp">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -54,7 +53,7 @@
     "@type": "AboutPage",
     "name": "About TechSimpld",
     "url": "https://techsimpld.com/about.html",
-    "image": "https://techsimpld.com/images/proxmox01-host-specs.webp",
+    "image": "https://techsimpld.com/images/proxmox-9-3-cluster-summary.webp",
     "description": "Learn more about Chuck, founder of TechSimpld, our 20-year IT background, and our mission to simplify productivity software, Obsidian, and self-hosted home labs.",
     "mainEntity": {
       "@type": "Person",
@@ -64,7 +63,10 @@
       "url": "https://techsimpld.com/about.html",
       "sameAs": [
         "https://youtube.com/@TechSimpld",
-        "https://github.com/techsimpld"
+        "https://github.com/techsimpld",
+        "https://mastodon.social/@TechSimpld",
+        "https://bsky.app/profile/techsimpld.bsky.social",
+        "https://x.com/TechSimpld"
       ],
       "worksFor": {
         "@type": "Organization",
@@ -76,7 +78,7 @@
   }
   </script>
 
-  <!-- DNS Prefetch & Preconnect for Speed -->
+  <!-- DNS Prefetch & Preconnect -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
@@ -86,177 +88,208 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/rack.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="/" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="posts.html" class="rack-nav-link">Guides</a></li>
+          <li><a href="tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="about.html" class="rack-nav-link active">About</a></li>
+        </ul>
+      </nav>
 
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="about.html" class="nav-link active">About</a></li>
-        <li><a href="posts.html" class="nav-link">Posts</a></li>
-        <li><a href="studio.html" class="nav-link">Studio</a></li>
-        <li><a href="resources.html" class="nav-link">Resources</a></li>
-        <li><a href="tools.html" class="nav-link">Tools</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <div class="rack-nav-right">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Layout -->
-  <main class="main-layout" style="max-width: 800px; margin: 0 auto; padding-top: 8rem;">
+  <main id="main-content">
 
-    <header class="article-header" style="text-align: center; margin-bottom: 3rem;">
-      <h1 class="article-title" style="font-size: 2.5rem; margin-bottom: 1rem;">About TechSimpld</h1>
-      <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6;">
-        Making technology accessible for the hobbyist and non-power user.
-      </p>
-    </header>
+    <section class="rack-page-head">
+      <div class="rack-container">
+        <div class="guide-meta-row">
+          <span class="tape-label">MCSA</span>
+          <span class="tape-label tape-label--mono">20+ yrs Enterprise IT</span>
+          <span class="status-led">PVE 9.3.1 Lab</span>
+        </div>
+        <h1 class="rack-page-title">About <span class="hl">TechSimpld</span></h1>
+        <p class="rack-page-lead">
+          Making technology accessible for the hobbyist and non-power user, backed by a real 3-node Proxmox cluster.
+        </p>
+      </div>
+    </section>
 
-    <div class="prose"
-      style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+    <section class="rack-section">
+      <div class="rack-container">
+        <div class="rack-prose-panel">
 
-      <h2>The Mission</h2>
-      <p>
-        Hi, I'm <strong>Chuck</strong>, the Systems Engineer behind TechSimpld. I started this site because I noticed a massive gap in the tech community: there simply aren't enough tutorials speaking directly to the hobbyist or the non-power user. Far too often, guides are written with the assumption that you already have years of IT experience under your belt.
-      </p>
-      <p>
-        My goal is to break down those barriers. I create step-by-step, easy-to-follow content that helps everyday
-        users to take control of their digital lives, without needing a computer science degree to do it.
-      </p>
+          <h2>The Mission</h2>
+          <p>
+            Hi, I'm <strong>Chuck</strong>, the Systems Engineer behind TechSimpld. I started this site because I noticed a gap in the tech community: there simply aren't enough tutorials speaking directly to the hobbyist or the non-power user. Far too often, guides assume you already have years of IT experience under your belt.
+          </p>
+          <p>
+            My goal is to break down those barriers with step-by-step, easy-to-follow guides that help everyday users take control of their digital lives without needing a computer science degree.
+          </p>
 
-      <h2>My Background & Philosophy</h2>
-      <p>
-        I have worked professionally in the IT industry for over 20 years. I hold a Microsoft Certified Server Admin
-        (MCSA) certification and currently work as a Systems Engineer. In my day job, I manage virtual machines and
-        enterprise storage architecture across five different data centers for a Biomedical Research Company.
-      </p>
-      <p>
-        Outside of the day job, I run my own Proxmox home lab. Originally, I built it as a sandbox to learn new
-        enterprise technologies for my career. Over time, it evolved into an essential environment for both continuing
-        education and securely hosting the personal productivity tools I rely on daily.
-      </p>
-      <p>
-        I firmly believe that <strong>your data belongs to you and no one else</strong>. Technology is an
-        incredibly powerful tool, but it needs to be used in the correct ways to serve you, rather than the other way
-        around. Self-hosting and privacy-first tools are a big part of that philosophy.
-      </p>
+          <h2>My Background &amp; Philosophy</h2>
+          <p>
+            I have worked professionally in the IT industry for over 20 years. I hold a Microsoft Certified Server Admin (MCSA) certification and currently work as a Systems Engineer. In my day job, I manage virtual machines and enterprise storage architecture across five different data centers for a Biomedical Research Company.
+          </p>
+          <p>
+            Outside of the day job, I run my own Proxmox home lab. Originally, I built it as a sandbox to learn new enterprise technologies for my career. Over time, it evolved into an essential environment for both continuing education and securely hosting the personal productivity tools I rely on daily.
+          </p>
+          <p>
+            I firmly believe that <strong>your data belongs to you and no one else</strong>. Technology should serve you rather than the other way around, which is why self-hosting and local-first tools sit at the center of this site.
+          </p>
 
-      <h2>What is Next for TechSimpld</h2>
-      <p>
-        TechSimpld is built to be a standalone, lab-tested technical publication and utility library for hobbyists and self-hosters. Whether you are deploying your first Docker stack or tuning a three-node Proxmox cluster, every guide here is written to stand on its own with complete commands, configuration files, and troubleshooting notes.
+          <h2>What You'll Find on TechSimpld</h2>
+          <p>
+            TechSimpld is built as a standalone technical reference and utility library for hobbyists and self-hosters. Every page is designed to be useful on its own, even if you never watch the companion video.
+          </p>
+          <ul>
+            <li><strong><a href="posts.html">Step-by-Step Guides</a>:</strong> Complete commands, configuration files, and troubleshooting notes across Proxmox VE, Docker/Podman, networking, and Obsidian.</li>
+            <li><strong><a href="tools.html">Browser-Based Web Tools</a>:</strong> Five free, client-side utilities (Docker Compose generator, Proxmox resource sizer, IPv4 subnet calculator, server power TCO estimator, and Obsidian Markdown formatter).</li>
+            <li><strong><a href="studio.html">TechSimpld Studio</a>:</strong> Our open-source, MIT-licensed self-hosted YouTube analytics and creator CRM.</li>
+            <li><strong><a href="resources.html">Free Downloads</a>:</strong> Checklists, blocklists, Compose packs, and the Obsidian Starter Vault.</li>
+          </ul>
 
+          <h2>The TechSimpld Lab Infrastructure</h2>
+          <figure>
+            <picture>
+              <source srcset="images/proxmox-9-3-cluster-summary.webp" type="image/webp">
+              <img src="images/proxmox-9-3-cluster-summary.webp" alt="Proxmox VE 9.3.1 datacenter summary showing 3 online nodes (proxmox01, proxmox02, proxmox03), Ceph HEALTH_OK, 3 running VMs, 15 running LXC containers, 24 CPUs, 93.75 GiB RAM, and 22.60 TiB storage" width="1280" height="605" fetchpriority="high" decoding="async">
+            </picture>
+            <figcaption>Live Proxmox VE 9.3.1 cluster summary (<code>homelab</code>, December 2026): 3 nodes online (<code>proxmox01</code> to <code>proxmox03</code>), Ceph <code>HEALTH_OK</code>, 3 VMs and 15 LXC containers running across 24 CPUs, 93.75 GiB RAM (44% used), and 22.60 TiB total storage.</figcaption>
+          </figure>
+          <p>
+            Every architecture recommendation and tutorial on this site runs directly in our physical testing lab:
+          </p>
+          <ul>
+            <li><strong>Compute Nodes:</strong> 3-Node Proxmox VE 9.3.1 High-Availability (HA) cluster (<code>proxmox01</code>, <code>proxmox02</code>, <code>proxmox03</code>) built from refurbished Dell OptiPlex 9020 hosts, each with an Intel Core i7-4770 CPU @ 3.40 GHz (4 cores / 8 threads) and 32 GB of DDR3 memory (93.75 GiB usable cluster RAM).</li>
+            <li><strong>Storage &amp; Backups:</strong> Distributed Ceph storage pools backed by local SSDs across all three nodes, paired with a dedicated Proxmox Backup Server (PBS) running automated nightly deduplicated snapshots.</li>
+            <li><strong>Networking &amp; Security:</strong> 1 GbE VLAN-segmented managed switching (isolating home LAN traffic, lab VMs/LXCs on VLAN 100, and Ceph replication traffic on VLAN 200), redundant Pi-hole and AdGuard Home LXC DNS sinks, and encrypted Cloudflare Zero Trust Tunnels with zero open inbound ports.</li>
+          </ul>
 
-      </p>
+          <h2>Lab Milestones &amp; Lessons Learned</h2>
+          <p>
+            Like any real home lab, this setup grew through trial, error, and a few painful lessons:
+          </p>
+          <ul>
+            <li><strong>OptiPlex 9020 HA Cluster &amp; Ceph Storage:</strong> Built a three-node cluster out of refurbished desktops with dedicated VLAN 100 (lab workloads) and VLAN 200 (Ceph replication) traffic instead of buying loud enterprise rack servers.</li>
+            <li><strong>Missed ZFS Backup Disk Failure &rarr; Self-Hosted Alerting:</strong> After an email alert for a failed ZFS backup disk landed in spam, I ripped out paid/email-only alerting and deployed self-hosted <a href="posts/gotify-self-hosted-push-notifications.html">Gotify</a> alongside <a href="posts/uptime-kuma-server-monitoring-setup.html">Uptime Kuma</a> so failures hit my phone immediately.</li>
+            <li><strong>Automated Nightly Backups:</strong> Added a dedicated Proxmox Backup Server (PBS) for deduplicated nightly snapshots across the cluster.</li>
+            <li><strong>Zero-Downtime Upgrade to Proxmox VE 9.3:</strong> Migrated all three nodes live from 9.2 to <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3</a> using HA maintenance mode and bulk migration without dropping running VMs.</li>
+          </ul>
 
-      <h2>The TechSimpld Lab Infrastructure</h2>
-      <figure class="article-featured-figure">
-        <picture>
-          <source srcset="images/proxmox01-host-specs.webp" type="image/webp">
-          <img src="images/proxmox01-host-specs.webp" alt="Proxmox VE 9.2 node proxmox01 hardware summary showing 8 x Intel Core i7-4770 CPU @ 3.40GHz and 32 GB DDR3 RAM" width="1280" height="640" fetchpriority="high" decoding="async">
-        </picture>
-        <figcaption class="article-featured-caption">Live host summary from node proxmox01 (Proxmox VE 9.2.20 on Linux 7.0.14-17-pve) powered by an Intel Core i7-4770 @ 3.40GHz and 32 GB of DDR3 RAM.</figcaption>
-      </figure>
-      <p>
-        Every architecture recommendation and tutorial on this site runs directly in our physical testing lab. The environment is built to mirror enterprise-grade reliability while remaining accessible and budget-conscious for home labbers:
-      </p>
-      <ul>
-        <li><strong>Compute Nodes:</strong> 3-Node Proxmox VE 9.3 High-Availability (HA) cluster (<code>proxmox01</code>, <code>proxmox02</code>, <code>proxmox03</code>) built from refurbished Dell OptiPlex 9020 hosts, each equipped with an Intel Core i7-4770 CPU @ 3.40 GHz (4 cores / 8 threads) and 32 GB of DDR3 memory (96 GB total cluster RAM).</li>
-        <li><strong>Storage &amp; Backups:</strong> Distributed Ceph storage pools backed by local SSDs across all three nodes, paired with a dedicated Proxmox Backup Server (PBS) running automated nightly deduplicated snapshots.</li>
-        <li><strong>Networking &amp; Security:</strong> 1 GbE VLAN-segmented managed switching (isolating home LAN traffic, lab VMs/LXCs on VLAN 100, and Ceph replication traffic on VLAN 200), redundant Pi-hole and AdGuard Home LXC DNS sinks, and encrypted Cloudflare Zero Trust Tunnels with zero open inbound ports.</li>
+          <h2>Testing Method &amp; Correction Policy</h2>
+          <p>
+            Every guide on TechSimpld follows a simple editorial process so you know what was tested and how issues get fixed:
+          </p>
+          <ul>
+            <li><strong>How Guides Are Tested:</strong> New tutorials are deployed on a fresh VM or LXC on the OptiPlex cluster. Commands, configuration files, and version-specific gotchas (such as rootless Podman permissions or unprivileged LXC mounts) are verified before publishing, and failures hit during setup are documented right in the steps.</li>
+            <li><strong>Updates &amp; Change Dates:</strong> When upstream releases (Proxmox VE, Docker, Obsidian, etc.) change commands or break older walkthroughs, I re-test and revise the guide. A page's modified date is updated only when its technical content actually changes.</li>
+            <li><strong>Corrections &amp; Reader Reports:</strong> If you hit an error following any guide, send the page URL, the software version you're running, and the exact error message via the <a href="contact.html">Contact page</a> or <a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a> so I can reproduce and patch it.</li>
+            <li><strong>Tools &amp; Sponsorship Transparency:</strong> Any AI tools used during writing are limited to drafting, editing, and formatting, never to invent untested commands or fake benchmarks. If a post ever includes sponsored content or affiliate links, it is disclosed clearly on that page.</li>
+          </ul>
 
-      </ul>
+          <h2>Beyond the Keyboard</h2>
+          <p>
+            When I'm not in front of a screen or tinkering with servers, you can usually find me working on my latest 3D printing project or out riding my motorcycle.
+          </p>
+          <p>
+            I'm also a massive fan of the <em>Legend of Zelda</em> series; in fact, it's actually how I met my wife!
+          </p>
 
-      <h2>Editorial Ethics &amp; Testing Standards</h2>
-      <p>
-        In an era of generic, hallucinated AI content, TechSimpld holds a strict standard for technical publication:
-      </p>
-      <ul>
-        <li><strong>100% Lab Validated:</strong> Every single command block, Docker Compose file, and configuration file published on this site has been executed and stress-tested in the physical lab.</li>
-        <li><strong>No Theoretical Fluff:</strong> If a command doesn't work out of the box or requires nuanced Linux kernel permissions (like rootless Podman or Proxmox unprivileged LXCs), the exact fix is documented directly in the guide.</li>
-        <li><strong>Privacy &amp; Data Sovereignty First:</strong> We actively test and promote local-first, self-hosted alternatives to intrusive subscription models. Your notes, family archives, and private metrics belong to you.</li>
-      </ul>
+          <h2>Get in Touch</h2>
+          <p>
+            Have a question about a guide, spotted a broken command, or want to suggest a topic? Reach out via the <a href="contact.html">Contact page</a> or email <a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a>. You can also follow along on <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a>, <a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a>, <a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a>, and <a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X</a>.
+          </p>
 
-      <h2>Beyond the Keyboard</h2>
-      <p>
-        When I'm not in front of a screen or tinkering with servers, you can usually find me working on my latest 3D
-        printing project or out riding my motorcycle.
-      </p>
-      <p>
-        I'm also a massive fan of the <em>Legend of Zelda</em> series, in fact, it's actually how I met my wife!
-      </p>
-
-    </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-  <!-- Footer Section -->
-  <footer class="footer" style="margin-top: 4rem;">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
+  <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="/" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="posts/2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="posts.html">Browse All 28 Guides</a></li>
+            <li><a href="tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="about.html">About &amp; Testing Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3 class="footer-heading">Navigation</h3>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="posts.html">Posts</a></li>
-          <li><a href="studio.html">Studio</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h3 class="footer-heading">Contact & Legal</h3>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script defer src="js/scripts.js"></script>
 </body>
 

@@ -10,23 +10,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
 
   if (menuToggle && navbar) {
+    const syncMenuAria = () => {
+      menuToggle.setAttribute('aria-expanded', navbar.classList.contains('navbar-active') ? 'true' : 'false');
+    };
+    syncMenuAria();
+
     menuToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       navbar.classList.toggle('navbar-active');
+      syncMenuAria();
     });
 
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
       if (!navbar.contains(e.target) && navbar.classList.contains('navbar-active')) {
         navbar.classList.remove('navbar-active');
+        syncMenuAria();
       }
     });
 
     // Close menu when clicking a link
-    const navLinks = navbar.querySelectorAll('.nav-link');
+    const navLinks = navbar.querySelectorAll('.nav-link, .rack-nav-link');
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
         navbar.classList.remove('navbar-active');
+        syncMenuAria();
       });
     });
 
@@ -34,8 +42,48 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navbar.classList.contains('navbar-active')) {
         navbar.classList.remove('navbar-active');
+        syncMenuAria();
         menuToggle.focus();
       }
+    });
+  }
+
+  // "/" shortcut focuses site search input
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/') return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+    const searchEl = document.getElementById('homeSearchInput') || document.getElementById('postsSearch');
+    if (searchEl) {
+      e.preventDefault();
+      searchEl.focus();
+      searchEl.select();
+    }
+  });
+
+  // Optional Light Paper / Dark Rack theme toggle for guide pages
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    const applyTheme = (mode) => {
+      if (mode === 'paper') {
+        document.documentElement.setAttribute('data-theme', 'paper');
+        themeBtn.textContent = 'Dark';
+        themeBtn.setAttribute('aria-pressed', 'true');
+        themeBtn.setAttribute('aria-label', 'Switch to dark steel theme');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeBtn.textContent = 'Paper';
+        themeBtn.setAttribute('aria-pressed', 'false');
+        themeBtn.setAttribute('aria-label', 'Switch to light paper reading theme');
+      }
+    };
+    let saved = 'dark';
+    try { saved = localStorage.getItem('ts-theme') || 'dark'; } catch (e) {}
+    applyTheme(saved);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'paper' ? 'dark' : 'paper';
+      try { localStorage.setItem('ts-theme', next); } catch (e) {}
+      applyTheme(next);
     });
   }
 
@@ -325,6 +373,39 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       sidebar.insertBefore(tocWidget, sidebar.firstChild);
+
+      // Highlight the currently visible heading in the sidebar TOC
+      const tocLinks = Array.from(tocList.querySelectorAll('a'));
+      const setActiveHeading = (id) => {
+        tocLinks.forEach(a => {
+          const isMatch = a.getAttribute('href') === `#${id}`;
+          a.classList.toggle('active', isMatch);
+          if (isMatch) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      };
+
+      if (headings[0]) setActiveHeading(headings[0].id);
+
+      if ('IntersectionObserver' in window) {
+        const headingArr = Array.from(headings);
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries.filter(e => e.isIntersecting);
+          if (visible.length > 0) {
+            visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            setActiveHeading(visible[0].target.id);
+          } else {
+            // Fallback: pick the last heading above the top third of the viewport
+            const cutoff = window.innerHeight * 0.35;
+            let current = headingArr[0];
+            for (const h of headingArr) {
+              if (h.getBoundingClientRect().top <= cutoff) current = h;
+            }
+            if (current) setActiveHeading(current.id);
+          }
+        }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+        headingArr.forEach(h => observer.observe(h));
+      }
     }
 
     // 8. Social Share Buttons at End of Prose

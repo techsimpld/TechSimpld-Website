@@ -62,7 +62,7 @@
       "https://techsimpld.com/images/adguard-1-0-timed-pause.webp"
     ],
     "datePublished": "2026-11-02T09:00:00-05:00",
-    "dateModified": "2026-11-02T09:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -128,14 +128,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-  <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -143,41 +138,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
     <div class="blog-container">
 
       <!-- Main Article Column -->
@@ -225,17 +219,30 @@
             </picture>
             <figcaption class="article-featured-caption">Deploying AdGuard Home 1.0 Beta bare-metal inside an Ubuntu LXC container on Proxmox VE.</figcaption>
           </figure>
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record</div>
+            <p style="margin: 0;">
+              <strong>Test host:</strong> Fresh Ubuntu LXC on Proxmox VE (<code>192.168.100.151</code>, setup on <code>:3000</code>, UI moved to <code>:80</code>) &bull;
+              <strong>Client tested:</strong> Debian test VM pointed at <code>192.168.100.151</code> &bull;
+              <strong>Gotcha hit:</strong> Ubuntu's <code>systemd-resolved</code> occupied port <code>53</code> &bull;
+              <strong>Result:</strong> Pass. blocked custom CNAME rule (<code>techsimpld.com</code>) while <code>google.com</code> resolved cleanly.
+            </p>
+          </div>
+
           <p>
-            AdGuard Home has officially dropped its long-awaited <strong>v1.0 Beta</strong>, bringing a complete user interface redesign, modernized DNS query handling, and granular privacy controls. If you have been looking to upgrade your home network's ad-blocking infrastructure or want to explore the new 1.0 features before they hit the stable channel, deploying it bare-metal inside an Ubuntu Linux Container (LXC) on Proxmox VE is the cleanest, most resource-efficient method available.
+            AdGuard Home just dropped its <strong>v1.0 Beta</strong> with a redesigned interface, faster query handling, and cleaner security controls. I wanted to test it before moving anything off my production DNS, so I spun up a fresh Ubuntu LXC on my Proxmox cluster. It boots in under two seconds and gives me a dedicated static IP (<code>192.168.100.151</code>) without Docker bridge networking hiding client IPs.
           </p>
 
           <p>
-            An Ubuntu LXC container uses almost zero idle RAM (typically between 25MB and 45MB) and boots in under two seconds. Unlike Docker installations where bridge networking can obscure individual client IP addresses behind a gateway NAT, an LXC container shares the Linux kernel directly while providing a dedicated static IP address on your local subnet.
+            Before I could run the installer, I hit the classic Ubuntu gotcha: <code>systemd-resolved</code> was already bound to port <code>53</code>. Below I walk through disabling that stub listener, running the native installer, wiring up a Debian test VM to verify blocking, and turning on the 1.0 beta features I actually use (like one-click service blocks and timed pauses when family comes over).
           </p>
 
-          <p>
-            In this step-by-step walkthrough, we will provision a clean Ubuntu container, resolve Ubuntu's notorious <code>systemd-resolved</code> port 53 conflict, run the official automated beta installer, complete the web configuration wizard, test live client ad-blocking, and explore new 1.0 features including one-click service blocking and timed protection pauses.
-          </p>
+          <div class="callout callout-warning" style="margin: 1.5rem 0;">
+            <div class="callout-title">Who Should Skip the 1.0 Beta for Now</div>
+            <p style="margin: 0;">
+              If this box is the <strong>only</strong> DNS server for your whole house and you can't afford a brief quirk during upgrades, keep a stable Pi-hole or AdGuard v0.107.x instance as your primary resolver and run the 1.0 beta on a secondary IP (like I did here) before cutting over.
+            </p>
+          </div>
 
           <!-- Mermaid Architecture Diagram -->
           <div class="mermaid-container">
@@ -269,8 +276,8 @@ flowchart LR
     AGH -- "Clean Query" --> CF
     AGH -- "Clean Query" --> Quad9
 
-    classDef lxcBox fill:#0f111a,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc;
-    classDef clientBox fill:#1e293b,stroke:#06b6d4,stroke-width:1.5px,color:#f8fafc;
+    classDef lxcBox fill:#25292E,stroke:#FFD21F,stroke-width:2px,color:#f8fafc;
+    classDef clientBox fill:#1e293b,stroke:#C9C6BC,stroke-width:1.5px,color:#f8fafc;
     classDef upstreamBox fill:#152033,stroke:#facc15,stroke-width:1.5px,color:#f8fafc;
     class LXC,AGH,DNSStub,Blocklists lxcBox;
     class Clients,PC,Phone,IoT clientBox;
@@ -628,39 +635,52 @@ tls://unfiltered.adguard-dns.com</code></pre>
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
@@ -678,13 +698,13 @@ tls://unfiltered.adguard-dns.com</code></pre>
       theme: 'dark',
       themeVariables: {
         darkMode: true,
-        background: '#0f111a',
-        primaryColor: '#161926',
-        primaryBorderColor: '#8b5cf6',
+        background: '#25292E',
+        primaryColor: '#2D3238',
+        primaryBorderColor: '#FFD21F',
         primaryTextColor: '#f3f4f6',
-        lineColor: '#06b6d4',
-        secondaryColor: '#1f2336',
-        tertiaryColor: '#07080d'
+        lineColor: '#C9C6BC',
+        secondaryColor: '#393F46',
+        tertiaryColor: '#1D2023'
       }
     });
   </script>

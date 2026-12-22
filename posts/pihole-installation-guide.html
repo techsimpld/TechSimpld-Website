@@ -91,13 +91,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -105,41 +101,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
 
     <!-- 2-Column Blog Layout -->
     <div class="blog-container">
@@ -190,24 +185,24 @@
             <figcaption class="article-featured-caption">Deploying Pi-hole as a network-wide DNS sinkhole in a lightweight Proxmox VE Linux Container.</figcaption>
           </figure>
           <p>
-            Let's be completely blunt about the state of things today: the modern internet is actively hostile to the user. It is no longer just a few annoying banner ads on the side of a webpage. It is massive, auto-playing video players, screen-covering popups that demand your email address, and invisible tracking pixels that silently follow you across the web to build an advertising profile. All of this garbage bloats websites, chokes your network bandwidth, dramatically slows down page load times, and turns basic browsing into a completely miserable, frustrating experience.
+            Let's be completely blunt about the state of things today: the modern internet is actively hostile to the user. It is no longer just a few annoying banner ads on the side of a webpage. It is loud, auto-playing video players, screen-covering popups that demand your email address, and invisible tracking pixels that silently follow you across the web to build an advertising profile. All of this garbage bloats websites, chokes your network bandwidth, dramatically slows down page load times, and turns basic browsing into a completely miserable, frustrating experience.
           </p>
           <p>
             If you are strictly browsing on a desktop PC, a great browser extension like uBlock Origin handles most of this beautifully. But what about everything else? What about your expensive smart TV that injects ads into the menu? What about your phone when you are using mobile apps instead of a browser? What about your various IoT devices? You cannot install browser extensions on a smart refrigerator or an Apple TV. You need a solution that protects the entire house at once, not just a single web browser.
           </p>
           <p>
-            That is exactly why I deployed <strong>Pi-hole</strong> on my home network. Pi-hole is a network-wide ad blocker. Instead of fighting advertisements device-by-device, Pi-hole sits quietly at the absolute edge of your network and acts as a massive black hole for telemetry, tracking, and advertisements. It operates by intercepting requests at the DNS (Domain Name System) level, stopping the connection before the ads can even begin to download.
+            That is exactly why I deployed <strong>Pi-hole</strong> on my home network. Pi-hole is a network-wide ad blocker. Instead of fighting advertisements device-by-device, Pi-hole sits quietly at the absolute edge of your network and acts as a black hole for telemetry, tracking, and advertisements. It operates by intercepting requests at the DNS (Domain Name System) level, stopping the connection before the ads can even begin to download.
           </p>
           <p>
-            Most people buy a physical Raspberry Pi micro-computer for this exact purpose (hence the name). But since I already have an incredibly powerful Proxmox VE server running 24/7 in my home lab, buying extra, overpriced hardware is a complete waste of money. In this comprehensive guide, I am going to show you exactly how I deployed Pi-hole inside a highly efficient, lightweight Linux Container (LXC) on Proxmox to secure my entire home network.
+            Most people buy a physical Raspberry Pi micro-computer for this exact purpose (hence the name). But since I already have an incredibly powerful Proxmox VE server running 24/7 in my home lab, buying extra, overpriced hardware is a complete waste of money. In this guide, I am going to show you exactly how I deployed Pi-hole inside a highly efficient, lightweight Linux Container (LXC) on Proxmox to secure my entire home network.
           </p>
 
           <h2>Why Choose an LXC over a Full Virtual Machine?</h2>
           <p>
-            If you are relatively new to the Proxmox ecosystem, your immediate instinct might be to spin up a full Virtual Machine (VM) running Ubuntu or Debian just to host Pi-hole. Please do not do this. A full VM simulates entire hardware layers, including a virtual motherboard, BIOS, and virtual disks. It is incredibly heavy and resource-intensive for what we need to accomplish.
+            If you are relatively new to Proxmox, your immediate instinct might be to spin up a full Virtual Machine (VM) running Ubuntu or Debian just to host Pi-hole. Please do not do this. A full VM simulates entire hardware layers, including a virtual motherboard, BIOS, and virtual disks. It is incredibly heavy and resource-intensive for what we need to accomplish.
           </p>
           <p>
-            An LXC (Linux Container), on the other hand, runs directly on the host's kernel without that massive overhead. Because Pi-hole is essentially just a highly optimized, text-based phonebook for IP addresses, it needs almost zero processing power to run efficiently. My Pi-hole LXC container boots instantly in under three seconds and consistently consumes less than 512MB of RAM, leaving the rest of my expensive server hardware completely free for much heavier workloads like media streaming and database management.
+            An LXC (Linux Container), on the other hand, runs directly on the host's kernel without that extra overhead. Because Pi-hole is essentially just a highly optimized, text-based phonebook for IP addresses, it needs almost zero processing power to run efficiently. My Pi-hole LXC container boots instantly in under three seconds and consistently consumes less than 512MB of RAM, leaving the rest of my expensive server hardware completely free for much heavier workloads like media streaming and database management.
           </p>
 
           <figure class="article-featured-figure">
@@ -244,7 +239,7 @@
           <ul>
             <li><strong>Upstream DNS Provider:</strong> This is the "real" internet phonebook that Pi-hole queries when a legitimate, non-ad request is made (like loading a normal website). I personally use Cloudflare (1.1.1.1) because it is incredibly fast and respects privacy, but Google (8.8.8.8) or Quad9 (9.9.9.9) work perfectly fine as well.</li>
             <li><strong>Third-Party Blocklists:</strong> The installer will ask if you want to use the default StevenBlack blocklist. Accept this default. It is meticulously maintained and actively blocks millions of known advertising trackers right out of the box without breaking the internet.</li>
-            <li><strong>Setting a Static IP Address:</strong> <em>This is the most crucial step of the entire tutorial.</em> You absolutely must set a static, unchanging IP address for this container. If you let it use DHCP, your router might assign it a new IP address next week. If your Pi-hole's IP changes, your entire house instantly loses internet access because devices will be pointing to a dead address. Confirm the suggested static IP and write it down.</li>
+            <li><strong>Setting a Static IP Address:</strong> <em>This is the most important step in this guide.</em> You absolutely must set a static, unchanging IP address for this container. If you let it use DHCP, your router might assign it a new IP address next week. If your Pi-hole's IP changes, your entire house instantly loses internet access because devices will be pointing to a dead address. Confirm the suggested static IP and write it down.</li>
           </ul>
 
           <h2>Step 4: Save Your Administrative Credentials</h2>
@@ -292,7 +287,7 @@
 
           <h2>Conclusion & Next Steps for Your Lab</h2>
           <p>
-            Congratulations, your entire home network is now heavily defended. Every single device connected to your Wi-Fi, from your laptop to your smart thermostat, is actively being stripped of malicious telemetry and massive ad payloads before they even reach the screen. It is easily one of the highest Return-on-Investment (ROI) projects you can ever run in a home lab environment. Monitor your dashboard, tweak your whitelists as necessary, and enjoy a significantly faster, cleaner, and more secure internet experience.
+            Congratulations, your entire home network is now heavily defended. Every single device connected to your Wi-Fi, from your laptop to your smart thermostat, is actively being stripped of tracking telemetry and heavy ad payloads before they even reach the screen. It is easily one of the highest Return-on-Investment (ROI) projects you can ever run in a home lab environment. Monitor your dashboard, tweak your whitelists as necessary, and enjoy a significantly faster, cleaner, and more secure internet experience.
           </p>
 
           <h2>Official Resources & External Links</h2>
@@ -360,40 +355,52 @@
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 

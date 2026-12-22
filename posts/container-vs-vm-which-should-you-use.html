@@ -63,7 +63,7 @@
       "https://techsimpld.com/images/container-vs-vm-step-3.webp"
     ],
     "datePublished": "2026-10-05T10:00:00+00:00",
-    "dateModified": "2026-11-02T10:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -95,13 +95,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -109,41 +105,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
 
     <!-- 2-Column Blog Layout -->
     <div class="blog-container">
@@ -193,14 +188,21 @@
             </picture>
             <figcaption class="article-featured-caption">Comparing shared-kernel Linux Containers (LXC) against full hypervisor KVM virtual machines in Proxmox VE.</figcaption>
           </figure>
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record</div>
+            <p style="margin: 0;">
+              <strong>Workloads tested:</strong> Debian 12 LXC vs. Debian 12 KVM VM (both 1 vCPU, 1 GB RAM, defaults + <code>curl</code>, <code>htop</code>, <code>nginx</code>) &bull;
+              <strong>Idle RAM:</strong> LXC <strong>67 MB</strong> vs. VM <strong>469 MB</strong> (7:1) &bull;
+              <strong>50,000 reqs (<code>ab -c 100</code>):</strong> LXC <strong>3.843 s / 13k req/s</strong> vs. VM <strong>4.419 s / 11k req/s</strong> &bull;
+              <strong>Latency jitter:</strong> LXC <strong>1.5 ms</strong> vs. VM <strong>7 ms</strong> (max outlier 222 ms vs. 356 ms).
+            </p>
+          </div>
+
           <p>
-            You are ready to spin up a new service in your home lab. You have your hardware running, Proxmox VE booted, and your storage pools mapped. But then you hit the classic architectural question: <strong>Do you deploy a full Virtual Machine with its own operating system, or do you run it inside a lightweight Docker or LXC container?</strong>
+            Every time I build a new service in my home lab, I hit the same fork in the road: spin up a full virtual machine with its own OS, or drop it into a lightweight LXC/Docker container? Pick wrong and you either burn RAM on duplicate kernels or box yourself into container limits when you actually need hardware passthrough.
           </p>
           <p>
-            Make the wrong choice, and you will burn through scarce CPU and RAM running redundant operating system kernels and background daemons. Alternatively, you might box yourself into container networking constraints when your application actually requires low-level kernel modules and hardware passthrough.
-          </p>
-          <p>
-            In this guide, we bypass theoretical marketing claims and test the performance gap directly. We deploy identical Nginx web services across a Debian 12 Virtual Machine and an LXC Container on the exact same Proxmox node, measure their idle footprints side-by-side using <code>htop</code>, hit both with an intense 50,000-request Apache Benchmark stress test, and lay out the exact engineering criteria for when to pick each.
+            Instead of guessing, I built two default Debian 12 environments on my Proxmox node (one LXC and one KVM VM, both with <strong>1 vCPU and 1 GB RAM</strong>), installed only <code>curl</code>, <code>htop</code>, and <code>nginx</code>, measured idle overhead, and hammered both with <strong>50,000 concurrent requests</strong> via ApacheBench (2,689-byte static page, concurrency 100). Here are the exact numbers I got and the rule of thumb I use now.
           </p>
 
           <!-- Virtualization Architecture Comparison (Mermaid) -->
@@ -238,7 +240,7 @@ flowchart TB
 
           <h2>Under the Hood: Virtual Machines vs. Containers</h2>
           <p>
-            To understand why the performance numbers differ so dramatically, we need to inspect what is actually executing in memory:
+            To understand why those numbers jumped so hard, especially the VM dipping into swap on a 1 GB allocation while running <strong>103 tasks / 223 threads</strong> versus the LXC's <strong>22 tasks / 39 threads</strong>, I looked at what each layer actually executes in memory:
           </p>
 
           <h3>1. Virtual Machines (Hardware Emulation & Guest Kernels)</h3>
@@ -257,9 +259,9 @@ flowchart TB
             Because there is no secondary kernel booting, no hardware translation layer, and no redundant background operating system daemons, idle resource consumption drops to nearly zero.
           </p>
 
-          <h2>Test 1: Idle Footprint & Process Count (htop Side-by-Side)</h2>
+          <h2>Test 1: Idle Footprint &amp; Process Count (htop Side-by-Side)</h2>
           <p>
-            We created two fresh environments on the same Proxmox host using identical resource allocations: 1 vCPU and 1 GB of assigned RAM:
+            I created two fresh environments on the same Proxmox host using identical resource allocations: 1 vCPU and 1 GB of assigned RAM:
           </p>
           <ul>
             <li><strong>Environment A:</strong> Standard Debian 12 LXC Container running Nginx.</li>
@@ -511,40 +513,52 @@ qm status 110 --verbose</code></pre>
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
@@ -562,13 +576,13 @@ qm status 110 --verbose</code></pre>
       theme: 'dark',
       themeVariables: {
         darkMode: true,
-        background: '#0f111a',
-        primaryColor: '#161926',
-        primaryBorderColor: '#8b5cf6',
+        background: '#25292E',
+        primaryColor: '#2D3238',
+        primaryBorderColor: '#FFD21F',
         primaryTextColor: '#f3f4f6',
-        lineColor: '#06b6d4',
-        secondaryColor: '#1f2336',
-        tertiaryColor: '#07080d'
+        lineColor: '#C9C6BC',
+        secondaryColor: '#393F46',
+        tertiaryColor: '#1D2023'
       }
     });
   </script>

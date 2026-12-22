@@ -63,7 +63,7 @@
       "https://techsimpld.com/images/dockhand-step-3.webp"
     ],
     "datePublished": "2026-11-10T08:00:00-05:00",
-    "dateModified": "2026-11-10T08:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -137,14 +137,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-  <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet">
 </head>
@@ -152,41 +147,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
     <div class="blog-container">
 
       <!-- Main Article Column -->
@@ -237,22 +231,28 @@
             <figcaption class="article-featured-caption">Dockhand running as a modern web-based Docker management dashboard with remote Hawser agent nodes and zero commercial licensing walls.</figcaption>
           </figure>
 
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record</div>
+            <p style="margin: 0;">
+              <strong>Test host:</strong> Fresh Proxmox LXC (port <code>3000</code>, deployed in &lt;30s) &bull;
+              <strong>Remote host linked:</strong> Obsidian LiveSync (<code>CouchDB 3.3</code>) via Hawser agent &bull;
+              <strong>Integrations tested:</strong> Trivy + Grype CVE scan &amp; Gotify stop-event webhook &bull;
+              <strong>Result:</strong> Pass. note you must create a user before toggling Authentication ON.
+            </p>
+          </div>
+
           <p>
-            For nearly a decade, Portainer was the default web UI for anyone building a home lab or managing containerized workloads on bare-metal servers. It simplified container creation, network bridging, volume management, and image pulls for millions of self-hosters. However, recent commercial pivots have changed that reality.
+            For years, Portainer was my default web UI for Docker. With Portainer dropping its open-source Community Edition in favor of the Business Edition for 3.0 (capping free installs at 3 nodes with license keys), I needed a replacement for my multi-node lab.
           </p>
           <p>
-            Portainer officially froze its open-source Community Edition (CE) at version 2.45. Moving forward, Portainer 3.0 transitioned to a closed-source Business Edition architecture. To run version 3.0, users are required to sign up for an enterprise account, paste a commercial license key, and accept strict licensing limitations that restrict free installations to three nodes before billing per environment.
-          </p>
-          <p>
-            For homelabbers running three Proxmox nodes, a secondary storage host, and a handful of remote virtual machines, that 3-node wall is an immediate dead end. Fortunately, an open-source tool named <strong>Dockhand</strong> has arrived to solve this problem cleanly. Dockhand provides unlimited free node management, runs with zero telemetry, includes a built-in container file browser and editor, and features native Trivy and Grype vulnerability scanning.
+            I spun up <strong>Dockhand</strong> on a fresh Proxmox LXC in under 30 seconds, linked my existing <strong>Obsidian LiveSync / CouchDB 3.3</strong> server using the Hawser agent, pulled both <strong>Grype</strong> and <strong>Trivy</strong> to scan the CouchDB image for CVEs, and wired stop-container alerts straight into my self-hosted Gotify server. Here is the full setup, plus the small authentication gotcha I hit right after login.
           </p>
 
           <div class="callout callout-warning">
-            <div class="callout-title">Why Homelab Users Are Switching Away from Portainer</div>
-            <p>
-              1. <strong>Licensing Walls:</strong> Portainer 3.0 mandates commercial registration and caps free management at 3 environments.<br>
-              2. <strong>Telemetry &amp; Account Binding:</strong> Version 3.0 requires persistent phone-home validation for license checks.<br>
-              3. <strong>Heavy Overhead:</strong> Dockhand starts instantly, maintains a streamlined footprint, and does not require complex RBAC databases just to inspect a local stack.
+            <div class="callout-title">First-Login Gotcha &amp; Who Should Skip Dockhand</div>
+            <p style="margin: 0;">
+              <strong>Authentication gotcha:</strong> If you flip the <em>Authentication</em> switch ON before creating at least one user, Dockhand blocks it with a warning. Create your admin user first, then enable auth (it immediately signs you out to log back in).<br>
+              <strong>Skip Dockhand if:</strong> You need native <strong>Docker Swarm</strong> management or <strong>hours-delayed auto-updates</strong> with built-in autoheal. In that case, pair it with or use <a href="arcane-docker-watchtower-replacement.html">Arcane</a> instead.
             </p>
           </div>
 
@@ -614,39 +614,52 @@ sudo systemctl status hawser</code></pre>
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact &amp; Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>&copy; 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 

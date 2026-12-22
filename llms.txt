@@ -18,6 +18,7 @@
 - [Obsidian Markdown Formatter](https://techsimpld.com/tools/obsidian-markdown-formatter.html): Convert CSV/rows into aligned Markdown tables and YAML frontmatter
 
 ## Key Tutorial Guides
+- [2026 TechSimpld Homelab Architecture](https://techsimpld.com/posts/2026-techsimpld-homelab-architecture.html): 3-node Dell OptiPlex 9020 Proxmox cluster, zero inter-VLAN routing, Cloudflare Zero Trust, PBS backups to Synology, and MCP AI ops
 - [Turn an Old iPad Into a Skylight Calendar for $3](https://techsimpld.com/posts/diy-skylight-calendar-old-ipad.html): Zero-subscription family calendar, chore chart, recipe box, and shopping list built with Claude Opus 5.5
 - [OpenClaw vs. Hermes Agent in Proxmox LXC](https://techsimpld.com/posts/openclaw-vs-hermes-agent-proxmox.html): Side-by-side self-hosted AI agent test inside two disposable Proxmox LXCs with Claude Sonnet 5.5
 - [Proxmox VE 9.3 Zero-Downtime Upgrade](https://techsimpld.com/posts/proxmox-9-3-zero-downtime-cluster-upgrade.html): Live 3-node Proxmox cluster upgrade with PBS and HA Maintenance Mode

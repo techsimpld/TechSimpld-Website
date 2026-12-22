@@ -199,16 +199,16 @@ function initToolTabs() {
   // Check URL hash on load
   const hash = window.location.hash.toLowerCase().replace('#', '');
   if (hash === 'docker' || hash === 'compose') {
-    activateTab('tool-docker', false);
+    if (document.getElementById('tool-docker')) activateTab('tool-docker', false);
   } else if (hash === 'markdown' || hash === 'frontmatter' || hash === 'table') {
-    activateTab('tool-markdown', false);
+    if (document.getElementById('tool-markdown')) activateTab('tool-markdown', false);
   } else if (hash === 'subnet' || hash === 'ip' || hash === 'calculator') {
-    activateTab('tool-subnet', false);
+    if (document.getElementById('tool-subnet')) activateTab('tool-subnet', false);
   } else if (hash === 'power' || hash === 'electricity' || hash === 'energy' || hash === 'watts') {
-    activateTab('tool-power', false);
+    if (document.getElementById('tool-power')) activateTab('tool-power', false);
   } else if (hash === 'proxmox' || hash === 'lxc' || hash === 'vm' || hash === 'sizer') {
-    activateTab('tool-proxmox', false);
-  } else {
+    if (document.getElementById('tool-proxmox')) activateTab('tool-proxmox', false);
+  } else if (document.getElementById('tool-docker')) {
     activateTab('tool-docker', false);
   }
 }

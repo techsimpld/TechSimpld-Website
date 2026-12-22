@@ -63,7 +63,7 @@
       "https://techsimpld.com/images/true-recall-step-3.webp"
     ],
     "datePublished": "2026-11-02T10:00:00-05:00",
-    "dateModified": "2026-11-02T10:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -129,14 +129,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-  <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -144,41 +139,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
     <div class="blog-container">
 
       <!-- Main Article Column -->
@@ -226,22 +220,28 @@
             </picture>
             <figcaption class="article-featured-caption">Active recall flashcard generation and FSRS memory retention analytics inside Obsidian with True Recall.</figcaption>
           </figure>
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record</div>
+            <p style="margin: 0;">
+              <strong>Plugin tested:</strong> True Recall by Lucas (Free / BYOK tiers; declined Pro key to match reader experience) &bull;
+              <strong>Test project:</strong> <code>Proxmox</code> deck covering Basic, Basic Reversed, and multi-cloze (<code>{{c1::...}}</code>, <code>{{c2::...}}</code>) cards &bull;
+              <strong>AI test:</strong> Highlighted Ceph shared-storage note &rarr; <em>Ask AI &rarr; Create Cards</em> via local AI &bull;
+              <strong>Result:</strong> Pass. both proposed cards applied cleanly without cluttering Markdown notes.
+            </p>
+          </div>
+
           <p>
-            If you study technical certifications, conduct in-depth research, or build a personal knowledge base inside Obsidian, you are likely familiar with the proven science of active recall and spaced repetition. Yet, if you are like the vast majority of knowledge workers, you probably gave up on flashcard systems like Anki after a few weeks.
+            Whenever I studied for IT certifications, copy-pasting notes into a separate flashcard app broke my focus and I dropped it within a week. I wanted spaced repetition directly inside Obsidian without filling my Markdown files with ugly card syntax.
           </p>
 
           <p>
-            The reason is not a lack of discipline; it is <strong>context switching friction</strong>. Having to stop reading, switch windows, open an external flashcard application, and copy-paste concepts between disconnected databases destroys your focus. Over time, your primary Obsidian notes and your flashcard decks drift apart, creating dual-maintenance debt that quickly leads to study burnout.
-          </p>
-
-          <p>
-            In this guide, we explore <strong>True Recall</strong>, an Obsidian community plugin developed by Lucas that integrates spaced repetition directly into your vault. True Recall eliminates markdown syntax clutter, implements the modern <strong>FSRS (Free Spaced Repetition Scheduler)</strong> algorithm instead of rigid 1980s math, supports automated card generation via local AI models (BYOK), and provides visual retention tracking right inside your workspace.
+            Developer Lucas reached out and sent over <strong>True Recall</strong>, a community plugin built on the modern <strong>FSRS (Free Spaced Repetition Scheduler)</strong> algorithm with optional bring-your-own AI card generation. I built a test <code>Proxmox</code> project using Basic, Basic Reversed, and Cloze cards, then highlighted a Ceph note to have my local AI auto-generate review cards. Here is what worked, what I liked, and who should stick with Anki.
           </p>
 
           <div class="callout callout-note">
-            <div class="callout-title">Editorial Transparency & Disclosure</div>
+            <div class="callout-title">Editorial Transparency &amp; Disclosure</div>
             <p>
-              This tutorial is unsponsored. The developer of True Recall kindly offered a complimentary Pro license key, which I chose to decline. We tested this workflow using the exact configuration available to everyone: 100% free, using native local learning features and bringing our own local AI endpoints.
+              This guide is completely unsponsored. Lucas kindly offered me a complimentary Pro license key, which I turned down so I could test the exact same Free and BYOK experience available to everyone else.
             </p>
           </div>
 
@@ -265,7 +265,7 @@ flowchart TD
     end
 
     classDef legacy fill:#152033,stroke:#ef4444,stroke-width:1.5px,color:#f8fafc;
-    classDef modern fill:#0f111a,stroke:#4ade80,stroke-width:2px,color:#f8fafc;
+    classDef modern fill:#25292E,stroke:#4ade80,stroke-width:2px,color:#f8fafc;
     class SM2,FixedEase,RigidMath,EaseHell legacy;
     class FSRS,Pillars,TargetRetention,OptimalInterval modern;
             </pre>
@@ -273,7 +273,7 @@ flowchart TD
 
           <h2>Why FSRS Outperforms Legacy SM-2</h2>
           <p>
-            Most legacy flashcard applications (including default Anki profiles) still rely on the <strong>SM-2 algorithm</strong>, formulated by Piotr Woźniak in 1987. While groundbreaking for its era, SM-2 suffers from severe mathematical limitations that create study fatigue:
+            Most legacy flashcard applications (including default Anki profiles) still rely on the <strong>SM-2 algorithm</strong>, formulated by Piotr Woźniak in 1987. While smart for its time, SM-2 suffers from severe mathematical limitations that create study fatigue:
           </p>
 
           <ul>
@@ -606,39 +606,52 @@ Card 2 (Reversed): What service runs on Port 53? -> DNS</code></pre>
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
@@ -657,13 +670,13 @@ Card 2 (Reversed): What service runs on Port 53? -> DNS</code></pre>
       theme: 'dark',
       themeVariables: {
         darkMode: true,
-        background: '#0f111a',
-        primaryColor: '#161926',
-        primaryBorderColor: '#8b5cf6',
+        background: '#25292E',
+        primaryColor: '#2D3238',
+        primaryBorderColor: '#FFD21F',
         primaryTextColor: '#f3f4f6',
-        lineColor: '#06b6d4',
-        secondaryColor: '#1f2336',
-        tertiaryColor: '#07080d'
+        lineColor: '#C9C6BC',
+        secondaryColor: '#393F46',
+        tertiaryColor: '#1D2023'
       }
     });
   </script>

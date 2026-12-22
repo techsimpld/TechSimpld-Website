@@ -58,120 +58,178 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/rack.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="/" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="about.html" class="nav-link">About</a></li>
-        <li><a href="posts.html" class="nav-link">Posts</a></li>
-        <li><a href="studio.html" class="nav-link">Studio</a></li>
-        <li><a href="resources.html" class="nav-link">Resources</a></li>
-        <li><a href="tools.html" class="nav-link">Tools</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="posts.html" class="rack-nav-link">Guides</a></li>
+          <li><a href="tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Layout -->
-  <main class="main-layout" style="max-width: 800px; margin: 0 auto; padding-top: 8rem;">
+  <main id="main-content">
+    <section class="rack-page-head">
+      <div class="rack-container">
+        <div class="guide-meta-row">
+          <span class="tape-label tape-label--steel">Legal</span>
+          <span class="tape-label tape-label--mono">Last updated: December 2026</span>
+        </div>
+        <h1 class="rack-page-title">Terms of <span class="hl">Service</span></h1>
+      </div>
+    </section>
 
-    <header class="article-header" style="text-align: center; margin-bottom: 3rem;">
-      <h1 class="article-title" style="font-size: 2.5rem; margin-bottom: 1rem;">Terms of Service</h1>
-      <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6;">
-        Last updated: December 2026
+    <section class="rack-section">
+      <div class="rack-container">
+        <div class="rack-prose-panel">
+      <p style="border-left: 3px solid var(--accent-cyan); padding-left: 1rem; color: var(--text-secondary);">
+        <strong>Plain-English summary:</strong> Read and share links to our guides freely, copy and run the code snippets in your own lab at your own risk, keep the free downloads for your personal or internal use, and follow the license file inside any linked GitHub repository. Everything here is provided "as is"—always back up your data and test changes before running them on important systems.
       </p>
-    </header>
 
-    <div class="prose" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-      <h2>1. Terms</h2>
+      <h2>1. Acceptance of Terms</h2>
       <p>
-        By accessing the website at techsimpld.com, you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws.
+        By accessing or using <strong>techsimpld.com</strong> (the "Site"), you agree to follow these Terms of Service and all applicable laws. If you do not agree with these terms, please do not use the Site.
       </p>
 
-      <h2>2. Use License</h2>
+      <h2>2. Content Ownership &amp; Permitted Use</h2>
       <p>
-        Permission is granted to temporarily download one copy of the materials (information or software) on TechSimpld's website for personal, non-commercial transitory viewing only.
+        Different materials on TechSimpld carry different permissions so you can actually use what you find here:
       </p>
-      
-      <h2>3. Disclaimer</h2>
+      <ul>
+        <li>
+          <strong>Written Guides, Images &amp; Branding:</strong> All original articles, diagrams, screenshots, videos, and TechSimpld branding are owned by TechSimpld unless otherwise credited. You may read, bookmark, print for personal reference, and quote short excerpts with clear attribution and a link back to the original page. You may not scrape, mirror, or republish full guides without written permission.
+        </li>
+        <li>
+          <strong>Code Snippets, Commands &amp; Config Examples:</strong> Terminal commands, shell scripts, Terraform examples, Docker Compose files, and configuration snippets embedded inside our guides may be copied, modified, and used in your personal or commercial environments, subject to the disclaimers below.
+        </li>
+        <li>
+          <strong>Free Downloads (Templates, Checklists &amp; Starter Vault):</strong> Files offered on the <a href="resources.html">Resources</a> page—such as checklists, blocklists, snippet packs, and the Obsidian Starter Vault—may be downloaded, kept permanently, and customized for your own personal or internal use. You may not repackage, resell, or redistribute them as a standalone paid product without permission.
+        </li>
+        <li>
+          <strong>Open-Source Software &amp; GitHub Repositories:</strong> Software projects linked from the Site are governed by the license file inside their respective repositories—for example, <strong>TechSimpld Studio</strong> is released under the <strong>MIT License</strong>, and this website's source repository is released under the <strong>Apache License 2.0</strong>. If anything in these Terms conflicts with a repository's license file, the repository license controls for that project.
+        </li>
+      </ul>
+
+      <h2>3. Technical Guides &amp; Home Lab Disclaimer</h2>
       <p>
-        The materials on TechSimpld's website are provided on an 'as is' basis. TechSimpld makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+        Our guides reflect real deployments tested on our own hardware and software versions at the time of writing. They are published for educational and informational purposes only and do not constitute professional engineering, cybersecurity, or legal advice.
+      </p>
+      <ul>
+        <li><strong>Back up first:</strong> Commands involving storage, partitions, VLANs, firewalls, cluster upgrades, or infrastructure-as-code can cause data loss or network outages if misapplied. Always maintain tested backups and verify changes in a non-production environment before deploying them to systems you rely on.</li>
+        <li><strong>Review and customize defaults:</strong> You are responsible for reviewing every command and replacing placeholder IP addresses, hostnames, passwords, API tokens, and firewall rules with secure values suitable for your own network.</li>
+      </ul>
+
+      <h2>4. Browser-Based Web Tools</h2>
+      <p>
+        The calculators and generators on our <a href="tools.html">Tools</a> pages run client-side in your browser. TechSimpld does not store, log, or transmit the hostnames, IP ranges, resource specs, or configuration values you type into them.
+      </p>
+      <p>
+        All outputs—including Proxmox memory/storage sizing, IPv4 subnet splits, power consumption estimates, and electricity cost projections—are <strong>estimates for planning purposes only</strong>, not guaranteed engineering, electrical, or procurement figures. Verify critical measurements independently with appropriate hardware meters and documentation.
       </p>
 
-      <h2>4. Limitations</h2>
+      <h2>5. Third-Party Links &amp; External Services</h2>
       <p>
-        In no event shall TechSimpld or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on TechSimpld's website, even if TechSimpld or a TechSimpld authorized representative has been notified orally or in writing of the possibility of such damage.
+        The Site links to third-party websites, software vendors, documentation, YouTube videos, and open-source repositories that TechSimpld does not control. We are not responsible for the availability, accuracy, security, or privacy practices of external sites, and a link does not automatically mean endorsement.
       </p>
-    </div>
 
+      <h2>6. Advertising, Analytics &amp; Disclosures</h2>
+      <p>
+        TechSimpld may display advertising (such as Google AdSense) and use analytics tools (such as Google Analytics) to measure site traffic and keep our guides and tools free. How cookies, consent choices, and analytics data are handled is described in our <a href="privacy-policy.html">Privacy Policy</a>. If any article includes sponsored content or affiliate links, we disclose that clearly within the article.
+      </p>
+
+      <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      <p>
+        All articles, downloads, code snippets, software, and web tools on TechSimpld are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis without warranties of any kind, express or implied—including merchantability, fitness for a particular purpose, accuracy, or non-infringement.
+      </p>
+      <p>
+        To the fullest extent permitted by law, TechSimpld and its contributors shall not be liable for any direct, indirect, incidental, or consequential damages—including data loss, hardware damage, downtime, lost profits, or security incidents—arising from your use of, or inability to use, any material or tool on the Site.
+      </p>
+
+      <h2>8. Changes to These Terms</h2>
+      <p>
+        We may update these Terms from time to time as the Site, tools, or open-source projects evolve. When we do, we will update the "Last updated" date at the top of this page. Continued use of the Site after an update means you accept the revised terms.
+      </p>
+
+      <h2>9. Contact &amp; Copyright Requests</h2>
+      <p>
+        Questions about these Terms, license permissions, corrections, or copyright/takedown requests can be sent through our <a href="contact.html">Contact page</a> or directly to <a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a>.
+      </p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer Section -->
-  <footer class="footer" style="margin-top: 4rem;">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
+  <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="/" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="posts/2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="posts.html">Browse All 28 Guides</a></li>
+            <li><a href="tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="about.html">About &amp; Testing Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3 class="footer-heading">Navigation</h3>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="posts.html">Posts</a></li>
-          <li><a href="studio.html">Studio</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h3 class="footer-heading">Contact & Legal</h3>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 

@@ -5,132 +5,110 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 - Page Not Found | TechSimpld</title>
-  <meta name="description" content="The page you requested could not be found. Browse TechSimpld&#x27;s lab-tested Proxmox, Docker, and Obsidian tutorials or try our free home lab tools.">
+  <meta name="description" content="The page you requested could not be found. Browse TechSimpld's lab-tested Proxmox, Docker, and Obsidian guides or try our free home lab tools.">
   <meta name="robots" content="noindex, follow">
 
-  <!-- Open Graph / SEO -->
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="TechSimpld">
-  <meta property="og:url" content="https://techsimpld.com/404.html">
-  <meta property="og:title" content="404 - Page Not Found | TechSimpld">
-  <meta property="og:description" content="The page you requested could not be found. Browse TechSimpld&#x27;s lab-tested Proxmox, Docker, and Obsidian tutorials or try our free home lab tools.">
-  <meta property="og:image" content="https://techsimpld.com/images/obsidian-vault.png">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="404 - Page Not Found | TechSimpld">
-  <meta name="twitter:description" content="The page you requested could not be found. Browse TechSimpld&#x27;s lab-tested Proxmox, Docker, and Obsidian tutorials or try our free home lab tools.">
-  <meta name="twitter:image" content="https://techsimpld.com/images/obsidian-vault.png">
-
-  <!-- DNS Prefetch & Preconnect for Speed -->
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-
-  <!-- Custom Favicons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/rack.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="/" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="about.html" class="nav-link">About</a></li>
-        <li><a href="posts.html" class="nav-link">Posts</a></li>
-        <li><a href="studio.html" class="nav-link">Studio</a></li>
-        <li><a href="resources.html" class="nav-link">Resources</a></li>
-        <li><a href="tools.html" class="nav-link">Tools</a></li>
-        <li><a href="contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="posts.html" class="rack-nav-link">Guides</a></li>
+          <li><a href="tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Layout -->
-  <main class="main-layout" style="max-width: 800px; margin: 0 auto; padding-top: 10rem; padding-bottom: 10rem; text-align: center;">
-    <h1 style="font-size: 7rem; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; line-height: 1; font-weight: 900;">404</h1>
-    <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--text-primary); font-weight: 800;">Page Not Found</h2>
-    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 3rem; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.6;">
-      Oops! The page, guide, or resource you are looking for has been simplified out of existence, or has moved to another folder.
-    </p>
-    <a href="/" id="backToHomeBtn" class="btn btn-primary" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0 auto;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-      Back to Home
-    </a>
-  </main>
-
-  <!-- Footer Section -->
-  <footer class="footer" style="margin-top: 4rem;">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
-      </div>
-      <div>
-        <h3 class="footer-heading">Navigation</h3>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="posts.html">Posts</a></li>
-          <li><a href="studio.html">Studio</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-heading">Contact & Legal</h3>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html">Terms of Service</a></li>
-        </ul>
+  <main id="main-content" class="rack-404">
+    <div class="rack-container">
+      <div class="rack-404-code">404</div>
+      <h1 class="rack-section-title">Node Not Found</h1>
+      <p class="rack-section-sub rack-mt-sm">
+        That page, guide, or download moved or doesn't exist anymore.
+      </p>
+      <div class="rack-hero-actions rack-mt-sm" style="justify-content:center;">
+        <a href="/" class="btn-rack btn-rack--primary">Back to Home</a>
+        <a href="posts.html" class="btn-rack btn-rack--ghost">Browse 28 Guides</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
+  </main>
+
+  <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="/" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="posts/2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="posts.html">Browse All 28 Guides</a></li>
+            <li><a href="tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="about.html">About &amp; Testing Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
+      </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script defer src="js/scripts.js"></script>
 </body>
 

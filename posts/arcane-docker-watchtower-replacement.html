@@ -63,7 +63,7 @@
       "https://techsimpld.com/images/arcane-step-3.webp"
     ],
     "datePublished": "2026-11-10T08:00:00-05:00",
-    "dateModified": "2026-11-10T08:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -137,14 +137,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-  <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet">
 </head>
@@ -152,41 +147,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
     <div class="blog-container">
 
       <!-- Main Article Column -->
@@ -237,17 +231,24 @@
             <figcaption class="article-featured-caption">Arcane running as a modern web-based Docker update manager with release delay policies and per-container automation switches.</figcaption>
           </figure>
 
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record</div>
+            <p style="margin: 0;">
+              <strong>Test host:</strong> Dedicated Docker VM on the TechSimpld Proxmox VE cluster (non-root user <code>techsimpld</code>) &bull;
+              <strong>Image:</strong> <code>ghcr.io/getarcaneapp/manager:latest</code> (port <code>3552</code>) &bull;
+              <strong>Test workload:</strong> 3 outdated demo containers (<code>nginx</code>, <code>redis</code>, <code>whoami</code>) &bull;
+              <strong>Result:</strong> Pass. updates detected, per-container toggles and cron cleanup worked cleanly; one UX caveat on SHA-only update display (see below).
+            </p>
+          </div>
+
           <p>
-            For years, setting up a new Docker host followed an almost universal checklist: install Docker, configure your reverse proxy, deploy your application stacks, and install <strong>Watchtower</strong> to pull newer container images while you slept. It felt like automated maintenance bliss.
+            For years, my checklist for a new Docker host ended with installing <strong>Watchtower</strong> to pull newer container images while I slept. In December 2025, the maintainers behind <code>containrrr/watchtower</code> officially archived the GitHub repository, meaning no more bug fixes, no more security patches, and no updates for newer Docker Engine APIs.
           </p>
           <p>
-            Then came the morning surprises. A routine 3:00 AM update pulled an unannounced major database release (like upgrading PostgreSQL 15 directly to PostgreSQL 16), leaving the container crashed in an endless boot loop because the disk volume required manual table migration. Or an upstream web application pushed a broken build that upstream maintainers reverted within six hours, but Watchtower pulled it immediately during the bug window.
+            After a viewer comment in my <a href="dockhand-docker-manager-portainer-alternative.html">Dockhand</a> video called out that I was still logging in as <code>root</code> on my test hosts, I also changed how I deploy management stacks here: I switched to a dedicated non-root user (<code>techsimpld</code>) before testing <strong>Arcane</strong> as a safer Watchtower replacement.
           </p>
           <p>
-            In December 2025, the maintainers behind <code>containrrr/watchtower</code> officially archived the GitHub repository. Active development, bug fixes, and security patches ceased entirely.
-          </p>
-          <p>
-            Relying on an unmaintained updater with direct read-write access to your host Docker socket is a severe security and stability hazard. We need an updater that understands maintenance safety: delayed pull policies, version boundary locks, per-container toggles, and automatic container recovery. That tool is <strong>Arcane</strong>.
+            I spun up Arcane with three intentionally outdated demo containers (<code>nginx</code>, <code>redis</code>, and <code>whoami</code>) to test delayed updates, per-container auto-update toggles, cron maintenance jobs, and where Arcane still falls short compared to What's Up Docker (WUD) and Dockhand.
           </p>
 
           <div class="callout callout-warning">
@@ -376,12 +377,12 @@ volumes:
             <figcaption class="article-featured-caption">The Updates tab comparing local SHA256 image hashes against newly published remote registry digests.</figcaption>
           </figure>
 
-          <h3>Understanding SHA256 Hashes vs. Semantic Version Tags</h3>
+          <h3>What I Didn't Like: SHA256 Hashes Without Friendly Tag Links</h3>
           <p>
-            One subtle detail you will notice in Arcane is how it communicates updates. When developers push a container build to a tag like <code>:latest</code>, the tag string itself does not change, but the underlying <strong>SHA256 digest</strong> changes completely.
+            Here is the one honest caveat I ran into during testing. When I clicked <strong>Check for Updates</strong> and refreshed, all three demo containers (<code>nginx</code>, <code>redis</code>, and <code>whoami</code>) correctly flagged an available update, but Arcane only displayed the current and target <strong>SHA256 digests</strong> alongside an Update button. I couldn't click through to view the actual human-readable version tag right from that screen.
           </p>
           <p>
-            Arcane shows both: the human-readable tag name and the exact SHA256 fingerprint. You can click <strong>View Tag Details</strong> to inspect the remote commit layers before deciding whether to trigger a manual update or allow scheduled automation to proceed.
+            If seeing <code>2024.11.2 &rarr; 2024.12</code> at a glance matters more to you than delayed auto-updates, tools like <strong>What's Up Docker (WUD)</strong> present version jumps in a friendlier way. I don't mind checking hashes when I'm pinning critical databases, but it's good to know before you switch.
           </p>
 
           <h2>Step 3: Setting Update Delays, Autoheal, and Cron Schedules</h2>
@@ -505,12 +506,18 @@ volumes:
           </table>
 
           <p>
-            Notice the clear operational division: If you need full container administration, live file browsing inside containers, and remote host linking, <a href="dockhand-docker-manager-portainer-alternative.html">Dockhand is your best primary manager</a>. But when it comes to automated image updating, maintenance delays, autoheal recovery, and scheduled disk maintenance, <strong>Arcane</strong> is the ideal specialized companion.
+            Notice the clear operational division I found after testing both: if you want a built-in file browser inside containers so you don't have to drop to the CLI to inspect or edit files, <a href="dockhand-docker-manager-portainer-alternative.html">Dockhand</a> has the edge right now. If you need <strong>Docker Swarm support</strong>, automated release delays, autoheal recovery, and scheduled disk cleanup, <strong>Arcane</strong> is the better fit. Personally, I'd be happy running either one.
           </p>
+
+          <h3>Who Should Skip Arcane</h3>
+          <ul>
+            <li><strong>You want friendly semantic version diffs in the UI:</strong> If you prefer clicking straight into readable tag jumps and release notes instead of SHA256 digests, look at What's Up Docker (WUD) first.</li>
+            <li><strong>You live in a browser-based container file editor:</strong> Dockhand includes an in-container file browser; Arcane expects you to use the CLI or bind mounts for file edits.</li>
+          </ul>
 
           <h2>Step-by-Step: Migrating from Watchtower to Arcane</h2>
           <p>
-            Retiring Watchtower is straightforward because it operates without writing persistent data. Follow this 3-step migration checklist:
+            Retiring Watchtower is easy because it operates without writing persistent data. Follow this 3-step migration checklist:
           </p>
 
           <h3>1. Stop and Remove the Watchtower Container</h3>
@@ -537,7 +544,7 @@ docker rm watchtower</code></pre>
           <details style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
             <summary style="font-weight: 700; cursor: pointer; color: var(--text-primary);">Can Arcane monitor containers running across multiple Docker hosts?</summary>
             <p style="margin-top: 0.75rem; color: var(--text-secondary); line-height: 1.6;">
-              Arcane connects directly to the local Docker socket or a Docker Swarm manager node. To manage multiple independent standalone hosts, you can deploy a lightweight Arcane instance per host or leverage Docker over TLS if you prefer centralized reporting.
+              Arcane connects directly to the local Docker socket or a Docker Swarm manager node. To manage multiple independent standalone hosts, you can deploy a lightweight Arcane instance per host or connect over Docker TLS if you prefer centralized reporting.
             </p>
           </details>
 
@@ -620,39 +627,52 @@ docker rm watchtower</code></pre>
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact &amp; Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>&copy; 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 

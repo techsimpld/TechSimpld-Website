@@ -88,13 +88,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -102,41 +98,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
 
     <!-- 2-Column Blog Layout -->
     <div class="blog-container">
@@ -187,13 +182,13 @@
             <figcaption class="article-featured-caption">Hardening Pi-hole DNS filtering with curated Firebog gravity blocklists and regex telemetry rules.</figcaption>
           </figure>
           <p>
-            If you have successfully followed my initial <a href="pihole-installation-guide.html">Pi-hole Proxmox deployment guide</a>, you have already taken the most important step: you have eliminated the vast majority of network-wide advertisements and background telemetry across your entire home. Your internet is faster, and your bandwidth is no longer being choked by tracking scripts. However, standard, blanket blocking inherently possesses a massive structural flaw: it forcefully treats every single device on your network exactly the same.
+            If you have successfully followed my initial <a href="pihole-installation-guide.html">Pi-hole Proxmox deployment guide</a>, you have already taken the most important step: you have eliminated the vast majority of network-wide advertisements and background telemetry across your entire home. Your internet is faster, and your bandwidth is no longer being choked by tracking scripts. However, standard, blanket blocking has one big flaw: it forcefully treats every single device on your network exactly the same.
           </p>
           <p>
             I ran into this exact problem almost immediately after deploying my first Pi-hole setup years ago. I personally wanted incredibly strict, highly aggressive blocklists to protect my core lab environment, my servers, and my kids' tablets. But those exact same aggressive rules completely broke legitimate shopping links, affiliate redirects, and newsletter marketing emails on my wife's phone. When her daily workflow broke, it caused immediate friction in the house. The dreaded phrase "the internet is broken again" echoed through the living room.
           </p>
           <p>
-            When you hit this wall, the solution is absolutely not to disable Pi-hole or dial back your security for the entire network. The true, professional solution is to master <strong>Pi-hole Group Management</strong>. In this comprehensive, step-by-step guide, I am going to show you exactly how to utilize Pi-hole's advanced, granular features to assign wildly different, custom blocklists to specific, individual devices on your network. We are also going to cover the absolute best, highly curated community blocklists you should be using today to completely stop telemetry without breaking the functional internet for your family.
+            When you hit this wall, the solution is absolutely not to disable Pi-hole or dial back your security for the entire network. The true, professional solution is to master <strong>Pi-hole Group Management</strong>. In this step-by-step guide, I am going to show you exactly how to utilize Pi-hole's advanced, granular features to assign wildly different, custom blocklists to specific, individual devices on your network. We are also going to cover the absolute best, highly curated community blocklists you should be using today to completely stop telemetry without breaking the functional internet for your family.
           </p>
 
           <!-- Mermaid DNS Group Management Routing Diagram -->
@@ -216,8 +211,8 @@ flowchart TD
     CheckBlock -->|NO (Allowed)| Upstream["Forward to Upstream DNS\n(Cloudflare / Unbound Recursive)"]
     Upstream --> ReturnValid["Return Legitimate IP Address"]
 
-    classDef ftl fill:#0f111a,stroke:#8b5cf6,stroke-width:2px,color:#f8fafc;
-    classDef resolve fill:#1f2336,stroke:#06b6d4,stroke-width:2px,color:#f8fafc;
+    classDef ftl fill:#25292E,stroke:#FFD21F,stroke-width:2px,color:#f8fafc;
+    classDef resolve fill:#393F46,stroke:#C9C6BC,stroke-width:2px,color:#f8fafc;
     class FTL,CheckGroup,CheckBlock ftl;
     class Client,StrictRules,PermissiveRules,DefaultGroup,Sinkhole,Upstream,ReturnValid resolve;
             </pre>
@@ -251,7 +246,7 @@ flowchart TD
           </p>
           <ul>
             <li>Navigate back to the left sidebar, click <strong>Group Management</strong>, and this time click on <strong>Clients</strong>.</li>
-            <li>At the top of this page, click the <strong>Known clients</strong> dropdown menu. Pi-hole is smart; it will show you a massive list of the IP addresses, MAC addresses, and often the hostnames of every active device currently chatting on your network. Carefully locate and select the specific device you want to isolate (for example, the kids' iPad).</li>
+            <li>At the top of this page, click the <strong>Known clients</strong> dropdown menu. Pi-hole is smart; it will show you a full list of the IP addresses, MAC addresses, and often the hostnames of every active device currently chatting on your network. Carefully locate and select the specific device you want to isolate (for example, the kids' iPad).</li>
             <li>Click the blue <strong>Add</strong> button to formally register this client into the management system.</li>
             <li>Now, scroll down slightly to look at the list of "List of configured clients". Find the device you just added.</li>
             <li>In the far right column labeled <strong>Group assignment</strong>, you will see a series of checkboxes. Uncheck the box for <code>Default</code>, and strictly check the box for your newly created <code>Kids Devices</code> group. Finally, click <strong>Apply</strong>.</li>
@@ -270,10 +265,10 @@ flowchart TD
 
           <h2>Step 3: Expanding Your Protection with Curated Community Blocklists</h2>
           <p>
-            Pi-hole ships with the standard StevenBlack list enabled by default. While this list is an excellent baseline, it fundamentally misses a massive amount of modern tracking telemetry, specifically targeting smart TVs, IoT devices, and aggressively tracked mobile apps. You absolutely need to pull in externally curated lists from the wider privacy community.
+            Pi-hole ships with the standard StevenBlack list enabled by default. While this list is an excellent baseline, it misses a lot of modern tracking telemetry, specifically targeting smart TVs, IoT devices, and aggressively tracked mobile apps. You absolutely need to pull in externally curated lists from the wider privacy community.
           </p>
           <p>
-            <strong>The Golden Rule of Blocklists:</strong> Only ever use thoroughly tested, actively maintained lists. If you go to Reddit or random GitHub repositories and grab massive lists containing 5 million domains just to see your "domains blocked" number go up, you <em>will</em> completely break the legitimate internet. You will break banking logins, streaming service authentications, and essential CDNs. I have learned this the hard way. I now rely exclusively on two incredibly trustworthy sources:
+            <strong>The Golden Rule of Blocklists:</strong> Only ever use thoroughly tested, actively maintained lists. If you go to Reddit or random GitHub repositories and grab huge lists containing 5 million domains just to see your "domains blocked" number go up, you <em>will</em> completely break the legitimate internet. You will break banking logins, streaming service authentications, and essential CDNs. I have learned this the hard way. I now rely exclusively on two incredibly trustworthy sources:
           </p>
           <ul>
             <li><strong>Firebog (The "Ticked" Lists):</strong> The website <a href="https://firebog.net" target="_blank" rel="noopener noreferrer">Firebog.net</a> is legendary in the Pi-hole community. It curates dozens of different adlists, categorized by type (Tracking, Advertising, Malicious, etc.). The secret is to <em>only</em> use the lists that are highlighted in a green box with a checkmark (the "ticked" lists). These specific lists are heavily vetted and are virtually guaranteed not to interfere with normal, day-to-day internet browsing.</li>
@@ -308,7 +303,7 @@ flowchart TD
             Adding a URL to the Adlists page in the GUI actually doesn't do anything immediately. It just saves the link to a database. You have to force Pi-hole to go out to the internet, download the text files, parse the domains, remove duplicates, and build a master database.
           </p>
           <p>
-            Navigate to <strong>Tools &gt; Update Gravity</strong> on the left menu, and click the massive <strong>Update</strong> button in the center of the screen. You will see a terminal output as Pi-hole reaches out to fetch the new lists, compiles the millions of domains into a highly efficient binary tree, and cleanly restarts the internal DNS resolver (FTL). Once you see "Success," your new segmented rules are officially active across the network.
+            Navigate to <strong>Tools &gt; Update Gravity</strong> on the left menu, and click the <strong>Update</strong> button in the center of the screen. You will see a terminal output as Pi-hole reaches out to fetch the new lists, compiles the millions of domains into a highly efficient binary tree, and cleanly restarts the internal DNS resolver (FTL). Once you see "Success," your new segmented rules are officially active across the network.
           </p>
 
           <h2>Troubleshooting & Edge Cases: When Things Break</h2>
@@ -318,7 +313,7 @@ flowchart TD
           <ul>
             <li><strong>A Legitimate Website Refuses to Load (The False Positive):</strong> If a website suddenly breaks for a specific device, don't panic. Log into Pi-hole, go to the <strong>Query Log</strong> page, and use the search bar to filter specifically by the IP address of the broken device. Have the device try to load the page again. Watch the log. You will see a domain light up in bright red (meaning it was blocked). Simply click the <strong>Whitelist</strong> button directly next to that domain. This instantly creates an exception rule for that domain, allowing the site to load permanently.</li>
             <li><strong>Devices Are Completely Ignoring Their Group Rules:</strong> If a specific device (like an iPhone) seems to be completely ignoring the fact that you assigned it to a group, there are two primary culprits. First, check if the device is running a commercial VPN (like NordVPN); VPNs bypass local DNS entirely. Second, check if Apple's "Private Wi-Fi Address" (or Android's MAC randomization feature) is turned on. Pi-hole explicitly tracks devices by their MAC address and IP. If the phone randomizes its MAC address every 24 hours for privacy, Pi-hole sees it as a brand new, unrecognized device and drops it right back into the 'Default' group. You must disable MAC randomization specifically for your trusted home Wi-Fi network in the phone's settings.</li>
-            <li><strong>The Gravity Update Crashes or Hangs Indefinitely:</strong> If you hit 'Update Gravity' and it completely stalls out or crashes with an error, you have likely run out of hardware resources. If you added massive blocklists containing 10 million domains, the Pi-hole requires significant RAM to compile them. Check your LXC container resources in Proxmox. You may need to bump the container RAM from 512MB up to 1GB or check if the virtual disk is 100% full.</li>
+            <li><strong>The Gravity Update Crashes or Hangs Indefinitely:</strong> If you hit 'Update Gravity' and it completely stalls out or crashes with an error, you have likely run out of hardware resources. If you added huge blocklists containing 10 million domains, the Pi-hole requires significant RAM to compile them. Check your LXC container resources in Proxmox. You may need to bump the container RAM from 512MB up to 1GB or check if the virtual disk is 100% full.</li>
           </ul>
 
           <h2>Terminal Administration: Managing Groups via CLI</h2>
@@ -405,40 +400,52 @@ pihole -t</code></pre>
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
@@ -451,11 +458,11 @@ pihole -t</code></pre>
       theme: 'dark',
       themeVariables: {
         darkMode: true,
-        background: '#0f111a',
-        primaryColor: '#1f2336',
-        primaryBorderColor: '#8b5cf6',
+        background: '#25292E',
+        primaryColor: '#393F46',
+        primaryBorderColor: '#FFD21F',
         primaryTextColor: '#f8fafc',
-        lineColor: '#06b6d4'
+        lineColor: '#C9C6BC'
       }
     });
   </script>

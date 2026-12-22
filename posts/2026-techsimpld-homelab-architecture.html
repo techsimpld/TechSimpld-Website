@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-1KFGHVDB66');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
+    crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 TechSimpld Homelab Architecture | TechSimpld</title>
+  <meta name="description"
+    content="Inside my 2026 homelab architecture: 3 Dell OptiPlex 9020 nodes running Proxmox VE, strict Layer-2 VLAN isolation with zero inter-VLAN routing, Cloudflare Zero Trust, PBS backups to Synology, and MCP AI ops.">
+  <link rel="canonical" href="https://techsimpld.com/posts/2026-techsimpld-homelab-architecture.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechSimpld">
+  <meta property="og:url" content="https://techsimpld.com/posts/2026-techsimpld-homelab-architecture.html">
+  <meta property="og:title" content="2026 TechSimpld Homelab Architecture | TechSimpld">
+  <meta property="og:description"
+    content="Inside my 2026 homelab architecture: 3 Dell OptiPlex 9020 nodes running Proxmox VE, strict Layer-2 VLAN isolation with zero inter-VLAN routing, Cloudflare Zero Trust, PBS backups to Synology, and MCP AI ops.">
+  <meta property="og:image" content="https://techsimpld.com/images/homelab-arch-hero.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 TechSimpld Homelab Architecture | TechSimpld">
+  <meta name="twitter:description"
+    content="Inside my 2026 homelab architecture: 3 Dell OptiPlex 9020 nodes running Proxmox VE, strict Layer-2 VLAN isolation with zero inter-VLAN routing, Cloudflare Zero Trust, PBS backups to Synology, and MCP AI ops.">
+  <meta name="twitter:image" content="https://techsimpld.com/images/homelab-arch-hero.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "2026 TechSimpld Homelab Architecture: Practical Isolation, Proxmox VE, and AI-Assisted Ops",
+    "image": [
+      "https://techsimpld.com/images/homelab-arch-hero.webp",
+      "https://techsimpld.com/images/homelab-arch-network-vlan.webp",
+      "https://techsimpld.com/images/homelab-arch-backup-dr.webp",
+      "https://techsimpld.com/images/homelab-arch-ai-pkm.webp"
+    ],
+    "datePublished": "2026-12-22T15:00:00-05:00",
+    "dateModified": "2026-12-22T15:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
+      "url": "https://techsimpld.com/about.html",
+      "jobTitle": "MCSA Certified Systems Engineer",
+      "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
+      "knowsAbout": ["Proxmox VE", "Proxmox Backup Server", "VLAN Networking", "Cloudflare Zero Trust", "Docker", "MCP", "Obsidian"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TechSimpld",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techsimpld.com/favicon.png"
+      }
+    },
+    "description": "A plain-English walkthrough of the 2026 TechSimpld homelab: three Dell OptiPlex 9020 nodes on Proxmox VE, strict VLAN isolation with zero inter-VLAN routing, Cloudflare Zero Trust tunnels, PBS backups to Synology NAS, and MCP-powered AI ops."
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why run three Dell OptiPlex 9020 desktops instead of a single rack server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Three identical Dell OptiPlex 9020 hosts (each with a Core i7-4770, 32 GB DDR3, and a 1 TB SSD) give you true 3-node Proxmox quorum and Ceph storage resilience at roughly 45 watts idle total, while staying nearly silent. If one node goes down for patching or hardware trouble, the cluster keeps running."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you access homelab services remotely with zero inter-VLAN routing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Remote access goes entirely through a Cloudflare Zero Trust tunnel (cloudflared) running inside the homelab VLAN. Because cloudflared opens outbound connections to Cloudflare's edge, you do not need any open inbound router ports or routed paths back to personal home devices."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why skip Proxmox Datacenter Manager (PDM)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a single 3-node cluster, pre-built VM/LXC templates and direct Proxmox console workflows already cover day-to-day provisioning. Adding another management plane only adds extra maintenance without solving a real problem at this scale."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Isn't Ceph redundancy enough without Proxmox Backup Server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Ceph protects you from a single disk or node dying, not from accidental deletions, bad updates, or broken configs. Proxmox Backup Server (PBS) writes daily deduplicated backups to a Synology NAS with 7 daily, 4 weekly, and 3 monthly restore points."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why mix local llama.cpp with paid Claude API tokens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Local inference with llama.cpp and Open WebUI gives you privacy and zero per-token cost for routine experimentation. Claude API tokens handle heavier drafting, formatting, and structured cleanup inside Obsidian where stronger reasoning saves time."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- DNS Prefetch & Preconnect for Speed -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" type="image/png" href="../favicon.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- Navigation Header -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          YouTube
+        </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout" id="main-content">
+
+    <!-- 2-Column Blog Layout -->
+    <div class="blog-container">
+
+      <!-- Main Article Column -->
+      <article class="blog-main">
+
+        <header class="article-header">
+          <div class="badge">Proxmox &amp; Home Lab</div>
+          <h1 class="article-title">2026 TechSimpld Homelab Architecture: Practical Isolation, Proxmox VE, and AI-Assisted Ops</h1>
+
+          <div class="article-meta">
+            <div class="article-meta-item">
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>December 22, 2026</span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>10 Min Read</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Article Content -->
+        <div class="prose">
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/homelab-arch-hero.webp" type="image/webp">
+              <img src="../images/homelab-arch-hero.jpg"
+                alt="2026 TechSimpld Homelab Architecture built on three Dell OptiPlex 9020 Proxmox nodes"
+                width="1280" height="720" loading="eager" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">The 2026 TechSimpld stack: three Dell OptiPlex 9020 nodes, strict VLAN isolation, Cloudflare Zero Trust, and daily PBS backups.</figcaption>
+          </figure>
+
+          <p>
+            Every homelab starts with a practical itch to scratch. Mine began as an isolated sandbox for systems engineering tests and continuing education—somewhere I could try new tools, break things on purpose, and validate setups without ever touching work hardware.
+          </p>
+          <p>
+            Over time, it picked up a second job: self-hosting personal apps so I can steadily drop paid subscriptions while keeping full ownership of my own data. I am not trying to build a miniature corporate data center in my office. Every piece of this 2026 setup is aimed at clear boundaries, predictable recovery, and workflows that actually save me time instead of creating another weekend maintenance chore.
+          </p>
+
+          <h2>1. Physical Hardware: Small, Quiet, and Matched</h2>
+          <p>
+            I kept the hardware side intentionally boring and affordable. Running three matching office desktops beats buying one loud, power-hungry rack server when you want real cluster testing at home.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Hardware</th>
+                <th>Key Specs / Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Compute Cluster</strong></td>
+                <td>3&times; Dell OptiPlex 9020 (<code>proxmox01</code>, <code>proxmox02</code>, <code>proxmox03</code>)</td>
+                <td>Intel Core i7-4770 (4C/8T @ 3.40 GHz), <strong>32 GB DDR3</strong> each (96 GB total cluster RAM), <strong>1 TB SSD</strong> Ceph OSD per node</td>
+              </tr>
+              <tr>
+                <td><strong>Cluster Power Draw</strong></td>
+                <td>Measured 24/7 footprint</td>
+                <td>~12–15 W idle per node (<strong>~45 W total idle</strong>), staying under ~95 W during moderate load or Ceph sync</td>
+              </tr>
+              <tr>
+                <td><strong>Network Switch</strong></td>
+                <td>TP-Link TL-SG108E 8-Port Managed Smart Switch</td>
+                <td>802.1Q VLAN tagging separating home LAN, homelab VMs/LXCs, and Ceph backend replication</td>
+              </tr>
+              <tr>
+                <td><strong>Backup Storage</strong></td>
+                <td>Synology NAS</td>
+                <td>Primary local backup repository receiving daily Proxmox Backup Server (PBS) jobs</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            If you want to double-check RAM headroom, ZFS/Ceph overhead, or electricity costs on your own hardware plan, punch the numbers into the <a href="../tools/proxmox-resource-sizer.html">Proxmox Resource Sizer</a> or the <a href="../tools/server-power-calculator.html">Server Power &amp; TCO Calculator</a>. For a full hardware walkthrough of the cluster build, see the <a href="budget-proxmox-home-lab-setup.html">3-Node Budget Proxmox Home Lab Setup</a>.
+          </p>
+
+          <h2>2. Network &amp; Edge Security: Blast-Radius Isolation</h2>
+          <p>
+            When you test random Docker containers, open-source tools, and AI agents at home, containment matters. Instead of putting everything on one flat network where a misbehaving container can scan your laptop or smart TV, I split the switch into strict VLANs with <strong>zero inter-VLAN routing</strong>.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/homelab-arch-network-vlan.webp" type="image/webp">
+              <img src="../images/homelab-arch-network-vlan.jpg"
+                alt="Network topology diagram showing strict Layer-2 VLAN isolation and Cloudflare Zero Trust tunnel with zero open ports"
+                width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Strict Layer-2 segmentation on the TP-Link smart switch: home devices, homelab workloads, and Ceph storage have zero routed paths between them (illustrative VLAN IDs shown; live lab uses VLAN 0, 100, and 200 on the 8-port TL-SG108E).</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Home VLAN (untagged / VLAN 0):</strong> Everyday phones, laptops, TVs, and IoT gear. They have no routed path into the lab and have no idea the cluster exists.</li>
+            <li><strong>Homelab VLAN (VLAN 100):</strong> Proxmox management (port <code>8006</code>), LXC containers, virtual machines, Docker hosts, and test sandboxes.</li>
+            <li><strong>Ceph Storage VLAN (VLAN 200):</strong> Dedicated backend network for Ceph replication and cluster sync traffic so heavy disk writes never choke regular traffic.</li>
+          </ul>
+          <p>
+            Because there is zero inter-VLAN routing and zero open inbound ports on my router, how do I reach self-hosted apps remotely? Everything goes through a <strong>Cloudflare Zero Trust Tunnel</strong> (<code>cloudflared</code>). The tunnel dials outbound to Cloudflare's edge, handles reverse proxying cleanly, and lets me layer access controls on top without punching holes in my firewall. You can follow the exact setup in my <a href="cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel guide</a>.
+          </p>
+
+          <h2>3. Proxmox VE, Templates &amp; AI-Assisted Ops via MCP</h2>
+          <p>
+            All three OptiPlex nodes run the latest release of <strong>Proxmox VE</strong> (updated via rolling migration—see my <a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 zero-downtime cluster upgrade walkthrough</a>), giving me one unified layer for both full KVM virtual machines and lightweight LXC containers.
+          </p>
+          <p>
+            For day-to-day provisioning, I keep it simple: pre-built VM/LXC templates plus direct Proxmox console workflows. I intentionally skipped adding another management layer like Proxmox Datacenter Manager (PDM) because for a single 3-node cluster, native Proxmox tools already do everything I need without extra overhead to patch.
+          </p>
+          <p>
+            The biggest workflow change for me in 2026 is hooking local AI agents on my workstation directly into the Proxmox cluster using the <strong>Model Context Protocol (MCP)</strong>. Instead of clicking through the same five screens every time I want to inspect a container, check disk space, or spin up a quick test LXC, I can hand the task to an agent over MCP and walk away while it talks to the Proxmox API directly.
+          </p>
+          <p>
+            For a real-world check before spinning up a new workload or letting an agent inspect the cluster, these are the quick baseline commands I still trust most:
+          </p>
+          <pre><code class="language-bash"># Check 3-node cluster quorum and online status
+pvecm status
+
+# Check Proxmox VE and kernel versions on the current node
+pveversion -v
+
+# Check Ceph cluster health and OSD status
+ceph -s
+
+# List all LXC containers and their running status
+pct list</code></pre>
+          <p>
+            Just like with any automation tool, I keep destructive experiments inside disposable, snapshotted containers—never on the Proxmox host itself. (If you want to see how two standalone AI agents behaved when I actually gave them root access inside throwaway LXCs, read <a href="openclaw-vs-hermes-agent-proxmox.html">OpenClaw vs. Hermes Agent in Proxmox LXC</a>.)
+          </p>
+
+          <h2>4. Workloads, Subscription Replacements &amp; Obsidian PKM</h2>
+          <p>
+            With the core platform steady, the apps on top fall into two buckets: replacing recurring cloud bills and keeping my notes fast.
+          </p>
+
+          <h3>Replacing Paid Cloud Subscriptions</h3>
+          <ul>
+            <li><strong>File sync &amp; storage (Google Drive alternative):</strong> I am actively testing self-hosted file sync options—including <strong>ownCloud</strong>—to steadily replace paid Google Drive storage while keeping multi-device access.</li>
+            <li><strong>Photo backup (Synology Photos alternative):</strong> Family photos currently back up through <strong>Synology Photos</strong>, and I am looking at <strong>Immich</strong> as an open-source, self-hosted upgrade for photo organization and browsing.</li>
+          </ul>
+
+          <h3>Hybrid AI &amp; Obsidian PKM Workflow</h3>
+          <p>
+            Rather than going 100% cloud or 100% local, I split AI work based on what actually needs privacy versus raw reasoning power:
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/homelab-arch-ai-pkm.webp" type="image/webp">
+              <img src="../images/homelab-arch-ai-pkm.jpg"
+                alt="Hybrid AI and Obsidian PKM workflow showing local llama.cpp with Open WebUI and MCP alongside Obsidian with Claude API tokens"
+                width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Splitting private local inference (<code>llama.cpp</code> + Open WebUI + MCP) from cloud reasoning (Obsidian + Claude API tokens).</figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Obsidian + Claude API tokens:</strong> In both my personal Obsidian vault and the demo vault I show on TechSimpld, community plugins wired to Claude API tokens let me drop in rough scratch notes and quickly turn them into clean, structured documentation.</li>
+            <li><strong>Local inference (<code>llama.cpp</code> + Open WebUI):</strong> For private testing and self-hosted experimentation, I run <code>llama.cpp</code> with Open WebUI. Local models handle routine checks without burning API credits, and cloud models step in when heavier writing or formatting is worth paying pennies for.</li>
+          </ul>
+
+          <h2>5. Backups &amp; Disaster Recovery</h2>
+          <p>
+            Storage redundancy is <strong>never</strong> a backup. Ceph keeps things online if a single SSD or OptiPlex dies, but it happily replicates an accidental <code>rm -rf</code> or broken upgrade across all three nodes in seconds.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/homelab-arch-backup-dr.webp" type="image/webp">
+              <img src="../images/homelab-arch-backup-dr.jpg"
+                alt="Backup and disaster recovery flow from 3-node Proxmox VE cluster through Proxmox Backup Server to Synology NAS with 7 daily, 4 weekly, 3 monthly retention"
+                width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Automated daily backups from Proxmox VE through Proxmox Backup Server (PBS) to the Synology NAS with tiered retention.</figcaption>
+          </figure>
+
+          <p>
+            To keep recovery boring and reliable, <strong>Proxmox Backup Server (PBS)</strong> runs automated daily backup jobs covering every VM and LXC container in the cluster. Backups write straight to the <strong>Synology NAS</strong> under a multi-tier retention policy:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Retention Tier</th>
+                <th>Restore Points Kept</th>
+                <th>What It Protects Against</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Daily</strong></td>
+                <td>7 dailies</td>
+                <td>Bad container edits, failed updates, or quick rollbacks from the past week</td>
+              </tr>
+              <tr>
+                <td><strong>Weekly</strong></td>
+                <td>4 weeklies</td>
+                <td>Silent config drift or bugs noticed a couple of weeks later</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly</strong></td>
+                <td>3 monthlies</td>
+                <td>Longer-term recovery points before major OS or cluster changes</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>6. Looking Back at 2026: TechSimpld Channel &amp; Site Growth</h2>
+          <p>
+            This architecture also became the backbone of TechSimpld itself. I joined YouTube on <strong>May 14, 2026</strong> to build the channel I wished existed—practical, honest guides on accessible hardware like three used OptiPlex desktops, without flashy rack porn or filler.
+          </p>
+          <p>
+            The turning point hit when <em>"This New Docker Manager Changes Everything"</em> featuring <strong>Dockhand</strong> took off past <strong>91K views</strong>. That single video proved people want clear, hands-on walkthroughs of genuinely useful self-hosted tools—not recycled press releases. (If you missed it, check out the full <a href="dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">Dockhand vs. Arcane vs. Komodo showdown</a>.)
+          </p>
+          <p>
+            Over the year, the site and channel naturally settled into two pillars that feed into each other:
+          </p>
+          <ul>
+            <li><strong>Homelab &amp; Self-Hosted Infrastructure:</strong> Proxmox VE, Docker, VLAN networking, backups, and Cloudflare Zero Trust.</li>
+            <li><strong>Obsidian PKM &amp; Practical AI:</strong> Vault setups, useful plugins, <code>llama.cpp</code> / Open WebUI, and API-assisted note workflows.</li>
+          </ul>
+          <p>
+            With <code>techsimpld.com</code> acting as the main written hub, I also syndicate guides out via RSS to DEV.to and Hashnode so readers can follow along wherever they already read.
+          </p>
+
+          <h2>7. What Is Next for the Lab</h2>
+          <p>
+            A working homelab is never really "done," and there are two things at the top of my list heading into next year:
+          </p>
+          <ul>
+            <li><strong>Finishing subscription migrations:</strong> Wrapping up the <strong>ownCloud</strong> evaluation (and peer Google Drive replacements) and moving <strong>Immich</strong> from testing into daily family photo backup.</li>
+            <li><strong>Tighter AI ops &amp; observability:</strong> Refining the Proxmox MCP workflows, tightening backup/monitoring checks, and documenting what actually breaks along the way so you don't hit the same potholes.</li>
+          </ul>
+
+          <h2>Frequently Asked Questions</h2>
+          <h3>Why run three Dell OptiPlex 9020 desktops instead of one bigger server?</h3>
+          <p>
+            Three matching nodes (Core i7-4770, 32 GB DDR3, 1 TB SSD each) give you real 3-node Proxmox quorum and Ceph storage resilience at roughly 45 watts idle total. Plus, they stay quiet enough to keep in an office.
+          </p>
+          <h3>How do you reach lab apps remotely with zero inter-VLAN routing?</h3>
+          <p>
+            Through a Cloudflare Zero Trust Tunnel (<code>cloudflared</code>) running inside VLAN 100. It opens outbound connections only, so there are zero inbound ports forwarded on my router and zero routed paths back to personal devices.
+          </p>
+          <h3>Why skip Proxmox Datacenter Manager (PDM)?</h3>
+          <p>
+            On a single 3-node cluster, pre-built templates and direct Proxmox console access already cover day-to-day work. Adding PDM would just be another tool to maintain without solving a problem I actually have.
+          </p>
+          <h3>Isn't Ceph enough without Proxmox Backup Server?</h3>
+          <p>
+            No. Ceph saves you from hardware failure, not from human error or bad updates. PBS writing daily deduplicated backups to my Synology NAS (7 daily / 4 weekly / 3 monthly) is what actually lets me roll back cleanly.
+          </p>
+          <h3>Why combine local <code>llama.cpp</code> with paid Claude API tokens?</h3>
+          <p>
+            Local models with Open WebUI handle private testing for free. Paid Claude API tokens step in for heavier synthesis, formatting, and drafting inside Obsidian where better reasoning saves real time.
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Plan Your Own Cluster Build</div>
+            <p style="margin: 0;">
+              Thinking about building a low-power Proxmox setup of your own? Size your RAM and storage with the <a href="../tools/proxmox-resource-sizer.html">Proxmox Resource Sizer</a>, estimate electricity costs with the <a href="../tools/server-power-calculator.html">Server Power &amp; TCO Calculator</a>, or read the full <a href="budget-proxmox-home-lab-setup.html">3-Node Budget Proxmox Home Lab Guide</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="author-bio-box">
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
+          <div class="author-bio-content">
+            <h3>Written by Chuck</h3>
+            <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
+            <p>
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily production vaults.
+            </p>
+            <div class="author-bio-links">
+              <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
+              <a href="../tools.html">Interactive Home Lab Web Tools &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Sidebar Column -->
+      <aside class="blog-sidebar">
+
+        <!-- Widget: About Channel -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">About TechSimpld</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
+          </p>
+          <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
+        </div>
+
+        <!-- Widget: Recommended Posts -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">Related Tutorials</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.6;">
+            <li style="margin-bottom: 0.75rem;">
+              <a href="budget-proxmox-home-lab-setup.html" style="color: var(--accent-cyan); text-decoration: none;">• 3-Node Budget Proxmox Cluster Tour</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="cloudflare-zero-trust-tunnel-guide.html" style="color: var(--accent-cyan); text-decoration: none;">• Cloudflare Zero Trust Tunnel Setup</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="proxmox-9-3-zero-downtime-cluster-upgrade.html" style="color: var(--accent-cyan); text-decoration: none;">• Proxmox VE 9.3 Zero-Downtime Upgrade</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="openclaw-vs-hermes-agent-proxmox.html" style="color: var(--accent-cyan); text-decoration: none;">• OpenClaw vs. Hermes Agent in Proxmox</a>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script defer src="../js/scripts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+</body>
+
+</html>

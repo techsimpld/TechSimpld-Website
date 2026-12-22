@@ -5,36 +5,36 @@
 */
 
 :root {
-  /* TechSimpld Tools Theme Tokens (Linear Hairline Dark) */
-  --tools-bg-canvas: #0a0b0f;
-  --tools-card-bg: #111319;
-  --tools-card-bg-elevated: #171a22;
-  --tools-card-inner: #0d0f14;
-  --tools-border: #23252a;
-  --tools-border-focus: #06b6d4;
-  --tools-border-active: #facc15;
+  /* TechSimpld Tools Theme Tokens (Open the Rack Steel & Label Yellow) */
+  --tools-bg-canvas: #1D2023;
+  --tools-card-bg: #25292E;
+  --tools-card-bg-elevated: #2D3238;
+  --tools-card-inner: #15171A;
+  --tools-border: #393F46;
+  --tools-border-focus: #FFD21F;
+  --tools-border-active: #FFD21F;
 
-  --tools-yellow: #facc15;
-  --tools-yellow-hover: #eab308;
-  --tools-yellow-glow: rgba(250, 204, 21, 0.2);
+  --tools-yellow: #FFD21F;
+  --tools-yellow-hover: #FFE055;
+  --tools-yellow-glow: rgba(255, 210, 31, 0.2);
   --tools-yellow-dark: #854d0e;
-  --tools-yellow-subtle: rgba(250, 204, 21, 0.12);
+  --tools-yellow-subtle: rgba(255, 210, 31, 0.12);
 
-  --tools-text-primary: #f7f8f8;
-  --tools-text-secondary: #b4bcd0;
-  --tools-text-muted: #8a8f98;
-  --tools-text-dark: #0a0b0f;
+  --tools-text-primary: #F4F1E8;
+  --tools-text-secondary: #C9C6BC;
+  --tools-text-muted: #969B9F;
+  --tools-text-dark: #141618;
 
-  --tools-accent-cyan: #22d3ee;
-  --tools-accent-green: #4ade80;
-  --tools-accent-purple: #a78bfa;
+  --tools-accent-cyan: #FFD21F;
+  --tools-accent-green: #22C55E;
+  --tools-accent-purple: #C9C6BC;
 
-  --tools-radius-sm: 6px;
-  --tools-radius-md: 10px;
-  --tools-radius-lg: 14px;
+  --tools-radius-sm: 2px;
+  --tools-radius-md: 3px;
+  --tools-radius-lg: 4px;
 
-  --tools-code-bg: #0d0f14;
-  --tools-code-border: #23252a;
+  --tools-code-bg: #15171A;
+  --tools-code-border: #393F46;
 }
 
 /* Page Scaffolding */
@@ -46,7 +46,7 @@
 }
 
 .tools-container {
-  max-width: 1320px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -77,9 +77,6 @@
 
 .tools-title span {
   color: var(--tools-yellow);
-  background: linear-gradient(135deg, #facc15 0%, #fbbf24 60%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .tools-subtitle {
@@ -1386,7 +1383,7 @@
 
 .workload-type-pill.lxc {
   background-color: rgba(56, 189, 248, 0.15);
-  color: #38bdf8;
+  color: var(--tools-yellow);
   border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
@@ -1482,7 +1479,7 @@
 }
 
 .tool-standalone-main {
-  padding-top: 5.5rem;
+  padding-top: 2rem;
 }
 
 .tool-intro-lead {

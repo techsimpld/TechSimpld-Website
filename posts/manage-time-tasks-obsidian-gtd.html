@@ -63,7 +63,7 @@
       "https://techsimpld.com/images/obsidian-gtd-step-3.webp"
     ],
     "datePublished": "2026-09-25T10:00:00+00:00",
-    "dateModified": "2026-11-02T10:00:00-05:00",
+    "dateModified": "2026-12-22T16:15:00-05:00",
     "author": {
       "@type": "Person",
       "name": "Chuck",
@@ -95,13 +95,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" type="image/png" href="../favicon.png">
 
-    <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/rack.css">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
 </head>
@@ -109,41 +105,40 @@
 <body>
 
   <!-- Navigation Header -->
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="/" class="logo-link">
-        TechSimpld<span class="logo-dot"></span>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="rack-navbar" id="navbar">
+    <div class="rack-nav-inner">
+      <a href="../" class="rack-brand" aria-label="TechSimpld Home">
+        <span class="rack-brand-mark" aria-hidden="true"></span>
+        TechSimpld
       </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
-        <li><a href="../studio.html" class="nav-link">Studio</a></li>
-        <li><a href="../resources.html" class="nav-link">Resources</a></li>
-        <li><a href="../tools.html" class="nav-link">Tools</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="subscribeHeaderBtn">
+      <nav aria-label="Primary navigation">
+        <ul class="rack-nav-menu">
+          <li><a href="../posts.html" class="rack-nav-link active">Guides</a></li>
+          <li><a href="../tools.html" class="rack-nav-link">Tools</a></li>
+          <li><a href="../resources.html" class="rack-nav-link">Downloads</a></li>
+          <li><a href="../studio.html" class="rack-nav-link">Studio</a></li>
+          <li><a href="../about.html" class="rack-nav-link">About</a></li>
+        </ul>
+      </nav>
+      <div class="rack-nav-right">
+        <button type="button" class="rack-theme-btn" id="themeToggleBtn" aria-pressed="false" aria-label="Switch to light paper reading theme">Paper</button>
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="rack-yt-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
           </svg>
-          Subscribe
+          YouTube
         </a>
+        <button class="rack-menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Layout -->
-  <main class="main-layout">
+  <main class="main-layout" id="main-content">
 
     <!-- 2-Column Blog Layout -->
     <div class="blog-container">
@@ -193,14 +188,20 @@
             </picture>
             <figcaption class="article-featured-caption">Automated Getting Things Done (GTD) task queries, recurring deadlines, and daily note rollups inside Obsidian.</figcaption>
           </figure>
+          <div class="callout callout-info" style="margin: 1.5rem 0;">
+            <div class="callout-title">Lab Test Record &amp; Disclosure</div>
+            <p style="margin: 0;">
+              <strong>Plugins tested:</strong> GTD Tasks &amp; Kalendae (by community developer Vitaly) &bull;
+              <strong>Test vault:</strong> 56-task demo vault with nested Proxmox &amp; TLS checklists &bull;
+              <strong>Disclosure:</strong> Not sponsored. Vitaly sent these over to try, and I tested them independently.
+            </p>
+          </div>
+
           <p>
-            Obsidian is an unbeatable tool for long-form note-taking and knowledge storage, but tracking actionable tasks across dozens of separate project files is notoriously messy. As your vault expands past hundreds of documents, actionable checkboxes (<code>- [ ]</code>) scatter across meeting summaries, server migration plans, and personal logs.
+            Obsidian is my go-to tool for long-form notes and home lab documentation, but keeping track of checkboxes (<code>- [ ]</code>) scattered across dozens of project files gets messy fast. Before long, I lose track of tasks inside archived notes and end up juggling a separate app just to see what needs attention today.
           </p>
           <p>
-            Before you know it, important tasks get lost in archived notes, and you end up maintaining a disconnected secondary app like Todoist or Apple Reminders just to keep track of what needs to happen today.
-          </p>
-          <p>
-            In this guide, we will connect two lightweight community plugins created by developer Vitaly that transform Obsidian into an integrated, frictionless task management engine: <strong>GTD Tasks</strong> (bringing David Allen's Getting Things Done framework to your sidebar) and <strong>Kalendae</strong> (an inline interactive date picker that makes setting and updating dates straightforward).
+            A viewer and plugin developer named Vitaly recently reached out and asked me to try two community plugins he built: <strong>GTD Tasks</strong> (a Getting Things Done sidebar backed by plain Markdown tags) and <strong>Kalendae</strong> (an inline date trigger and hover calendar picker). To be clear, this isn't sponsored in any way. I just thought both looked genuinely useful and ran them through a 56-task demo vault to see how they held up.
           </p>
 
           <!-- GTD Workflow Decision Tree (Mermaid) -->
@@ -377,7 +378,7 @@ flowchart TD
 
           <h2>Homelab & Daily Productivity Workflow Example</h2>
           <p>
-            Here is how this pair of plugins streamlines a real-world technical maintenance schedule:
+            Here is how this pair of plugins fits a real home lab maintenance schedule:
           </p>
           <ol>
             <li><strong>Capture:</strong> During your day, as you notice servers needing attention or backup drives nearing capacity, drop quick checkboxes into whatever note is open.</li>
@@ -403,9 +404,25 @@ SORT file.mtime DESC
             Whenever you complete an item in either the Daily Note or the GTD sidebar, Obsidian updates the state in both locations simultaneously. This eliminates duplicate entry and keeps your active day focused on high-use execution.
           </p>
 
+          <h2>What I Tested in a 56-Task Demo Vault</h2>
+          <p>
+            Testing on a single empty note never reveals how a task plugin actually feels, so I populated a demo vault with <strong>56 scattered checkboxes</strong> across multiple notes to stress-test triage:
+          </p>
+          <ul>
+            <li>I right-clicked <em>Check backup size growth</em> in <strong>To Review</strong> and pushed it to <strong>Next Week</strong>, and the inbox count immediately dropped from <strong>56 to 55</strong>.</li>
+            <li>I clicked <em>TLS 1.2 on all instances</em> in the sidebar, and GTD Tasks jumped straight to the source note, scrolled to the line, and highlighted it.</li>
+            <li>Under <em>Investigate live migration issues between nodes</em>, I dragged a single sub-task (<em>Test with test VMs</em>) into <strong>This Week</strong>, and it cleanly appended <code>#GTD/this-week</code> inline without breaking the parent checklist.</li>
+          </ul>
+
+          <h2>Who Should Skip This Setup</h2>
+          <ul>
+            <li><strong>You want recurring cron-style rules and due-time reminders:</strong> GTD Tasks and Kalendae shine for lightweight Markdown horizon sorting and date editing. If you need push notifications or complex recurrence rules, stick with a dedicated task app or Obsidian's heavier Tasks plugin.</li>
+            <li><strong>You prefer zero extra tags in your Markdown:</strong> Every drag-and-drop move writes a literal <code>#GTD/...</code> tag into your note. I like that for portability, but keep it in mind if you prefer spotless checkbox lines.</li>
+          </ul>
+
           <h2>Summary and Key Takeaways</h2>
           <p>
-            You do not need an expensive SaaS subscription or a bloated productivity stack to stay organized. With GTD Tasks and Kalendae, your tasks and calendar cues remain natively inside your local markdown vault, private, searchable, and straightforward to manage.
+            You do not need an expensive SaaS subscription or a bloated productivity stack to stay organized. With GTD Tasks and Kalendae, your tasks and calendar cues remain natively inside your local markdown vault, private, searchable, and simple to manage.
           </p>
           <p>
             To continue optimizing your personal knowledge workspace, check out our companion guides on <a href="obsidian-second-brain-setup.html">Building an Obsidian Second Brain</a> and the <a href="3-obsidian-settings-you-must-change.html">3 Essential Obsidian Settings You Must Change</a>.
@@ -469,40 +486,52 @@ SORT file.mtime DESC
   </main>
 
   <!-- Footer Section -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div>
-        <a href="/" class="footer-logo">
-          TechSimpld<span class="logo-dot"></span>
-        </a>
-        <p class="footer-desc">
-          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
-          builders.
-        </p>
+    <footer class="rack-footer">
+    <div class="rack-container">
+      <div class="rack-footer-grid">
+        <div>
+          <a href="../" class="rack-brand">
+            <span class="rack-brand-mark" aria-hidden="true"></span>
+            TechSimpld
+          </a>
+          <p class="rack-section-sub rack-mt-sm">
+            Practical Proxmox VE, Docker, and Obsidian guides tested on three Dell OptiPlex 9020 nodes.
+          </p>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Latest</h3>
+          <ul class="rack-footer-links">
+            <li><a href="2026-techsimpld-homelab-architecture.html">2026 Homelab Architecture</a></li>
+            <li><a href="proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Upgrade</a></li>
+            <li><a href="../posts.html">Browse All 28 Guides</a></li>
+            <li><a href="../tools.html">5 Client-Side Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Connect</h3>
+          <ul class="rack-footer-links">
+            <li><a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/techsimpld" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://mastodon.social/@TechSimpld" target="_blank" rel="me noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://bsky.app/profile/techsimpld.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://x.com/TechSimpld" target="_blank" rel="me noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="../feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="rack-footer-head">Site &amp; Legal</h3>
+          <ul class="rack-footer-links">
+            <li><a href="../about.html">About &amp; Testing Policy</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../posts.html">Posts</a></li>
-          <li><a href="../studio.html">Studio</a></li>
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../tools.html">Tools</a></li>
-          <li><a href="../contact.html">Contact</a></li>
-        </ul>
+      <div class="rack-footer-bottom">
+        <span>&copy; 2026 TechSimpld</span>
+        <span>Last lab update: Dec 22, 2026 &middot; PVE 9.3.1</span>
       </div>
-      <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
-        <ul class="footer-links">
-          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
-          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="../terms-of-service.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
     </div>
   </footer>
 
@@ -521,13 +550,13 @@ SORT file.mtime DESC
       theme: 'dark',
       themeVariables: {
         darkMode: true,
-        background: '#0f111a',
-        primaryColor: '#161926',
-        primaryBorderColor: '#8b5cf6',
+        background: '#25292E',
+        primaryColor: '#2D3238',
+        primaryBorderColor: '#FFD21F',
         primaryTextColor: '#f3f4f6',
-        lineColor: '#06b6d4',
-        secondaryColor: '#1f2336',
-        tertiaryColor: '#07080d'
+        lineColor: '#C9C6BC',
+        secondaryColor: '#393F46',
+        tertiaryColor: '#1D2023'
       }
     });
   </script>
