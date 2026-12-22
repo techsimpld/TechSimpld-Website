@@ -27,9 +27,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stop Relying on Paid Alerts: Deploy Gotify for Instant Phone Notifications | TechSimpld</title>
+  <title>Gotify: Self-Hosted Push Notifications | TechSimpld</title>
   <meta name="description"
-    content="Learn how to install Gotify using Docker Compose and send instant, self-hosted push notifications to your phone when home lab services crash, backups finish, or Proxmox triggers an alert.">
+    content="Install Gotify with Docker Compose to send instant, self-hosted push notifications to your phone when home lab services crash or backups finish.">
   <link rel="canonical" href="https://techsimpld.com/posts/gotify-self-hosted-push-notifications.html">
   <meta name="robots" content="index, follow">
 
@@ -38,16 +38,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/gotify-self-hosted-push-notifications.html">
-  <meta property="og:title" content="Stop Relying on Paid Alerts: Deploy Gotify for Instant Phone Notifications | TechSimpld">
+  <meta property="og:title" content="Gotify: Self-Hosted Push Notifications | TechSimpld">
   <meta property="og:description"
-    content="Learn how to install Gotify using Docker Compose and send instant, self-hosted push notifications to your phone when home lab services crash, backups finish, or Proxmox triggers an alert.">
+    content="Install Gotify with Docker Compose to send instant, self-hosted push notifications to your phone when home lab services crash or backups finish.">
   <meta property="og:image" content="https://techsimpld.com/images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stop Relying on Paid Alerts: Deploy Gotify for Instant Phone Notifications | TechSimpld">
+  <meta name="twitter:title" content="Gotify: Self-Hosted Push Notifications | TechSimpld">
   <meta name="twitter:description"
-    content="Learn how to install Gotify using Docker Compose and send instant, self-hosted push notifications to your phone when home lab services crash, backups finish, or Proxmox triggers an alert.">
+    content="Install Gotify with Docker Compose to send instant, self-hosted push notifications to your phone when home lab services crash or backups finish.">
   <meta name="twitter:image" content="https://techsimpld.com/images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.jpg">
 
   <!-- Structured Data (JSON-LD) -->
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "Stop Relying on Paid Alerts: Deploy Gotify for Instant Phone Notifications",
     "image": [
-      "https://techsimpld.com/images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.jpg",
-      "https://techsimpld.com/images/gotify-step-1.png",
-      "https://techsimpld.com/images/gotify-step-2.png",
-      "https://techsimpld.com/images/gotify-step-3.png"
+      "https://techsimpld.com/images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.webp",
+      "https://techsimpld.com/images/gotify-step-1.webp",
+      "https://techsimpld.com/images/gotify-step-2.webp",
+      "https://techsimpld.com/images/gotify-step-3.webp"
     ],
     "datePublished": "2026-09-15T08:00:00-04:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -190,7 +190,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.webp" type="image/webp">
-              <img src="../images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.jpg" alt="Gotify Self-Hosted Push Notification Server Architecture and Mobile Alerts" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.webp" alt="Gotify Self-Hosted Push Notification Server Architecture and Mobile Alerts" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Self-hosted Gotify push notification server routing real-time REST API alerts from Proxmox and Uptime Kuma.</figcaption>
           </figure>
@@ -276,7 +276,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/gotify-step-1.webp" type="image/webp">
-              <img src="../images/gotify-step-1.png" alt="Gotify web interface Applications tab showing the Create Application button for generating isolated API tokens" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/gotify-step-1.webp" alt="Gotify web interface Applications tab showing the Create Application button for generating isolated API tokens" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Creating isolated sender identities and cryptographic API tokens inside the Gotify web interface.</figcaption>
           </figure>
@@ -303,7 +303,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/gotify-step-2.webp" type="image/webp">
-              <img src="../images/gotify-step-2.png" alt="Proxmox VE Datacenter Notifications panel showing Notification Targets and Notification Matchers configuration" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/gotify-step-2.webp" alt="Proxmox VE Datacenter Notifications panel showing Notification Targets and Notification Matchers configuration" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Configuring native Notification Targets and Notification Matchers at the Proxmox VE Datacenter level.</figcaption>
           </figure>
@@ -345,7 +345,7 @@ fi
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/gotify-step-3.webp" type="image/webp">
-              <img src="../images/gotify-step-3.png" alt="Gotify All Messages stream displaying a real-time Proxmox vzdump backup status log notification" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/gotify-step-3.webp" alt="Gotify All Messages stream displaying a real-time Proxmox vzdump backup status log notification" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Live Proxmox vzdump snapshot completion log delivered directly into the Gotify Server Monitor stream.</figcaption>
           </figure>
@@ -479,7 +479,7 @@ fi
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
 
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
 </body>
 
 </html>

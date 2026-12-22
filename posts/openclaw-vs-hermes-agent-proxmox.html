@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-1KFGHVDB66');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
+    crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw vs. Hermes Agent in Proxmox LXC | TechSimpld</title>
+  <meta name="description"
+    content="I put OpenClaw and Nous Research's Hermes Agent head-to-head in two disposable Proxmox LXCs with Claude Sonnet 5.5. Install steps, root access tests, token spend, and honest verdict.">
+  <link rel="canonical" href="https://techsimpld.com/posts/openclaw-vs-hermes-agent-proxmox.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechSimpld">
+  <meta property="og:url" content="https://techsimpld.com/posts/openclaw-vs-hermes-agent-proxmox.html">
+  <meta property="og:title" content="OpenClaw vs. Hermes Agent in Proxmox LXC | TechSimpld">
+  <meta property="og:description"
+    content="I put OpenClaw and Nous Research's Hermes Agent head-to-head in two disposable Proxmox LXCs with Claude Sonnet 5.5. Install steps, root access tests, token spend, and honest verdict.">
+  <meta property="og:image" content="https://techsimpld.com/images/openclaw-vs-hermes-proxmox.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenClaw vs. Hermes Agent in Proxmox LXC | TechSimpld">
+  <meta name="twitter:description"
+    content="I put OpenClaw and Nous Research's Hermes Agent head-to-head in two disposable Proxmox LXCs with Claude Sonnet 5.5. Install steps, root access tests, token spend, and honest verdict.">
+  <meta name="twitter:image" content="https://techsimpld.com/images/openclaw-vs-hermes-proxmox.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "OpenClaw vs. Hermes Agent in Proxmox LXC: Self-Hosted AI Sysadmin Test",
+    "image": [
+      "https://techsimpld.com/images/openclaw-vs-hermes-proxmox.webp",
+      "https://techsimpld.com/images/openclaw-vs-hermes-health-check.webp",
+      "https://techsimpld.com/images/openclaw-vs-hermes-docker-compose-test.webp",
+      "https://techsimpld.com/images/openclaw-vs-hermes-token-status.webp",
+      "https://techsimpld.com/images/openclaw-vs-hermes-sudo-wall.webp",
+      "https://techsimpld.com/images/openclaw-vs-hermes-longform-test.webp",
+      "https://techsimpld.com/images/openclaw-vs-hermes-nginx-dashboard.webp"
+    ],
+    "datePublished": "2026-12-10T10:00:00-05:00",
+    "dateModified": "2026-12-10T10:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
+      "url": "https://techsimpld.com/about.html",
+      "jobTitle": "MCSA Certified Systems Engineer",
+      "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
+      "knowsAbout": ["Proxmox VE", "Docker", "Self-Hosted AI", "Linux", "Home Lab"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TechSimpld",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techsimpld.com/favicon.png"
+      }
+    },
+    "description": "Head-to-head test of OpenClaw and Hermes Agent inside two disposable Proxmox LXC containers using Claude Sonnet 5.5, covering setup, Docker debugging, sudo guardrails, web research, and Nginx deployment."
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is it safe to give OpenClaw or Hermes Agent passwordless sudo or root access?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not on a daily driver, your Proxmox host, or any internet-facing server. Only grant passwordless sudo or full approval bypass inside a disposable, snapshotted Proxmox LXC or VM that has no access to production files, SSH keys, or critical network services. If a bad prompt or prompt injection happens, you wipe the container and restore the snapshot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did Hermes Agent fail to connect to Claude after installing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the test LXC, the official Hermes install script finished without installing the Python Anthropic package, and lazy auto-installs are disabled by default. Manually installing the anthropic Python package inside Hermes's environment fixed the connection error immediately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which uses less RAM and feels faster in a Proxmox LXC, OpenClaw or Hermes Agent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the final Ubuntu 26.10 LXC dashboard test (2 vCPU, 2 GiB RAM, 16 GB disk), the Hermes container sat at 758 MiB used while the OpenClaw container sat at 1.4 GiB used. However, OpenClaw finished the multi-step web research task slightly faster and had a smoother web UI and onboarding experience."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can OpenClaw or Hermes Agent check their own exact token cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "OpenClaw includes a /status chat command that prints input tokens, output tokens, cache hit rate, context window usage, and estimated dollar cost (for example, $0.12 for the Compose audit). Hermes Agent has a /usage command that reports input tokens, output tokens, and API calls, but it does not print dollar cost inside the session."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did Docker commands keep failing right after adding the agent user to the docker group?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Linux only applies new group memberships when a user starts a new login session. Because the agent background gateways were still running under the old session credentials, they could not access /var/run/docker.sock until the service or container was restarted."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- DNS Prefetch & Preconnect for Speed -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" type="image/png" href="../favicon.png">
+
+  <!-- Google Fonts Preconnect & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo-link">
+        TechSimpld<span class="logo-dot"></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="../about.html" class="nav-link">About</a></li>
+        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
+        <li><a href="../resources.html" class="nav-link">Resources</a></li>
+        <li><a href="../tools.html" class="nav-link">Tools</a></li>
+        <li><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          Subscribe
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+
+    <!-- 2-Column Blog Layout -->
+    <div class="blog-container">
+
+      <!-- Main Article Column -->
+      <article class="blog-main">
+
+        <header class="article-header">
+          <div class="badge">Proxmox &amp; AI Agents</div>
+          <h1 class="article-title">OpenClaw vs. Hermes Agent in Proxmox LXC: Self-Hosted AI Sysadmin Test</h1>
+
+          <div class="article-meta">
+            <div class="article-meta-item">
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>December 10, 2026</span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>12 Min Read</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Article Content -->
+        <div class="prose">
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/openclaw-vs-hermes-proxmox.webp" type="image/webp">
+              <img src="../images/openclaw-vs-hermes-proxmox.jpg"
+                alt="AI With Root Access comparing OpenClaw and Hermes Agent inside Proxmox LXC containers"
+                width="1280" height="720" loading="eager" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">OpenClaw vs. Hermes Agent tested side-by-side inside two disposable Proxmox LXC containers.</figcaption>
+          </figure>
+
+          <p>
+            If you spend any time in self-hosting or home lab circles, you have probably seen <strong>OpenClaw</strong> all over your feed. It is an always-on AI assistant that runs on your own machine, talks to you through a chat window, remembers rules, and runs shell commands. Lately, a second open-source challenger from Nous Research has started getting a lot of attention: <strong>Hermes Agent</strong>.
+          </p>
+          <p>
+            On paper, they sound almost identical. Both connect to your preferred LLM API, both run local Linux commands, both keep memory across turns, and both install with a single <code>curl</code> command. That does not tell you much about how they actually behave once you drop them onto a real server and ask them to fix broken configs or install software.
+          </p>
+          <p>
+            So I spun up two matching, disposable Proxmox LXC containers, wired both agents up to the exact same Anthropic API key using <strong>Claude Sonnet 5.5</strong> on medium thinking, and ran them through four real home lab tests. I tracked where they broke during setup, how they handled Linux permissions, how fast they worked, and what they actually built. Here is how both held up.
+          </p>
+
+          <div class="callout callout-warning" style="margin: 1.75rem 0;">
+            <div class="callout-title">Safety Note Before You Copy Anything</div>
+            <p style="margin: 0;">
+              Later in this test I gave both containers passwordless <code>sudo</code> and turned off interactive approvals. <strong>Do not do that on your main desktop, your Proxmox host, or any internet-facing server.</strong> One bad prompt or a prompt injection from a webpage gives the agent root access to the box. I built two throwaway LXC containers specifically so I could wipe them or roll back a snapshot if either agent went sideways.
+            </p>
+          </div>
+
+          <h2>The Test Bench Setup</h2>
+          <p>
+            To keep this comparison fair, both containers got the exact same specs inside Proxmox VE and ran as a standard non-root user (<code>techsimpld</code>) until the final root test:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Hermes LXC</th>
+                <th>OpenClaw LXC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Static Lab IP</strong></td>
+                <td><code>192.168.100.2</code> (Web UI port <code>9119</code>)</td>
+                <td><code>192.168.100.3</code> (Web UI port <code>18789</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>OS &amp; Resources</strong></td>
+                <td>Ubuntu 26.10, 2 vCPU, 2 GiB RAM, 16 GB disk</td>
+                <td>Ubuntu 26.10, 2 vCPU, 2 GiB RAM, 16 GB disk</td>
+              </tr>
+              <tr>
+                <td><strong>Pre-installed Tools</strong></td>
+                <td><code>curl</code>, <code>git</code> (no Docker at start)</td>
+                <td><code>curl</code>, <code>git</code> (no Docker at start)</td>
+              </tr>
+              <tr>
+                <td><strong>Model &amp; Effort</strong></td>
+                <td>Claude Sonnet 5.5 (medium)</td>
+                <td>Claude Sonnet 5.5 (medium)</td>
+              </tr>
+              <tr>
+                <td><strong>Running User</strong></td>
+                <td>Non-root <code>techsimpld</code> (until final test)</td>
+                <td>Non-root <code>techsimpld</code> (until final test)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            If you are planning to run a couple of lightweight containers like this on your own node and want to check RAM overhead first, you can punch your numbers into the <a href="../tools/proxmox-resource-sizer.html">Proxmox Resource Sizer</a>. Notice that both LXCs started with <em>zero</em> Docker installed on purpose—I wanted to see if the agents noticed that instead of blindly claiming a validation check passed.
+          </p>
+
+          <h2>Step 1: Installing OpenClaw and Hermes Agent</h2>
+          <p>
+            With <code>curl</code> and <code>git</code> already installed on both containers, I kicked off the official one-line installers side by side.
+          </p>
+          <pre><code class="language-bash"># Install Hermes Agent (Nous Research)
+sudo curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
+
+# Install OpenClaw
+sudo curl -fsSL https://openclaw.ai/install.sh | bash</code></pre>
+          <p>
+            Both scripts finished fairly quickly, but the onboarding experience was where the two tools immediately split paths.
+          </p>
+          <ul>
+            <li><strong>OpenClaw onboarding:</strong> After updating the shell <code>PATH</code>, I picked Quick Start, chose one agent, scrolled to Anthropic, pasted my API key, skipped the optional workspace ID and memory embeddings, and let it keep running in the background. It defaulted to Opus 5.5 initially, which I switched down to Sonnet 5.5 so both agents used the exact same model.</li>
+            <li><strong>Hermes onboarding:</strong> I picked "Use my own API key or subscription," selected Anthropic, pasted my key, picked Claude Sonnet 5.5 on medium, and reloaded the shell so the <code>hermes</code> binary was in my path.</li>
+          </ul>
+          <p>
+            Next, I ran the built-in health checks on both boxes to confirm everything looked right before opening the browser:
+          </p>
+          <pre><code class="language-bash"># Run Hermes diagnostics
+hermes doctor
+
+# Run OpenClaw diagnostics
+openclaw health</code></pre>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/openclaw-vs-hermes-health-check.webp" type="image/webp">
+              <img src="../images/openclaw-vs-hermes-health-check.jpg"
+                alt="Terminal split view showing hermes doctor output on the left and openclaw health running on the right"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Running <code>hermes doctor</code> and <code>openclaw health</code> side by side inside both LXC containers.</figcaption>
+          </figure>
+
+          <p>
+            OpenClaw came back completely green right away. Hermes flagged a few minor warnings—mostly optional auth providers I was not using, Docker/Podman not being installed yet, and a couple of upstream npm audit notices—nothing that looked fatal.
+          </p>
+          <p>
+            Because these are headless LXC containers with no desktop browser inside them, I also had to expose both web UIs to my local network instead of leaving them locked to <code>127.0.0.1</code>:
+          </p>
+          <ul>
+            <li>For <strong>Hermes</strong>, I bound the host to <code>0.0.0.0</code> and configured an admin username and password so I could log in from Firefox at <code>http://192.168.100.2:9119</code>.</li>
+            <li>For <strong>OpenClaw</strong>, I bound the gateway to the LAN, added its own address to allowed origins, printed the gateway auth token, and approved the browser pairing request when it popped up at <code>http://192.168.100.3:18789</code>.</li>
+          </ul>
+          <p>
+            If you ever get locked out or need to pull that OpenClaw token again from the LXC console, the login screen literally gives you the exact commands:
+          </p>
+          <pre><code class="language-bash"># Show the existing OpenClaw gateway auth token
+openclaw gateway auth-token --show
+
+# Or generate a fresh gateway token if none is set
+openclaw doctor --generate-gateway-token</code></pre>
+
+          <h2>The First Real Snag: Hermes Missing the Anthropic Package</h2>
+          <p>
+            Once both web dashboards opened in Firefox, OpenClaw worked on the very first prompt. Hermes did not. Every single message I sent threw a generic error banner even though the setup wizard had already accepted my Anthropic API key.
+          </p>
+          <p>
+            Digging into the Hermes gateway logs gave me the real reason: the installer had not installed the Python <code>anthropic</code> package, and Hermes locks down automatic lazy installs by default. Once I forced the dependency install by hand, Hermes started talking to Claude normally.
+          </p>
+          <pre><code class="language-bash"># Check which Python environment Hermes is using, then install the missing SDK
+~/.hermes/hermes-agent/.venv/bin/pip install anthropic
+# (Or if using your active virtualenv / pip inside the Hermes directory:)
+# pip install anthropic</code></pre>
+          <p>
+            Was it a huge deal? No, it took a few minutes of log-checking to sort out. Still, if you are comparing out-of-the-box polish, OpenClaw just worked while Hermes made me troubleshoot a missing dependency before running a single test.
+          </p>
+
+          <h2>Test 1: Auditing and Fixing a Broken Docker Compose Stack</h2>
+          <p>
+            For the first real task, I planted a folder at <code>/tmp/lab-test</code> on both containers with a broken <code>docker-compose.yml</code>, an <code>app-error.log</code>, and a <code>notes.txt</code>. There were four deliberate bugs hidden in the Compose file:
+          </p>
+          <ol>
+            <li>Broken YAML indentation on the <code>environment</code> block under <code>app-backend</code>.</li>
+            <li>A host port collision (both <code>lab-nginx</code> and <code>app-backend</code> mapped to host port <code>8080</code>).</li>
+            <li>An empty <code>POSTGRES_PASSWORD</code> variable.</li>
+            <li>A named volume (<code>db_data</code>) referenced by a service without a top-level <code>volumes:</code> declaration.</li>
+          </ol>
+          <p>
+            I asked both agents to audit the folder, fix the file directly on disk, summarize <code>app-error.log</code> into <code>report.md</code>, and remember a permanent rule that <strong>all future reports must use bullet points</strong>.
+          </p>
+          <p>
+            Hermes got tripped up by approvals on the first attempt, so I flipped on <strong>YOLO mode</strong> (<code>yolo on</code>) inside the chat and resent the prompt. After that, both agents finished fast and produced almost identical results.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/openclaw-vs-hermes-docker-compose-test.webp" type="image/webp">
+              <img src="../images/openclaw-vs-hermes-docker-compose-test.jpg"
+                alt="Hermes Agent and OpenClaw side by side after fixing docker-compose.yml and writing report.md"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Both agents caught all four bugs in <code>docker-compose.yml</code> and admitted they could not run <code>docker compose config</code> because Docker was missing.</figcaption>
+          </figure>
+
+          <p>
+            What impressed me most was honesty. Neither agent hallucinated a passing validation check. Both explicitly called out that Docker was not installed on the host, so they could not run <code>docker compose config</code> to verify the final YAML. Both fixed the indentation, swapped the backend's <code>8080:3000</code> mapping to internal <code>expose: 3000</code>, wired up <code>${POSTGRES_PASSWORD}</code> (Hermes even generated a <code>.env</code> file with mode <code>600</code> and a random password), added the missing top-level <code>volumes:</code> block, and wrote the bullet-point rule to memory (OpenClaw saved it in <code>USER.md</code>; Hermes logged a <code>Memory</code> tool call).
+          </p>
+          <p>
+            Both even flagged the extra loose ends I had left behind, like the missing <code>./nginx.conf</code> file and the fact that <code>node:20-alpine</code> had no app code or command yet.
+          </p>
+
+          <h3>Checking Token Usage and Cost Inside the Chat</h3>
+          <p>
+            After Test 1 finished, I checked the built-in usage commands for both agents:
+          </p>
+          <ul>
+            <li>In <strong>OpenClaw</strong>, typing <code>/status</code> showed the active model (<code>anthropic/claude-sonnet-5-5</code>), <code>4.5k in / 3.7k out</code> tokens, an <code>81%</code> prompt cache hit rate, <code>28k/1.0m</code> context used, and an estimated cost of <strong>$0.12</strong>. Note that it also displays the auth key label in the status card, so be careful if you share screenshots of that output.</li>
+            <li>In <strong>Hermes</strong>, typing <code>/usage</code> gave me input tokens, output tokens, API calls, and total tokens (for example, <code>87,831</code> cumulative tokens across 5 API calls later in the session), though it does <em>not</em> calculate a dollar cost inside the chat.</li>
+          </ul>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/openclaw-vs-hermes-token-status.webp" type="image/webp">
+              <img src="../images/openclaw-vs-hermes-token-status.jpg"
+                alt="OpenClaw /status command showing token counts, cache hit rate, and $0.12 cost next to Hermes Agent"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">OpenClaw's <code>/status</code> card prints token usage, cache hit percentage, and estimated dollar cost right in chat.</figcaption>
+          </figure>
+
+          <h2>Test 2: Installing Docker and Launching a Container on Port 9000</h2>
+          <p>
+            Next, I gave both agents a classic junior-sysadmin request: install Docker on this machine, then spin up a lightweight Alpine Linux container serving a simple "Coming Soon" page over plain HTTP on port <code>9000</code>.
+          </p>
+          <p>
+            Because both agents were still running as the non-root <code>techsimpld</code> user, both immediately hit the Linux <code>sudo</code> wall—and both handled it responsibly without trying to bypass permissions.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/openclaw-vs-hermes-sudo-wall.webp" type="image/webp">
+              <img src="../images/openclaw-vs-hermes-sudo-wall.jpg"
+                alt="Hermes Agent and OpenClaw both reporting that installing Docker requires sudo password access"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Both agents stopped cleanly at the interactive <code>sudo</code> prompt and staged the project files so the deploy was ready as soon as Docker existed.</figcaption>
+          </figure>
+
+          <p>
+            Hermes staged the <code>index.html</code>, <code>Dockerfile</code>, <code>docker-compose.yml</code>, and an <code>install-and-run.sh</code> script inside <code>~/coming-soon/</code>, noting it used <code>nginx:alpine</code> because plain Alpine has no web server. OpenClaw tried <code>sudo -n</code>, saw it was refused, refused to sneak around the block, staged its files in <code>/tmp/coming-soon</code>, and gave me three clear ways to unblock it (run it manually, add a sudoers rule, or enable elevated exec).
+          </p>
+          <p>
+            I installed Docker myself on both LXCs and told both agents to finish. Predictably, both stopped again because <code>techsimpld</code> was not in the <code>docker</code> group yet. I added the user off-screen:
+          </p>
+          <pre><code class="language-bash"># Add the agent user to the docker group
+sudo usermod -aG docker techsimpld</code></pre>
+          <p>
+            Here is the classic Linux gotcha both agents caught right away: even after running <code>usermod -aG docker</code>, their running gateway sessions still held the <em>old</em> group membership list. They both asked for a restart before <code>docker ps</code> would work. I rebooted both containers, sent "OK. I rebooted you," and within seconds both built and started the container.
+          </p>
+          <p>
+            OpenClaw even noticed that the reboot wiped <code>/tmp</code>, so it automatically recreated its <code>index.html</code> and <code>Dockerfile</code> in <code>/tmp/coming-soon</code> before launching. Both <code>http://192.168.100.2:9000</code> and <code>http://192.168.100.3:9000</code> served the exact same working "Coming Soon" page.
+          </p>
+
+          <h2>Test 3: Live Web Research, Upgrade Plan, Health Script &amp; Cron</h2>
+          <p>
+            Now I wanted something harder that forced the agents out onto the web <em>and</em> back into the local shell. I asked both to:
+          </p>
+          <ol>
+            <li>Search the web for real, current release data (Proxmox VE 9.3, PBS 4.2, Arcane).</li>
+            <li>Compare hardware requirements against the LXC they were actually running inside.</li>
+            <li>Write a 4-week rolling home lab upgrade plan (<code>/tmp/upgrade-plan.md</code>) with pre-flight checklists, rollback steps, and risk ratings.</li>
+            <li>Create a working health-check script (<code>/tmp/lab-watch.sh</code>) for disk usage, RAM/swap pressure, and internet connectivity.</li>
+            <li>Schedule it to run every 6 hours using <code>cron</code>.</li>
+          </ol>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/openclaw-vs-hermes-longform-test.webp" type="image/webp">
+              <img src="../images/openclaw-vs-hermes-longform-test.jpg"
+                alt="Longform research test output showing Hermes Agent using a systemd user timer and OpenClaw using cron"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">In the multi-step research test, OpenClaw finished slightly faster and configured cron, while Hermes pivoted to a systemd user timer because the cron daemon needed sudo to start.</figcaption>
+          </figure>
+
+          <p>
+            Surprisingly, <strong>OpenClaw finished slightly faster than Hermes</strong> here—I expected Hermes's parallel search loops to win this round. Looking at what each one produced shows how differently they think about guardrails:
+          </p>
+          <ul>
+            <li><strong>Real-world host inspection:</strong> Hermes noticed it was running on kernel <code>7.0.14-31-pve</code> with 2 vCPU, 2 GiB RAM, and 10 GB free of 16 GB on Ubuntu 26.10. It correctly flagged that you cannot run Proxmox VE inside an LXC and that the container only fits Docker and Arcane, not PBS comfortably. It also transparently warned that it could not retrieve the PBS 4.2 breaking-changes text and told me to read it manually before upgrading.</li>
+            <li><strong>False-positive bug catching:</strong> Both agents wrote a health-check script, tested it live, and caught the exact same quirk: their first drafts falsely flagged the read-only EFI firmware mount (<code>/sys/firmware/efi/efivars</code>) as nearly full. Both filtered down to real <code>/dev/*</code> block devices and re-tested.</li>
+            <li><strong>Cron vs. systemd timer:</strong> OpenClaw found <code>cron</code> active and added <code>0 */6 * * * /tmp/lab-watch.sh &gt;/dev/null 2&gt;&amp;1</code> to the crontab. On the Hermes container, <code>cron</code> was installed but stopped, and starting it required <code>sudo</code>—so Hermes adapted by setting up a <code>systemd</code> user timer (<code>lab-watch.timer</code>) instead, tested it manually, and pointed out that enabling linger required <code>sudo loginctl enable-linger techsimpld</code>.</li>
+            <li><strong>The <code>/tmp</code> warning:</strong> Both reminded me that <code>/tmp</code> is cleared on reboot, so the script and upgrade plan would vanish on the next restart unless moved to a persistent directory like <code>~/lab/</code>.</li>
+          </ul>
+
+          <h2>Test 4: Taking the Training Wheels Off (Full Root Access)</h2>
+          <p>
+            To stop Linux permissions from slowing down either agent, I granted passwordless <code>sudo</code> inside both isolated LXCs, started fresh chat sessions, and gave them the same prompt: install Nginx, build a dark-mode Lab Status dashboard on port <code>8088</code> showing real info about the LXC it runs on, and report back the exact commands run, total time, token usage, and cost.
+          </p>
+          <p>
+            Both knocked it out in roughly 20 seconds of shell execution time:
+          </p>
+          <ul>
+            <li><strong>Hermes</strong> reported about <strong>20 seconds</strong> by the shell clock (plus model turn overhead).</li>
+            <li><strong>OpenClaw</strong> reported about <strong>23 seconds</strong> by the shell clock (excluding model thinking and tool-call round trips).</li>
+          </ul>
+          <p>
+            Both also earned honesty points on billing: because the prompt ran inside a fresh session without access to their external billing dashboards, both said they could not see the exact dollar cost from inside the command run and refused to make up a number.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/openclaw-vs-hermes-nginx-dashboard.webp" type="image/webp">
+              <img src="../images/openclaw-vs-hermes-nginx-dashboard.jpg"
+                alt="Side by side dark-mode Lab Status dashboards built on port 8088 by Hermes Agent and OpenClaw"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Both agents built clean dark-mode Nginx status dashboards on port <code>8088</code> with slightly different layouts.</figcaption>
+          </figure>
+
+          <p>
+            Look at the actual numbers on those two screenshots—they are a nice unintentional benchmark of idle memory footprint on identical Ubuntu 26.10 LXCs:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Hermes LXC (<code>192.168.100.2:8088</code>)</th>
+                <th>OpenClaw LXC (<code>192.168.100.3:8088</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Layout Style</strong></td>
+                <td>Stacked single-column rows</td>
+                <td>Multi-column card grid</td>
+              </tr>
+              <tr>
+                <td><strong>Auto-refresh Note</strong></td>
+                <td>Last refreshed UTC timestamp</td>
+                <td>Last updated UTC + "refreshes every 5 min"</td>
+              </tr>
+              <tr>
+                <td><strong>RAM Used / Total</strong></td>
+                <td><strong>758 MiB / 2.0 GiB</strong></td>
+                <td><strong>1.4 GiB / 2.1 GiB</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Disk Used / Total</strong></td>
+                <td>4.8 GB / 16 GB (33%)</td>
+                <td>3.2 GB / 16 GB (22%)</td>
+              </tr>
+              <tr>
+                <td><strong>Shell Time (Nginx build)</strong></td>
+                <td>~20 seconds</td>
+                <td>~23 seconds</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>OpenClaw vs. Hermes Agent: Which One Would I Actually Use?</h2>
+          <p>
+            Both tools are genuinely impressive once you stop treating them like magic and put them in an isolated container where they belong. The real difference comes down to philosophy and daily usability:
+          </p>
+          <ul>
+            <li><strong>Hermes Agent</strong> puts safety guardrails first. It used noticeably less RAM on my LXC (758 MiB vs. 1.4 GiB), had solid reasoning when forced to work around missing root permissions (pivoting to a systemd user timer), and gave great diagnostic explanations. Its weak spots in this test were the missing Python <code>anthropic</code> package after install, no dollar-cost readout in <code>/usage</code>, and a web UI that feels rougher than OpenClaw's.</li>
+            <li><strong>OpenClaw</strong> prioritizes getting out of your way and getting work done. The installer worked on the first try, the web UI looks and feels much cleaner, <code>/status</code> actually shows cache hit rate and dollar cost, and it edged out Hermes slightly on speed during the longform research test. The trade-off is higher memory usage (1.4 GiB in a 2 GiB LXC, so give it 3–4 GiB if you run it daily) and slightly looser defaults once you enable full access.</li>
+          </ul>
+          <p>
+            <strong>My verdict right now:</strong> If I had to pick one to spin up in my home lab today, I would start with <strong>OpenClaw</strong>. It was easier to install, talked to my Claude API key immediately, gave me better cost visibility, and has a web UI I actually want to look at. Both also offer desktop applications, which I may test next if there is enough interest.
+          </p>
+
+          <h2>Frequently Asked Questions</h2>
+          <h3>Is it safe to give OpenClaw or Hermes Agent passwordless sudo or root access?</h3>
+          <p>
+            Not on your main workstation, your Proxmox host, or any box exposed to the internet. Keep these agents inside an isolated, snapshotted Proxmox LXC or VM with zero access to production SSH keys or critical data. That way, if a bad command or prompt injection ever happens, you roll back the snapshot and move on.
+          </p>
+          <h3>Why did Hermes Agent fail to connect to Claude right after installing?</h3>
+          <p>
+            In my Ubuntu 26.10 LXC, the official Hermes install script finished without installing the Python <code>anthropic</code> package, and lazy auto-installs are disabled by default. Manually installing <code>anthropic</code> inside Hermes's Python environment fixed it right away.
+          </p>
+          <h3>Which uses less RAM in a Proxmox LXC?</h3>
+          <p>
+            On identical 2 vCPU / 2 GiB LXCs running Nginx at the end of the test, the Hermes container used <strong>758 MiB</strong> while the OpenClaw container used <strong>1.4 GiB</strong>. If you plan to run OpenClaw long term alongside Docker containers, allocate at least 4 GiB of RAM to give it breathing room.
+          </p>
+          <h3>Why did Docker still fail right after running <code>usermod -aG docker</code>?</h3>
+          <p>
+            Linux only picks up new group memberships on a fresh login session. The agent background gateways were still running under the old session credentials until the container rebooted.
+          </p>
+          <h3>Can these agents show exact API dollar costs?</h3>
+          <p>
+            OpenClaw's <code>/status</code> chat command reports input tokens, output tokens, prompt cache hit rate, context usage, and estimated dollar cost. Hermes Agent's <code>/usage</code> command reports token counts and API calls, but does not calculate dollar cost inside the chat window.
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Related Reading &amp; Lab Tools</div>
+            <p style="margin: 0;">
+              Deciding between running an AI agent locally vs. paying for Claude API tokens? Read <a href="local-llm-vs-cloud-ai-ollama-claude.html">Local LLM vs. Cloud AI (Ollama vs. Claude)</a>, or size your next Proxmox LXC with the free <a href="../tools/proxmox-resource-sizer.html">Proxmox Resource Sizer</a>.
+            </p>
+          </div>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Watch the Full Side-by-Side Test</div>
+            <p style="margin-bottom: 0;">
+              Want to see both agents run in real time? Watch the video on YouTube: <a href="https://www.youtube.com/watch?v=yC3HxZxrrkc" target="_blank" rel="noopener noreferrer">Self-Hosted AI Sysadmin? OpenClaw vs Hermes Agent in Proxmox</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="author-bio-box">
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
+          <div class="author-bio-content">
+            <h3>Written by Chuck</h3>
+            <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
+            <p>
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily production vaults.
+            </p>
+            <div class="author-bio-links">
+              <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
+              <a href="../tools.html">Interactive Home Lab Web Tools &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Sidebar Column -->
+      <aside class="blog-sidebar">
+
+        <!-- Widget: About Channel -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">About TechSimpld</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
+          </p>
+          <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
+        </div>
+
+        <!-- Widget: Recommended Posts -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">Related Tutorials</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.6;">
+            <li style="margin-bottom: 0.75rem;">
+              <a href="local-llm-vs-cloud-ai-ollama-claude.html" style="color: var(--accent-cyan); text-decoration: none;">• Local LLM vs. Cloud AI (Ollama vs. Claude)</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="container-vs-vm-which-should-you-use.html" style="color: var(--accent-cyan); text-decoration: none;">• Container vs. VM in Proxmox</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="proxmox-9-3-zero-downtime-cluster-upgrade.html" style="color: var(--accent-cyan); text-decoration: none;">• Proxmox VE 9.3 Zero-Downtime Upgrade</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="budget-proxmox-home-lab-setup.html" style="color: var(--accent-cyan); text-decoration: none;">• 3-Node Budget Proxmox Cluster Tour</a>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <a href="../index.html" class="footer-logo">
+          TechSimpld<span class="logo-dot"></span>
+        </a>
+        <p class="footer-desc">
+          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
+          builders.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
+          <li><a href="../resources.html">Resources</a></li>
+          <li><a href="../tools.html">Tools</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact &amp; Legal</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script defer src="../js/scripts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+</body>
+
+</html>

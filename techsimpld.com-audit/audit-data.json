@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "domain": "techsimpld.com",
+    "url": "https://techsimpld.com/",
+    "audit_date": "2026-12-09",
+    "pages_crawled": 45,
+    "html_pages": 45,
+    "sitemap_urls": 39,
+    "data_sources": ["local_corpus_html_xml", "live_http_head_check"],
+    "unavailable": ["GSC", "GA4", "CrUX", "PSI", "DataForSEO", "Playwright_Screenshots"]
+  },
+  "summary": {
+    "health_score": 72,
+    "business_type": "Publisher / Technical Tutorials & Free Client-Side Tools",
+    "top_findings": [
+      "177 <img> tags still reference multi-megabyte .png/.jpg files (up to 6.9 MB) even though matching .webp files already exist on disk",
+      "5 published blog posts in posts/ are missing from sitemap.xml",
+      "30 of 45 pages have <title> tags outside 30-60 characters (27 truncated >60 chars; 3 short <30 chars)",
+      "22 of 45 pages have <meta name=\"description\"> outside 120-160 characters",
+      "llms.txt is missing (404) and robots.txt lacks explicit AI search crawler directives",
+      "38 <img> tags lack explicit width and height attributes (CLS risk)"
+    ],
+    "quick_wins": [
+      "Switch 177 HTML <img> src attributes from .png/.jpg to the existing .webp files",
+      "Add the 5 missing posts/*.html URLs to sitemap.xml",
+      "Create /llms.txt summarizing site sections, top tutorials, and client-side tools",
+      "Add defer to js/scripts.js and explicit width/height to <img> tags"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 76,
+      "weight": 22,
+      "what_works": [
+        "HTTPS enforced and www.techsimpld.com redirects cleanly to https://techsimpld.com/",
+        "0 broken internal links and 0 broken local image references across 45 HTML pages",
+        "44 of 44 indexable pages have <link rel=\"canonical\"> and <meta name=\"robots\" content=\"index, follow\">"
+      ],
+      "findings": [
+        {
+          "title": "5 published blog posts missing from sitemap.xml",
+          "severity": "High",
+          "description": "sitemap.xml lists 39 URLs while 44 indexable HTML pages exist. Missing: posts/adguard-home-1-0-beta-setup-guide.html, posts/pihole-installation-guide.html, posts/pihole-smart-blocking-custom-lists.html, posts/pihole-youtube-ads-truth.html, posts/stop-using-chrome-manifest-v3-firefox.html.",
+          "recommendation": "Add all 5 post URLs with accurate <lastmod> dates to sitemap.xml.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Compare sitemap.xml <loc> count against indexable HTML files (44) and confirm 0 diff."
+        },
+        {
+          "title": "Missing HTTP security headers on GitHub Pages",
+          "severity": "Medium",
+          "description": "Live HEAD check on https://techsimpld.com/ returned empty Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, and Content-Security-Policy headers.",
+          "recommendation": "Proxy DNS through Cloudflare (or add Cloudflare Transform Rules) to inject HSTS, X-Content-Type-Options: nosniff, and X-Frame-Options: SAMEORIGIN.",
+          "effort": "Medium",
+          "surface": "Hosting/DNS",
+          "verify_check": "Re-run HEAD request on https://techsimpld.com/ and verify security headers are present."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 88,
+      "weight": 23,
+      "what_works": [
+        "28 of 30 blog posts meet or exceed the 1,500-word depth threshold with lab-tested steps",
+        "0 duplicate titles and 0 duplicate meta descriptions across all 45 pages",
+        "Strong E-E-A-T signals on about.html (20-year IT background, founder Chuck, Mastodon/YouTube/GitHub links)"
+      ],
+      "findings": [
+        {
+          "title": "2 blog posts slightly below 1,500-word depth threshold",
+          "severity": "Low",
+          "description": "posts/3-obsidian-settings-you-must-change.html (1,452 words) and posts/alexandrie-hub-self-hosted-notes.html (1,436 words) sit just under 1,500 words.",
+          "recommendation": "Expand each by ~100-200 words with a troubleshooting edge-case or verification checklist.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Word count >= 1,500 on both posts."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 68,
+      "weight": 20,
+      "what_works": [
+        "100% of pages have a single <h1>, lang=\"en\", viewport meta, and Open Graph + Twitter card tags",
+        "0 duplicate <title> or <meta name=\"description\"> values"
+      ],
+      "findings": [
+        {
+          "title": "30 of 45 pages have <title> tags outside 30-60 characters",
+          "severity": "High",
+          "description": "27 pages (including index.html at 70 chars and most posts at 66-97 chars) exceed 60 chars and risk SERP truncation. 3 utility pages (contact.html 23, privacy-policy.html 27, terms-of-service.html 29) are under 30 chars.",
+          "recommendation": "Tighten post and homepage <title> tags to 50-60 characters with primary keywords front-loaded.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "All indexable <title> tags measure 30-60 characters."
+        },
+        {
+          "title": "22 of 45 pages have meta descriptions outside 120-160 characters",
+          "severity": "Medium",
+          "description": "21 posts/pages exceed 160 chars (161-187 chars) and 404.html is 114 chars.",
+          "recommendation": "Trim long meta descriptions to 140-155 characters with a page-specific CTA.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "All indexable meta descriptions measure 120-160 characters."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 85,
+      "weight": 10,
+      "what_works": [
+        "0 JSON-LD syntax errors across all 45 pages",
+        "index.html includes WebSite + Organization; about.html includes AboutPage + Person; all 30 posts include Article; all 5 tools include WebApplication + BreadcrumbList"
+      ],
+      "findings": [
+        {
+          "title": "Blog posts lack BreadcrumbList JSON-LD",
+          "severity": "Low",
+          "description": "All 5 tool pages include BreadcrumbList schema, but the 30 posts/*.html pages only emit Article (and FAQPage on 10 posts).",
+          "recommendation": "Add BreadcrumbList JSON-LD (Home > Posts > Post Title) to posts/*.html.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Validate BreadcrumbList presence on all 30 posts."
+        },
+        {
+          "title": "Existing FAQPage schema on 11 pages (Info)",
+          "severity": "Info",
+          "description": "10 posts and studio.html include FAQPage JSON-LD. Google retired FAQ rich results for all sites on May 7, 2026; keep existing markup as-is without expecting SERP rich results.",
+          "recommendation": "No action required; do not add new FAQPage schema for Google SERP benefit.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Confirm no new FAQPage blocks are added for SERP rich results."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 45,
+      "weight": 10,
+      "what_works": [
+        "Preconnect and dns-prefetch hints configured for Google Fonts, Tag Manager, and AdSense",
+        "GTM and AdSense scripts use async"
+      ],
+      "findings": [
+        {
+          "title": "177 <img> tags serve multi-megabyte PNG/JPG instead of existing WebP",
+          "severity": "Critical",
+          "description": "177 <img> tags in HTML reference .png/.jpg files (e.g., 3.4 MB to 4.8 MB on index.html and posts.html) even though matching .webp files already exist on disk at 30-312 KB.",
+          "recommendation": "Update HTML <img> src (and Article JSON-LD image URLs) to reference the existing .webp files, and convert remaining >200 KB PNG/JPG assets to WebP.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "0 HTML <img> tags pointing to .png/.jpg when a .webp exists; hero/card images < 200 KB."
+        },
+        {
+          "title": "Render-blocking stylesheet and non-deferred js/scripts.js",
+          "severity": "Medium",
+          "description": "css/styles.css and Google Fonts load synchronously in <head>, and js/scripts.js lacks defer.",
+          "recommendation": "Add defer to js/scripts.js across all pages and consider font-display: swap / async font loading.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "All <script src=\"...js/scripts.js\"> tags include defer."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 62,
+      "weight": 10,
+      "what_works": [
+        "Semantic HTML structure with clear H1/H2 hierarchy and direct technical walkthroughs",
+        "robots.txt does not block crawlers"
+      ],
+      "findings": [
+        {
+          "title": "Missing /llms.txt (404 Not Found)",
+          "severity": "High",
+          "description": "https://techsimpld.com/llms.txt returns HTTP 404. AI agents and LLM crawlers have no curated markdown index of TechSimpld's guides, tools, and Studio.",
+          "recommendation": "Create /llms.txt at the repository root summarizing TechSimpld, key tutorial hubs (Proxmox, Docker, Obsidian), and the 5 client-side tools.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "https://techsimpld.com/llms.txt returns HTTP 200."
+        },
+        {
+          "title": "No explicit AI crawler directives in robots.txt",
+          "severity": "Low",
+          "description": "robots.txt only defines User-agent: * without explicit Allow rules for OAI-SearchBot, Claude-SearchBot, PerplexityBot, GPTBot, or Google-Extended.",
+          "recommendation": "Add explicit Allow rules (or deliberate policy) for major AI search/indexing bots in robots.txt.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "robots.txt explicitly documents AI crawler policy."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 42,
+      "weight": 5,
+      "what_works": [
+        "0 broken local image links across all 45 pages",
+        "All content images have alt text (only 1 empty dynamic lightbox <img> in studio.html)"
+      ],
+      "findings": [
+        {
+          "title": "70 image files exceed 200 KB (up to 6.9 MB)",
+          "severity": "High",
+          "description": "images/budget-proxmox-home-lab.png (6.9 MB), 3-more-obsidian-plugins-2026.png (6.3 MB), Pi-hole Smart Blocking & Custom Lists.png (6.2 MB), alexandrie-hub-review.jpg (6.2 MB), and Stop Network Ads Deploy Pi-hole.png (6.1 MB) bloat repo and page weight.",
+          "recommendation": "Use the .webp versions in HTML and compress or remove unreferenced multi-MB originals.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "No served image exceeds 200-300 KB."
+        },
+        {
+          "title": "38 <img> tags missing explicit width and height attributes",
+          "severity": "Medium",
+          "description": "38 <img> elements across the site omit width/height attributes, increasing Cumulative Layout Shift (CLS) risk.",
+          "recommendation": "Add explicit width and height attributes matching intrinsic dimensions to all <img> tags.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "0 content <img> tags missing width/height."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Google Search Console (GSC), GA4, CrUX, PageSpeed Insights API, and DataForSEO were not configured; CWV and keyword metrics are codebase/HTTP-observed only.",
+    "Playwright visual screenshots were not captured in this run."
+  ]
+}

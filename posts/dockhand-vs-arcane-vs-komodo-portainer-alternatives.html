@@ -27,9 +27,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side (With Compose Files) | TechSimpld</title>
+  <title>Dockhand vs. Arcane vs. Komodo Compared | TechSimpld</title>
   <meta name="description"
-    content="Compare Dockhand, Arcane, and Komodo side by side on a live 4-LXC Proxmox lab. Includes BSL 1.1 vs. BSD-3-Clause vs. GPL-3.0 licensing, Swarm support, and copy-paste Docker Compose files.">
+    content="Compare Dockhand, Arcane, and Komodo on a live 4-LXC Proxmox lab, covering licensing, Swarm support, and copy-paste Docker Compose files.">
   <link rel="canonical" href="https://techsimpld.com/posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
   <meta name="robots" content="index, follow">
 
@@ -38,16 +38,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
-  <meta property="og:title" content="Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side | TechSimpld">
+  <meta property="og:title" content="Dockhand vs. Arcane vs. Komodo Compared | TechSimpld">
   <meta property="og:description"
-    content="We tested Dockhand, Arcane, and Komodo against the same target Docker host. Full feature breakdown, licensing fine print, Docker Swarm status, and sanitized Compose stacks.">
+    content="Compare Dockhand, Arcane, and Komodo on a live 4-LXC Proxmox lab, covering licensing, Swarm support, and copy-paste Docker Compose files.">
   <meta property="og:image" content="https://techsimpld.com/images/dockhand-arcane-komodo-showdown.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side | TechSimpld">
+  <meta name="twitter:title" content="Dockhand vs. Arcane vs. Komodo Compared | TechSimpld">
   <meta name="twitter:description"
-    content="Dockhand vs. Arcane vs. Komodo tested on Proxmox LXC. Dashboard UIs, terminals, CVE scanning, delayed auto-updates, and generic Docker Compose stacks.">
+    content="Compare Dockhand, Arcane, and Komodo on a live 4-LXC Proxmox lab, covering licensing, Swarm support, and copy-paste Docker Compose files.">
   <meta name="twitter:image" content="https://techsimpld.com/images/dockhand-arcane-komodo-showdown.jpg">
 
   <!-- Structured Data: Article (JSON-LD) -->
@@ -57,12 +57,12 @@
     "@type": "Article",
     "headline": "Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side (With Compose Files)",
     "image": [
-      "https://techsimpld.com/images/dockhand-arcane-komodo-showdown.jpg",
-      "https://techsimpld.com/images/docker-ui-lab-architecture.jpg",
-      "https://techsimpld.com/images/dockhand-dashboard-ui-2026.jpg",
-      "https://techsimpld.com/images/arcane-dashboard-ui-2026.jpg",
-      "https://techsimpld.com/images/komodo-dashboard-ui-2026.jpg",
-      "https://techsimpld.com/images/docker-ui-2026-scorecard.jpg"
+      "https://techsimpld.com/images/dockhand-arcane-komodo-showdown.webp",
+      "https://techsimpld.com/images/docker-ui-lab-architecture.webp",
+      "https://techsimpld.com/images/dockhand-dashboard-ui-2026.webp",
+      "https://techsimpld.com/images/arcane-dashboard-ui-2026.webp",
+      "https://techsimpld.com/images/komodo-dashboard-ui-2026.webp",
+      "https://techsimpld.com/images/docker-ui-2026-scorecard.webp"
     ],
     "datePublished": "2026-11-28T08:00:00-05:00",
     "dateModified": "2026-11-28T08:00:00-05:00",
@@ -231,7 +231,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/dockhand-arcane-komodo-showdown.webp" type="image/webp">
-              <img src="../images/dockhand-arcane-komodo-showdown.jpg"
+              <img src="../images/dockhand-arcane-komodo-showdown.webp"
                 alt="Dockhand, Arcane, and Komodo logos compared side by side as Portainer alternatives"
                 width="1024" height="571" loading="eager" decoding="async">
             </picture>
@@ -253,7 +253,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/docker-ui-lab-architecture.webp" type="image/webp">
-              <img src="../images/docker-ui-lab-architecture.jpg"
+              <img src="../images/docker-ui-lab-architecture.webp"
                 alt="Proxmox 4-LXC isolated lab architecture showing komodo-ui, dockhand-ui, and arcane-ui connecting to a shared docker-lab target"
                 width="1024" height="571" loading="lazy" decoding="async">
             </picture>
@@ -301,7 +301,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/dockhand-dashboard-ui-2026.webp" type="image/webp">
-              <img src="../images/dockhand-dashboard-ui-2026.jpg"
+              <img src="../images/dockhand-dashboard-ui-2026.webp"
                 alt="Dockhand main dashboard displaying the testlab Hawser environment card with container counts, CPU, and memory usage"
                 width="1280" height="632" loading="lazy" decoding="async">
             </picture>
@@ -320,7 +320,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/arcane-dashboard-ui-2026.webp" type="image/webp">
-              <img src="../images/arcane-dashboard-ui-2026.jpg"
+              <img src="../images/arcane-dashboard-ui-2026.webp"
                 alt="Arcane dashboard displaying online agents, needs attention alerts, pending image updates, and recent activity"
                 width="1280" height="632" loading="lazy" decoding="async">
             </picture>
@@ -339,7 +339,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/komodo-dashboard-ui-2026.webp" type="image/webp">
-              <img src="../images/komodo-dashboard-ui-2026.jpg"
+              <img src="../images/komodo-dashboard-ui-2026.webp"
                 alt="Komodo v2.3.4 dashboard with Show Server Stats toggled on to display live CPU, memory, and disk bars"
                 width="1280" height="632" loading="lazy" decoding="async">
             </picture>
@@ -390,7 +390,7 @@
             <figure style="margin: 0; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem;">
               <picture>
                 <source srcset="../images/docker-swarm-comment-veepee78.webp" type="image/webp">
-                <img src="../images/docker-swarm-comment-veepee78.png"
+                <img src="../images/docker-swarm-comment-veepee78.webp"
                   alt="YouTube viewer comment from @veepee78 reading missing swarm support, deal breaker."
                   width="507" height="124" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 6px;">
               </picture>
@@ -399,7 +399,7 @@
             <figure style="margin: 0; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem;">
               <picture>
                 <source srcset="../images/docker-swarm-comment-mananka3240.webp" type="image/webp">
-                <img src="../images/docker-swarm-comment-mananka3240.png"
+                <img src="../images/docker-swarm-comment-mananka3240.webp"
                   alt="YouTube viewer comment from @mananka3240 asking For single node, jepp, very good. But for swarm?"
                   width="514" height="119" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 6px;">
               </picture>
@@ -419,7 +419,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/docker-ui-2026-scorecard.webp" type="image/webp">
-              <img src="../images/docker-ui-2026-scorecard.jpg"
+              <img src="../images/docker-ui-2026-scorecard.webp"
                 alt="2026 Docker UI Showdown Final Scorecard comparing Dockhand, Arcane, and Komodo v2 across license, database, setup time, remote agents, Swarm, and best use case"
                 width="1024" height="571" loading="lazy" decoding="async">
             </picture>
@@ -768,7 +768,7 @@ PERIPHERY_INCLUDE_DISK_MOUNTS=/etc/hostname</code></pre>
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>

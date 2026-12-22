@@ -50,10 +50,10 @@
     "@type": "Article",
     "headline": "Pi-hole Smart Blocking & Custom Lists",
     "image": [
-      "https://techsimpld.com/images/Pi-hole%20Smart%20Blocking%20%26%20Custom%20Lists.png",
-      "https://techsimpld.com/images/pihole-lists-step-1.png",
-      "https://techsimpld.com/images/pihole-lists-step-2.png",
-      "https://techsimpld.com/images/pihole-lists-step-3.png"
+      "https://techsimpld.com/images/Pi-hole%20Smart%20Blocking%20%26%20Custom%20Lists.webp",
+      "https://techsimpld.com/images/pihole-lists-step-1.webp",
+      "https://techsimpld.com/images/pihole-lists-step-2.webp",
+      "https://techsimpld.com/images/pihole-lists-step-3.webp"
     ],
     "datePublished": "2026-06-22T08:00:00+08:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -182,7 +182,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/Pi-hole%20Smart%20Blocking%20%26%20Custom%20Lists.webp" type="image/webp">
-              <img src="../images/Pi-hole%20Smart%20Blocking%20%26%20Custom%20Lists.png" alt="Pi-hole Custom Gravity Adlists, Regex Filters, and Unbound Recursive DNS" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/Pi-hole%20Smart%20Blocking%20%26%20Custom%20Lists.webp" alt="Pi-hole Custom Gravity Adlists, Regex Filters, and Unbound Recursive DNS" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Hardening Pi-hole DNS filtering with curated Firebog gravity blocklists and regex telemetry rules.</figcaption>
           </figure>
@@ -240,7 +240,7 @@ flowchart TD
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/pihole-lists-step-1.webp" type="image/webp">
-              <img src="../images/pihole-lists-step-1.png" alt="Pi-hole Group Management interface creating a new custom filtering group" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/pihole-lists-step-1.webp" alt="Pi-hole Group Management interface creating a new custom filtering group" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Creating logical device groups inside Pi-hole Group Management to separate strict lab filtering from family mobile devices.</figcaption>
           </figure>
@@ -263,7 +263,7 @@ flowchart TD
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/pihole-lists-step-2.webp" type="image/webp">
-              <img src="../images/pihole-lists-step-2.png" alt="Pi-hole Domain Management view assigning exact and regex domain rules to specific client groups" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/pihole-lists-step-2.webp" alt="Pi-hole Domain Management view assigning exact and regex domain rules to specific client groups" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Configuring exact and regular expression domain exceptions and mapping them directly to segmented client groups.</figcaption>
           </figure>
@@ -276,14 +276,14 @@ flowchart TD
             <strong>The Golden Rule of Blocklists:</strong> Only ever use thoroughly tested, actively maintained lists. If you go to Reddit or random GitHub repositories and grab massive lists containing 5 million domains just to see your "domains blocked" number go up, you <em>will</em> completely break the legitimate internet. You will break banking logins, streaming service authentications, and essential CDNs. I have learned this the hard way. I now rely exclusively on two incredibly trustworthy sources:
           </p>
           <ul>
-            <li><strong>Firebog (The "Ticked" Lists):</strong> The website <a href="https://firebog.net" target="_blank">Firebog.net</a> is legendary in the Pi-hole community. It curates dozens of different adlists, categorized by type (Tracking, Advertising, Malicious, etc.). The secret is to <em>only</em> use the lists that are highlighted in a green box with a checkmark (the "ticked" lists). These specific lists are heavily vetted and are virtually guaranteed not to interfere with normal, day-to-day internet browsing.</li>
+            <li><strong>Firebog (The "Ticked" Lists):</strong> The website <a href="https://firebog.net" target="_blank" rel="noopener noreferrer">Firebog.net</a> is legendary in the Pi-hole community. It curates dozens of different adlists, categorized by type (Tracking, Advertising, Malicious, etc.). The secret is to <em>only</em> use the lists that are highlighted in a green box with a checkmark (the "ticked" lists). These specific lists are heavily vetted and are virtually guaranteed not to interfere with normal, day-to-day internet browsing.</li>
             <li><strong>HaGezi's DNS Blocklists:</strong> Available publicly on GitHub, HaGezi maintains some of the best blocklists in the world right now. His "Multi Normal" list is widely considered the current gold standard for perfectly balancing highly aggressive tracker blocking with incredibly low false-positive rates. If you only add one extra list to your Pi-hole, make it HaGezi's Multi Normal.</li>
           </ul>
 
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/pihole-lists-step-3.webp" type="image/webp">
-              <img src="../images/pihole-lists-step-3.png" alt="The Firebog curated DNS blocklist collection highlighting verified green-ticked adlists" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/pihole-lists-step-3.webp" alt="The Firebog curated DNS blocklist collection highlighting verified green-ticked adlists" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Selecting verified, low-false-positive community blocklists from The Firebog's green-ticked Suspicious and Advertising categories.</figcaption>
           </figure>
@@ -443,7 +443,7 @@ pihole -t</code></pre>
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
     mermaid.initialize({

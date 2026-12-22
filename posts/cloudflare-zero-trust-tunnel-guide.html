@@ -27,7 +27,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Setting Up Your First Cloudflare Zero Trust Tunnel: Safe Remote Home Lab Access | TechSimpld</title>
+  <title>Cloudflare Zero Trust Tunnel Setup Guide | TechSimpld</title>
   <meta name="description"
     content="Learn how to securely access your home lab from anywhere without opening router ports. Complete beginner guide to Cloudflare Zero Trust Tunnels (cloudflared).">
   <link rel="canonical" href="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">
@@ -38,14 +38,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html">
-  <meta property="og:title" content="Setting Up Your First Cloudflare Zero Trust Tunnel | TechSimpld">
+  <meta property="og:title" content="Cloudflare Zero Trust Tunnel Setup Guide | TechSimpld">
   <meta property="og:description"
     content="Learn how to securely access your home lab from anywhere without opening router ports. Complete beginner guide to Cloudflare Zero Trust Tunnels (cloudflared).">
   <meta property="og:image" content="https://techsimpld.com/images/cloudflare-zero-trust-tunnel.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Setting Up Your First Cloudflare Zero Trust Tunnel | TechSimpld">
+  <meta name="twitter:title" content="Cloudflare Zero Trust Tunnel Setup Guide | TechSimpld">
   <meta name="twitter:description"
     content="Learn how to securely access your home lab from anywhere without opening router ports. Complete beginner guide to Cloudflare Zero Trust Tunnels (cloudflared).">
   <meta name="twitter:image" content="https://techsimpld.com/images/cloudflare-zero-trust-tunnel.png">
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "Setting Up Your First Cloudflare Zero Trust Tunnel",
     "image": [
-      "https://techsimpld.com/images/cloudflare-zero-trust-tunnel.png",
-      "https://techsimpld.com/images/cloudflare-tunnel-step-1.png",
-      "https://techsimpld.com/images/cloudflare-tunnel-step-2.png",
-      "https://techsimpld.com/images/cloudflare-tunnel-step-3.png"
+      "https://techsimpld.com/images/cloudflare-zero-trust-tunnel.webp",
+      "https://techsimpld.com/images/cloudflare-tunnel-step-1.webp",
+      "https://techsimpld.com/images/cloudflare-tunnel-step-2.webp",
+      "https://techsimpld.com/images/cloudflare-tunnel-step-3.webp"
     ],
     "datePublished": "2026-08-03T08:00:00+08:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -223,7 +223,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/cloudflare-zero-trust-tunnel.webp" type="image/webp">
-              <img src="../images/cloudflare-zero-trust-tunnel.png" alt="Cloudflare Zero Trust Tunnel Architecture for Remote Home Lab Access" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/cloudflare-zero-trust-tunnel.webp" alt="Cloudflare Zero Trust Tunnel Architecture for Remote Home Lab Access" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Routing external HTTPS traffic securely into a local Proxmox home lab via outbound Cloudflare Zero Trust tunnels.</figcaption>
           </figure>
@@ -294,7 +294,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/cloudflare-tunnel-step-1.webp" type="image/webp">
-              <img src="../images/cloudflare-tunnel-step-1.png" alt="Architecture diagram showing outbound encrypted tunnel connection from home server container to Cloudflare edge" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/cloudflare-tunnel-step-1.webp" alt="Architecture diagram showing outbound encrypted tunnel connection from home server container to Cloudflare edge" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Visualizing the outbound encrypted pipe between the local container host and Cloudflare's edge network with zero open router ports.</figcaption>
           </figure>
@@ -350,7 +350,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/cloudflare-tunnel-step-2.webp" type="image/webp">
-              <img src="../images/cloudflare-tunnel-step-2.png" alt="Cloudflare Zero Trust dashboard Install and run a connector page showing Debian 64-bit cloudflared installation commands" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/cloudflare-tunnel-step-2.webp" alt="Cloudflare Zero Trust dashboard Install and run a connector page showing Debian 64-bit cloudflared installation commands" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Copying the connector installation command and unique tunnel token from the Cloudflare Zero Trust console.</figcaption>
           </figure>
@@ -372,7 +372,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/cloudflare-tunnel-step-3.webp" type="image/webp">
-              <img src="../images/cloudflare-tunnel-step-3.png" alt="Cloudflare Zero Trust Published application routes view mapping test.techsimpld.com to internal LAN address http://192.168.1.25" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/cloudflare-tunnel-step-3.webp" alt="Cloudflare Zero Trust Published application routes view mapping test.techsimpld.com to internal LAN address http://192.168.1.25" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Mapping a public subdomain route in Cloudflare Zero Trust directly to a private internal LAN IP address (http://192.168.1.25).</figcaption>
           </figure>
@@ -544,7 +544,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>

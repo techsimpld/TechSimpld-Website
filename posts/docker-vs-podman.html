@@ -27,7 +27,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Docker vs. Podman: Which is Better for Your Home Lab? | TechSimpld</title>
+  <title>Docker vs. Podman for Your Home Lab | TechSimpld</title>
   <meta name="description"
     content="Compare Docker and Podman for your home lab setup. Learn the key differences in security, rootless containers, daemon dependency, and ease of use.">
   <link rel="canonical" href="https://techsimpld.com/posts/docker-vs-podman.html">
@@ -38,14 +38,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/docker-vs-podman.html">
-  <meta property="og:title" content="Docker vs. Podman: Which is Better for Your Home Lab? | TechSimpld">
+  <meta property="og:title" content="Docker vs. Podman for Your Home Lab | TechSimpld">
   <meta property="og:description"
     content="Compare Docker and Podman for your home lab setup. Learn the key differences in security, rootless containers, daemon dependency, and ease of use.">
   <meta property="og:image" content="https://techsimpld.com/images/docker-vs-podman.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Docker vs. Podman: Which is Better for Your Home Lab? | TechSimpld">
+  <meta name="twitter:title" content="Docker vs. Podman for Your Home Lab | TechSimpld">
   <meta name="twitter:description"
     content="Compare Docker and Podman for your home lab setup. Learn the key differences in security, rootless containers, daemon dependency, and ease of use.">
   <meta name="twitter:image" content="https://techsimpld.com/images/docker-vs-podman.png">
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "Docker vs. Podman: Which is Better for Your Home Lab?",
     "image": [
-      "https://techsimpld.com/images/docker-vs-podman.png",
-      "https://techsimpld.com/images/docker-vs-podman-step-1.png",
-      "https://techsimpld.com/images/docker-vs-podman-step-2.png",
-      "https://techsimpld.com/images/docker-vs-podman-step-3.png"
+      "https://techsimpld.com/images/docker-vs-podman.webp",
+      "https://techsimpld.com/images/docker-vs-podman-step-1.webp",
+      "https://techsimpld.com/images/docker-vs-podman-step-2.webp",
+      "https://techsimpld.com/images/docker-vs-podman-step-3.webp"
     ],
     "datePublished": "2026-06-25T08:00:00+08:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -189,7 +189,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/docker-vs-podman.webp" type="image/webp">
-              <img src="../images/docker-vs-podman.png" alt="Docker Daemon vs Podman Rootless Container Architecture Comparison" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/docker-vs-podman.webp" alt="Docker Daemon vs Podman Rootless Container Architecture Comparison" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Comparing Docker's root daemon architecture against Podman's daemonless, rootless container execution model.</figcaption>
           </figure>
@@ -220,7 +220,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/docker-vs-podman-step-1.webp" type="image/webp">
-              <img src="../images/docker-vs-podman-step-1.png" alt="Side-by-side comparison chart of Podman daemonless architecture and Docker daemon-based execution" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/docker-vs-podman-step-1.webp" alt="Side-by-side comparison chart of Podman daemonless architecture and Docker daemon-based execution" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Comparing Podman's daemonless child-process model and native rootless isolation against Docker's centralized background daemon.</figcaption>
           </figure>
@@ -239,7 +239,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/docker-vs-podman-step-2.webp" type="image/webp">
-              <img src="../images/docker-vs-podman-step-2.png" alt="Terminal output comparing Docker root daemon processes against Podman rootless UID namespace mapping" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/docker-vs-podman-step-2.webp" alt="Terminal output comparing Docker root daemon processes against Podman rootless UID namespace mapping" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Inspecting process ownership on the host: Docker's root-owned dockerd socket versus Podman's rootless user namespace mapping to UID 1000.</figcaption>
           </figure>
@@ -283,7 +283,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/docker-vs-podman-step-3.webp" type="image/webp">
-              <img src="../images/docker-vs-podman-step-3.png" alt="Linux terminal commands for Podman CLI aliasing, unprivileged port sysctl tuning, and systemd service generation" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/docker-vs-podman-step-3.webp" alt="Linux terminal commands for Podman CLI aliasing, unprivileged port sysctl tuning, and systemd service generation" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Essential migration commands: aliasing the Podman CLI, lowering unprivileged port boundaries via sysctl, and generating user-level systemd units.</figcaption>
           </figure>
@@ -398,7 +398,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>

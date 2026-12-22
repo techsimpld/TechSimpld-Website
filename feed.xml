@@ -5,8 +5,22 @@
     <link>https://techsimpld.com/</link>
     <description>Step-by-step, zero-fluff tutorials for Proxmox VE, Docker, self-hosting, network security, and Obsidian.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 11:30:00 -0500</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 10:00:00 -0500</lastBuildDate>
     <atom:link href="https://techsimpld.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Turn an Old iPad Into a Skylight Calendar Alternative for $3</title>
+      <link>https://techsimpld.com/posts/diy-skylight-calendar-old-ipad.html</link>
+      <guid isPermaLink="true">https://techsimpld.com/posts/diy-skylight-calendar-old-ipad.html</guid>
+      <pubDate>Mon, 14 Dec 2026 10:00:00 -0500</pubDate>
+      <description>Skip the $300+ Skylight Calendar and $80/year subscription. Build a custom family calendar, chore chart, recipe box, and shopping list for an old iPad using VS Code, Live Server, and Claude Opus 5.5 for ~$3.</description>
+    </item>
+    <item>
+      <title>OpenClaw vs. Hermes Agent in Proxmox LXC: Self-Hosted AI Sysadmin Test</title>
+      <link>https://techsimpld.com/posts/openclaw-vs-hermes-agent-proxmox.html</link>
+      <guid isPermaLink="true">https://techsimpld.com/posts/openclaw-vs-hermes-agent-proxmox.html</guid>
+      <pubDate>Thu, 10 Dec 2026 10:00:00 -0500</pubDate>
+      <description>Head-to-head test of OpenClaw and Hermes Agent inside two disposable Proxmox LXC containers using Claude Sonnet 5.5, covering setup, Docker debugging, sudo guardrails, web research, and Nginx deployment.</description>
+    </item>
     <item>
       <title>Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide</title>
       <link>https://techsimpld.com/posts/proxmox-9-3-zero-downtime-cluster-upgrade.html</link>

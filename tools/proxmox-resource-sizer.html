@@ -25,7 +25,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proxmox LXC &amp; VM Resource Sizing Planner | TechSimpld</title>
   <meta name="description"
-    content="Plan Proxmox VE vCPU overcommit ratios, RAM headroom for ZFS ARC, and disk allocations across LXC containers and QEMU VMs. Includes an unprivileged pct create CLI command generator.">
+    content="Plan Proxmox VE vCPU overcommit ratios, ZFS ARC RAM headroom, and disk allocations for LXCs and VMs, plus generate pct create CLI commands.">
   <link rel="canonical" href="https://techsimpld.com/tools/proxmox-resource-sizer.html">
   <meta name="robots" content="index, follow">
 
@@ -36,14 +36,14 @@
   <meta property="og:url" content="https://techsimpld.com/tools/proxmox-resource-sizer.html">
   <meta property="og:title" content="Proxmox LXC &amp; VM Resource Sizing Planner | TechSimpld">
   <meta property="og:description"
-    content="Calculate safe Proxmox VE RAM, vCPU, and disk commitments and generate ready-to-run pct create commands.">
+    content="Plan Proxmox VE vCPU overcommit ratios, ZFS ARC RAM headroom, and disk allocations for LXCs and VMs, plus generate pct create CLI commands.">
   <meta property="og:image" content="https://techsimpld.com/images/proxmox01-host-specs.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Proxmox LXC &amp; VM Resource Sizer | TechSimpld">
   <meta name="twitter:description"
-    content="Plan Proxmox VE host capacity, ZFS memory headroom, and generate pct create CLI commands in your browser.">
+    content="Plan Proxmox VE vCPU overcommit ratios, ZFS ARC RAM headroom, and disk allocations for LXCs and VMs, plus generate pct create CLI commands.">
   <meta name="twitter:image" content="https://techsimpld.com/images/proxmox01-host-specs.png">
 
   <!-- Structured Data: WebApplication -->
@@ -265,7 +265,7 @@
           <!-- Add Custom Workload Form -->
           <div class="add-custom-workload-box">
             <span style="font-size: 0.85rem; font-weight: 600; color: var(--tools-yellow);">+ Add Custom Workload:</span>
-            <input type="text" id="customWorkloadName" placeholder="Workload Name (e.g. Postgres DB)" style="flex-grow: 1; min-width: 140px;">
+            <input type="text" id="customWorkloadName" placeholder="Workload Name (e.g. Postgres DB)" style="flex-grow: 1; min-width: 140px;" aria-label="Custom workload name">
             <select id="customWorkloadType" style="width: 90px;" aria-label="Workload Type">
               <option value="lxc">LXC</option>
               <option value="vm">VM</option>
@@ -401,7 +401,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="../js/tools.js"></script>
 </body>
 

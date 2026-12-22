@@ -28,7 +28,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechSimpld | Home Lab Tutorials, Self-Hosted Tools &amp; TechSimpld Studio</title>
+  <title>TechSimpld | Home Lab Guides, Tools &amp; Studio</title>
   <meta name="description"
     content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
   <link rel="canonical" href="https://techsimpld.com/">
@@ -41,14 +41,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/">
-  <meta property="og:title" content="TechSimpld | Home Lab Tutorials, Self-Hosted Tools &amp; TechSimpld Studio">
+  <meta property="og:title" content="TechSimpld | Home Lab Guides, Tools &amp; Studio">
   <meta property="og:description"
     content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
   <meta property="og:image" content="https://techsimpld.com/images/studio-analytics-ctr.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TechSimpld | Home Lab Tutorials, Self-Hosted Tools &amp; TechSimpld Studio">
+  <meta name="twitter:title" content="TechSimpld | Home Lab Guides, Tools &amp; Studio">
   <meta name="twitter:description"
     content="Step-by-step, lab-tested guides for Proxmox, Docker, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.">
   <meta name="twitter:image" content="https://techsimpld.com/images/studio-analytics-ctr.jpg">
@@ -145,7 +145,7 @@
         Practical, reproducible guides for Proxmox VE, Docker, and Obsidian—tested on bare-metal hardware by Chuck before publication.
       </p>
       <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
-        <a href="posts.html" class="btn btn-primary btn-lg">Browse All 25 Guides</a>
+        <a href="posts.html" class="btn btn-primary btn-lg">Browse All 27 Guides</a>
         <a href="tools.html" class="btn btn-outline btn-lg">Open Free Web Tools</a>
       </div>
 
@@ -167,7 +167,7 @@
           <p class="section-subtitle">Recent walkthroughs with exact commands, Compose files, and real cluster screenshots</p>
         </div>
         <a href="posts.html" class="section-link">
-          View All 25 Guides
+          View All 27 Guides
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
@@ -175,13 +175,65 @@
       </div>
 
       <div class="tutorials-grid">
-        <!-- Card 1: Proxmox VE 9.3 -->
+        <!-- Card 1: DIY Skylight Calendar -->
+        <article class="card">
+          <div class="card-image-wrapper">
+            <a href="posts/diy-skylight-calendar-old-ipad.html">
+              <picture>
+                <source srcset="images/diy-skylight-calendar-ipad.webp" type="image/webp">
+                <img class="card-image" src="images/diy-skylight-calendar-ipad.jpg" alt="Turn an Old iPad Into a Skylight Calendar Alternative for $3" loading="eager" decoding="async" width="1280" height="720">
+              </picture>
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-category" style="color: var(--accent-cyan);">Self-Hosting &amp; DIY</span>
+              <span>&bull;</span>
+              <span class="card-date">Dec 14, 2026</span>
+            </div>
+            <h3 class="card-title"><a href="posts/diy-skylight-calendar-old-ipad.html">Turn an Old iPad Into a Skylight Calendar for $3</a></h3>
+            <p class="card-excerpt">
+              Skip the $300+ hardware and $80/year subscription. Build a custom family calendar, chore chart, recipe box, and shopping list in 3 plain web files with Claude Opus 5.5.
+            </p>
+            <div class="card-footer">
+              <a href="posts/diy-skylight-calendar-old-ipad.html" class="card-readmore">Read Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: OpenClaw vs Hermes Agent -->
+        <article class="card">
+          <div class="card-image-wrapper">
+            <a href="posts/openclaw-vs-hermes-agent-proxmox.html">
+              <picture>
+                <source srcset="images/openclaw-vs-hermes-proxmox.webp" type="image/webp">
+                <img class="card-image" src="images/openclaw-vs-hermes-proxmox.jpg" alt="OpenClaw vs Hermes Agent in Proxmox LXC" loading="lazy" decoding="async" width="1280" height="720">
+              </picture>
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-category" style="color: var(--accent-cyan);">Proxmox &amp; AI Agents</span>
+              <span>&bull;</span>
+              <span class="card-date">Dec 10, 2026</span>
+            </div>
+            <h3 class="card-title"><a href="posts/openclaw-vs-hermes-agent-proxmox.html">OpenClaw vs. Hermes Agent in Proxmox LXC</a></h3>
+            <p class="card-excerpt">
+              Two disposable LXCs, one Claude Sonnet 5.5 API key, four real sysadmin tests—including Docker Compose debugging, sudo guardrails, cron, and full root Nginx builds.
+            </p>
+            <div class="card-footer">
+              <a href="posts/openclaw-vs-hermes-agent-proxmox.html" class="card-readmore">Read Guide &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Proxmox VE 9.3 -->
         <article class="card">
           <div class="card-image-wrapper">
             <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
               <picture>
                 <source srcset="images/proxmox-9-3-zero-downtime-upgrade.webp" type="image/webp">
-                <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.jpg" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Preview" loading="eager" decoding="async">
+                <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.webp" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Preview" loading="lazy" decoding="async" width="1280" height="720">
               </picture>
             </a>
           </div>
@@ -201,13 +253,13 @@
           </div>
         </article>
 
-        <!-- Card 2: Dockhand vs Arcane vs Komodo -->
+        <!-- Card 4: Dockhand vs Arcane vs Komodo -->
         <article class="card">
           <div class="card-image-wrapper">
             <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
               <picture>
                 <source srcset="images/dockhand-arcane-komodo-showdown.webp" type="image/webp">
-                <img class="card-image" src="images/dockhand-arcane-komodo-showdown.jpg" alt="Dockhand vs Arcane vs Komodo Portainer Alternatives Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/dockhand-arcane-komodo-showdown.webp" alt="Dockhand vs Arcane vs Komodo Portainer Alternatives Preview" loading="lazy" decoding="async" width="1024" height="571">
               </picture>
             </a>
           </div>
@@ -226,43 +278,6 @@
             </div>
           </div>
         </article>
-
-        <!-- Card 3: Obsidian Flashcards True Recall -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/obsidian-flashcards-true-recall-fsrs.html">
-              <picture>
-                <source srcset="images/Obsidian%20Flashcards%20Made%20Simple.webp" type="image/webp">
-                <img class="card-image" src="images/Obsidian%20Flashcards%20Made%20Simple.png" alt="Obsidian Flashcards True Recall FSRS Preview" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
-          <div class="card-content">
-            <div class="card-meta">
-              <span class="card-category" style="color: var(--accent-purple-text);">Obsidian &amp; PKM</span>
-              <span>&bull;</span>
-              <span class="card-date">Nov 2, 2026</span>
-            </div>
-            <h3 class="card-title"><a href="posts/obsidian-flashcards-true-recall-fsrs.html">Obsidian Flashcards Made Simple: True Recall &amp; FSRS</a></h3>
-            <p class="card-excerpt">
-              Turn your notes into flashcards with zero Markdown clutter. Master the modern FSRS algorithm vs. SM-2, auto-generate cards with local AI, and track study streaks.
-            </p>
-            <div class="card-footer">
-              <a href="posts/obsidian-flashcards-true-recall-fsrs.html" class="card-readmore">Read Guide &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 4: Gotify Alerts -->
-        <article class="card">
-          <div class="card-image-wrapper">
-            <a href="posts/gotify-self-hosted-push-notifications.html">
-              <picture>
-                <source srcset="images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.webp" type="image/webp">
-                <img class="card-image" src="images/Stop%20Relying%20on%20Paid%20Alerts%20Deploy%20Gotify%20for%20Instant%20Phone%20Notifications.jpg" alt="Gotify Push Notifications" loading="lazy" decoding="async">
-              </picture>
-            </a>
-          </div>
           <div class="card-content">
             <div class="card-meta">
               <span class="card-category" style="color: var(--accent-cyan);">Self-Hosted Alerts</span>
@@ -529,7 +544,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/scripts.js"></script>
+  <script defer src="js/scripts.js"></script>
 </body>
 
 </html>

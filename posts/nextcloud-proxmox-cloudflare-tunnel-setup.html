@@ -27,9 +27,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nextcloud Proxmox Setup: The Best Free Google Drive Replacement | TechSimpld</title>
+  <title>Nextcloud on Proxmox + Cloudflare Tunnel | TechSimpld</title>
   <meta name="description"
-    content="Replace Google Drive with Nextcloud All-in-One on a Proxmox Ubuntu LXC. Route traffic securely through Cloudflare Tunnels with zero port forwarding and full data ownership.">
+    content="Replace Google Drive with Nextcloud All-in-One on a Proxmox Ubuntu LXC, routed securely via Cloudflare Tunnels with zero port forwarding.">
   <link rel="canonical" href="https://techsimpld.com/posts/nextcloud-proxmox-cloudflare-tunnel-setup.html">
   <meta name="robots" content="index, follow">
 
@@ -38,16 +38,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/nextcloud-proxmox-cloudflare-tunnel-setup.html">
-  <meta property="og:title" content="Nextcloud Proxmox Setup: The Best Free Google Drive Replacement | TechSimpld">
+  <meta property="og:title" content="Nextcloud on Proxmox + Cloudflare Tunnel | TechSimpld">
   <meta property="og:description"
-    content="Replace Google Drive with Nextcloud All-in-One on a Proxmox Ubuntu LXC. Route traffic securely through Cloudflare Tunnels with zero port forwarding and full data ownership.">
+    content="Replace Google Drive with Nextcloud All-in-One on a Proxmox Ubuntu LXC, routed securely via Cloudflare Tunnels with zero port forwarding.">
   <meta property="og:image" content="https://techsimpld.com/images/Nextcloud%20Proxmox%20Setup%20The%20Best%20Free%20Google%20Drive%20Replacement.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nextcloud Proxmox Setup: The Best Free Google Drive Replacement | TechSimpld">
+  <meta name="twitter:title" content="Nextcloud on Proxmox + Cloudflare Tunnel | TechSimpld">
   <meta name="twitter:description"
-    content="Replace Google Drive with Nextcloud All-in-One on a Proxmox Ubuntu LXC. Route traffic securely through Cloudflare Tunnels with zero port forwarding and full data ownership.">
+    content="Replace Google Drive with Nextcloud All-in-One on a Proxmox Ubuntu LXC, routed securely via Cloudflare Tunnels with zero port forwarding.">
   <meta name="twitter:image" content="https://techsimpld.com/images/Nextcloud%20Proxmox%20Setup%20The%20Best%20Free%20Google%20Drive%20Replacement.jpg">
 
   <!-- Structured Data (JSON-LD) -->
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "Nextcloud Proxmox Setup: The Best Free Google Drive Replacement",
     "image": [
-      "https://techsimpld.com/images/Nextcloud%20Proxmox%20Setup%20The%20Best%20Free%20Google%20Drive%20Replacement.jpg",
-      "https://techsimpld.com/images/nextcloud-aio-step-1.png",
-      "https://techsimpld.com/images/nextcloud-aio-step-2.png",
-      "https://techsimpld.com/images/nextcloud-aio-step-3.png"
+      "https://techsimpld.com/images/Nextcloud%20Proxmox%20Setup%20The%20Best%20Free%20Google%20Drive%20Replacement.webp",
+      "https://techsimpld.com/images/nextcloud-aio-step-1.webp",
+      "https://techsimpld.com/images/nextcloud-aio-step-2.webp",
+      "https://techsimpld.com/images/nextcloud-aio-step-3.webp"
     ],
     "datePublished": "2026-09-15T08:00:00-04:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -188,7 +188,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/Nextcloud%20Proxmox%20Setup%20The%20Best%20Free%20Google%20Drive%20Replacement.webp" type="image/webp">
-              <img src="../images/Nextcloud%20Proxmox%20Setup%20The%20Best%20Free%20Google%20Drive%20Replacement.jpg" alt="Self-Hosted Nextcloud Deployment on Proxmox VE with Cloudflare Zero Trust Tunnel" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/Nextcloud%20Proxmox%20Setup%20The%20Best%20Free%20Google%20Drive%20Replacement.webp" alt="Self-Hosted Nextcloud Deployment on Proxmox VE with Cloudflare Zero Trust Tunnel" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Private Nextcloud cloud storage running on Proxmox VE with Redis caching and Cloudflare Zero Trust access.</figcaption>
           </figure>
@@ -336,7 +336,7 @@ volumes:
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/nextcloud-aio-step-1.webp" type="image/webp">
-              <img src="../images/nextcloud-aio-step-1.png" alt="Proxmox VE LXC console showing the Nextcloud All-in-One docker-compose.yml configuration in GNU nano" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/nextcloud-aio-step-1.webp" alt="Proxmox VE LXC console showing the Nextcloud All-in-One docker-compose.yml configuration in GNU nano" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Editing the Nextcloud AIO docker-compose.yml file inside the Proxmox VE unprivileged Ubuntu LXC console.</figcaption>
           </figure>
@@ -399,7 +399,7 @@ volumes:
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/nextcloud-aio-step-2.webp" type="image/webp">
-              <img src="../images/nextcloud-aio-step-2.png" alt="Nextcloud AIO v13.6.0 master management interface showing running child containers for Apache, PostgreSQL, Redis, and Imaginary" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/nextcloud-aio-step-2.webp" alt="Nextcloud AIO v13.6.0 master management interface showing running child containers for Apache, PostgreSQL, Redis, and Imaginary" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Nextcloud AIO master container dashboard showing all child microservices (Apache, PostgreSQL, Redis, and Imaginary) running healthy.</figcaption>
           </figure>
@@ -417,7 +417,7 @@ volumes:
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/nextcloud-aio-step-3.webp" type="image/webp">
-              <img src="../images/nextcloud-aio-step-3.png" alt="Nextcloud Hub web files dashboard loaded in dark mode over the Cloudflare Tunnel domain" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/nextcloud-aio-step-3.webp" alt="Nextcloud Hub web files dashboard loaded in dark mode over the Cloudflare Tunnel domain" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Production Nextcloud Hub file manager accessed over HTTPS via the Cloudflare Zero Trust Tunnel.</figcaption>
           </figure>
@@ -540,7 +540,7 @@ curl -I -k http://127.0.0.1:11000</code></pre>
     </div>
   </footer>
 
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
     mermaid.initialize({

@@ -1,0 +1,35 @@
+# TechSimpld
+
+> Step-by-step, lab-tested guides for Proxmox VE, Docker, self-hosted services, and Obsidian by Chuck, plus 5 free client-side home lab tools and TechSimpld Studio.
+
+## Core Pages
+- [Home](https://techsimpld.com/): Featured home lab tutorials, self-hosted tools, and TechSimpld Studio
+- [About](https://techsimpld.com/about.html): Background on Chuck (20+ years in IT) and TechSimpld's lab-tested methodology
+- [All Tutorials](https://techsimpld.com/posts.html): Full archive of Proxmox, Docker, networking, AI, and Obsidian guides
+- [TechSimpld Studio](https://techsimpld.com/studio.html): Open-source, self-hosted YouTube analytics and creator CRM built with FastAPI and SQLite
+- [Resources](https://techsimpld.com/resources.html): Free Obsidian starter vaults, Docker Compose starter packs, Proxmox cheatsheets, and Pi-hole blocklists
+- [Tools](https://techsimpld.com/tools.html): Directory of free, 100% client-side browser utilities for self-hosters
+
+## Free Client-Side Tools
+- [Docker Compose Generator](https://techsimpld.com/tools/docker-compose-generator.html): Generate `docker-compose.yml` and `.env` files in the browser
+- [Proxmox Resource Sizer](https://techsimpld.com/tools/proxmox-resource-sizer.html): Plan vCPU overcommit, ZFS ARC RAM headroom, and generate `pct create` commands
+- [Subnet Calculator](https://techsimpld.com/tools/subnet-calculator.html): Calculate CIDR ranges, VLAN splits, and home lab IP maps
+- [Server Power & TCO Calculator](https://techsimpld.com/tools/server-power-calculator.html): Estimate 24/7 home server electricity cost and TCO
+- [Obsidian Markdown Formatter](https://techsimpld.com/tools/obsidian-markdown-formatter.html): Convert CSV/rows into aligned Markdown tables and YAML frontmatter
+
+## Key Tutorial Guides
+- [Turn an Old iPad Into a Skylight Calendar for $3](https://techsimpld.com/posts/diy-skylight-calendar-old-ipad.html): Zero-subscription family calendar, chore chart, recipe box, and shopping list built with Claude Opus 5.5
+- [OpenClaw vs. Hermes Agent in Proxmox LXC](https://techsimpld.com/posts/openclaw-vs-hermes-agent-proxmox.html): Side-by-side self-hosted AI agent test inside two disposable Proxmox LXCs with Claude Sonnet 5.5
+- [Proxmox VE 9.3 Zero-Downtime Upgrade](https://techsimpld.com/posts/proxmox-9-3-zero-downtime-cluster-upgrade.html): Live 3-node Proxmox cluster upgrade with PBS and HA Maintenance Mode
+- [Budget 3-Node Proxmox Home Lab Tour](https://techsimpld.com/posts/budget-proxmox-home-lab-setup.html): Used Dell OptiPlex cluster with Ceph, VLANs, and LXCs
+- [Container vs VM: Proxmox Benchmarks](https://techsimpld.com/posts/container-vs-vm-which-should-you-use.html): LXC vs QEMU VM performance comparison
+- [Dockhand vs. Arcane vs. Komodo Compared](https://techsimpld.com/posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html): Side-by-side comparison of modern Portainer alternatives
+- [Cloudflare Zero Trust Tunnel Setup Guide](https://techsimpld.com/posts/cloudflare-zero-trust-tunnel-guide.html): Secure remote home lab access without port forwarding
+- [Sync Obsidian Free with CouchDB & Docker](https://techsimpld.com/posts/sync-obsidian-for-free-couchdb.html): Cross-platform Self-Hosted LiveSync setup
+- [Local LLM vs Cloud AI: Ollama vs Claude](https://techsimpld.com/posts/local-llm-vs-cloud-ai-ollama-claude.html): Side-by-side comparison of local open-weight models vs cloud AI
+
+## Feeds & Policies
+- [RSS Feed](https://techsimpld.com/feed.xml)
+- [Privacy Policy](https://techsimpld.com/privacy-policy.html)
+- [Terms of Service](https://techsimpld.com/terms-of-service.html)
+- [Contact](https://techsimpld.com/contact.html)

@@ -27,9 +27,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Infrastructure as Code Explained in Under 10 Minutes: Home Lab Guide | TechSimpld</title>
+  <title>Infrastructure as Code with Terraform | TechSimpld</title>
   <meta name="description"
-    content="Demystify Infrastructure as Code (IaC) for your home lab. Learn how Terraform replaces manual clicking in Proxmox and Docker with reproducible, version-controlled configuration files.">
+    content="Learn Infrastructure as Code (IaC) for your home lab. Replace manual Proxmox and Docker clicking with reproducible Terraform configs.">
   <link rel="canonical" href="https://techsimpld.com/posts/infrastructure-as-code-terraform-homelab.html">
   <meta name="robots" content="index, follow">
 
@@ -38,16 +38,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/infrastructure-as-code-terraform-homelab.html">
-  <meta property="og:title" content="Infrastructure as Code Explained in Under 10 Minutes: Home Lab Guide | TechSimpld">
+  <meta property="og:title" content="Infrastructure as Code with Terraform | TechSimpld">
   <meta property="og:description"
-    content="Demystify Infrastructure as Code (IaC) for your home lab. Learn how Terraform replaces manual clicking in Proxmox and Docker with reproducible, version-controlled configuration files.">
+    content="Learn Infrastructure as Code (IaC) for your home lab. Replace manual Proxmox and Docker clicking with reproducible Terraform configs.">
   <meta property="og:image" content="https://techsimpld.com/images/Infrastructure%20as%20Code%20Explained%20in%20under%2010%20Minutes%20(Home%20Lab%20Guide).jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Infrastructure as Code Explained in Under 10 Minutes: Home Lab Guide | TechSimpld">
+  <meta name="twitter:title" content="Infrastructure as Code with Terraform | TechSimpld">
   <meta name="twitter:description"
-    content="Demystify Infrastructure as Code (IaC) for your home lab. Learn how Terraform replaces manual clicking in Proxmox and Docker with reproducible, version-controlled configuration files.">
+    content="Learn Infrastructure as Code (IaC) for your home lab. Replace manual Proxmox and Docker clicking with reproducible Terraform configs.">
   <meta name="twitter:image" content="https://techsimpld.com/images/Infrastructure%20as%20Code%20Explained%20in%20under%2010%20Minutes%20(Home%20Lab%20Guide).jpg">
 
   <!-- Structured Data (JSON-LD) -->
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "Infrastructure as Code Explained in Under 10 Minutes: Home Lab Guide",
     "image": [
-      "https://techsimpld.com/images/Infrastructure%20as%20Code%20Explained%20in%20under%2010%20Minutes%20(Home%20Lab%20Guide).jpg",
-      "https://techsimpld.com/images/terraform-iac-step-1.png",
-      "https://techsimpld.com/images/terraform-iac-step-2.png",
-      "https://techsimpld.com/images/terraform-iac-step-3.png"
+      "https://techsimpld.com/images/Infrastructure%20as%20Code%20Explained%20in%20under%2010%20Minutes%20(Home%20Lab%20Guide).webp",
+      "https://techsimpld.com/images/terraform-iac-step-1.webp",
+      "https://techsimpld.com/images/terraform-iac-step-2.webp",
+      "https://techsimpld.com/images/terraform-iac-step-3.webp"
     ],
     "datePublished": "2026-09-15T08:00:00-04:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -188,7 +188,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/Infrastructure%20as%20Code%20Explained%20in%20under%2010%20Minutes%20%28Home%20Lab%20Guide%29.webp" type="image/webp">
-              <img src="../images/Infrastructure%20as%20Code%20Explained%20in%20under%2010%20Minutes%20%28Home%20Lab%20Guide%29.jpg" alt="Terraform Infrastructure as Code Automated Provisioning for Proxmox VE" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/Infrastructure%20as%20Code%20Explained%20in%20under%2010%20Minutes%20%28Home%20Lab%20Guide%29.webp" alt="Terraform Infrastructure as Code Automated Provisioning for Proxmox VE" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Declarative Infrastructure as Code (IaC) workflow provisioning Proxmox VE containers and VMs with Terraform.</figcaption>
           </figure>
@@ -315,7 +315,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/terraform-iac-step-1.webp" type="image/webp">
-              <img src="../images/terraform-iac-step-1.png" alt="VS Code editor showing provider.tf configuration for the Proxmox Terraform provider and API token endpoint" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/terraform-iac-step-1.webp" alt="VS Code editor showing provider.tf configuration for the Proxmox Terraform provider and API token endpoint" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Configuring the Proxmox Terraform provider block and API endpoint credentials inside provider.tf.</figcaption>
           </figure>
@@ -406,7 +406,7 @@ resource "proxmox_virtual_environment_container" "monitoring_lxc" {
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/terraform-iac-step-2.webp" type="image/webp">
-              <img src="../images/terraform-iac-step-2.png" alt="Terminal output of terraform init downloading and verifying the Proxmox provider plugin in VS Code" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/terraform-iac-step-2.webp" alt="Terminal output of terraform init downloading and verifying the Proxmox provider plugin in VS Code" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Running terraform init in the integrated PowerShell terminal to initialize the backend and install the Proxmox provider plugin.</figcaption>
           </figure>
@@ -428,7 +428,7 @@ resource "proxmox_virtual_environment_container" "monitoring_lxc" {
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/terraform-iac-step-3.webp" type="image/webp">
-              <img src="../images/terraform-iac-step-3.png" alt="Terminal output of terraform apply completing creation of proxmox_lxc.demo_container on node proxmox01 in 2 seconds" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/terraform-iac-step-3.webp" alt="Terminal output of terraform apply completing creation of proxmox_lxc.demo_container on node proxmox01 in 2 seconds" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Executing terraform apply to provision an Alpine Linux LXC container (VMID 200) on node proxmox01 in 2 seconds.</figcaption>
           </figure>
@@ -555,7 +555,7 @@ resource "proxmox_virtual_environment_container" "monitoring_lxc" {
     </div>
   </footer>
 
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>

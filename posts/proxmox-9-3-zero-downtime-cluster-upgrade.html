@@ -27,9 +27,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide | TechSimpld</title>
+  <title>Proxmox VE 9.3 Zero-Downtime Upgrade | TechSimpld</title>
   <meta name="description"
-    content="Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Step-by-step walkthrough covering PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.">
+    content="Upgrade a 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime using PBS 4.2.14, bulk migration, and HA Maintenance Mode.">
   <link rel="canonical" href="https://techsimpld.com/posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
   <meta name="robots" content="index, follow">
 
@@ -38,16 +38,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
-  <meta property="og:title" content="Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide | TechSimpld">
+  <meta property="og:title" content="Proxmox VE 9.3 Zero-Downtime Upgrade | TechSimpld">
   <meta property="og:description"
-    content="Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Step-by-step walkthrough covering PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.">
+    content="Upgrade a 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime using PBS 4.2.14, bulk migration, and HA Maintenance Mode.">
   <meta property="og:image" content="https://techsimpld.com/images/proxmox-9-3-zero-downtime-upgrade.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide | TechSimpld">
+  <meta name="twitter:title" content="Proxmox VE 9.3 Zero-Downtime Upgrade | TechSimpld">
   <meta name="twitter:description"
-    content="Upgrade a live 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime. Step-by-step walkthrough covering PBS 4.2.14, bulk migration, APT History, and native HA Maintenance Mode.">
+    content="Upgrade a 3-node Proxmox VE cluster from 9.2 to 9.3.1 with zero VM downtime using PBS 4.2.14, bulk migration, and HA Maintenance Mode.">
   <meta name="twitter:image" content="https://techsimpld.com/images/proxmox-9-3-zero-downtime-upgrade.jpg">
 
   <!-- Structured Data (JSON-LD) -->
@@ -57,13 +57,13 @@
     "@type": "Article",
     "headline": "Proxmox VE 9.3 Just Dropped: Zero-Downtime 3-Node Cluster Upgrade Guide",
     "image": [
-      "https://techsimpld.com/images/proxmox-9-3-zero-downtime-upgrade.jpg",
-      "https://techsimpld.com/images/proxmox-9-3-pbs-updates.jpg",
-      "https://techsimpld.com/images/proxmox-9-3-bulk-migrate.jpg",
-      "https://techsimpld.com/images/proxmox-9-3-node-updates.jpg",
-      "https://techsimpld.com/images/proxmox-9-3-apt-listchanges.jpg",
-      "https://techsimpld.com/images/proxmox-9-3-apt-history.jpg",
-      "https://techsimpld.com/images/proxmox-9-3-ha-maintenance.jpg"
+      "https://techsimpld.com/images/proxmox-9-3-zero-downtime-upgrade.webp",
+      "https://techsimpld.com/images/proxmox-9-3-pbs-updates.webp",
+      "https://techsimpld.com/images/proxmox-9-3-bulk-migrate.webp",
+      "https://techsimpld.com/images/proxmox-9-3-node-updates.webp",
+      "https://techsimpld.com/images/proxmox-9-3-apt-listchanges.webp",
+      "https://techsimpld.com/images/proxmox-9-3-apt-history.webp",
+      "https://techsimpld.com/images/proxmox-9-3-ha-maintenance.webp"
     ],
     "datePublished": "2026-11-30T11:30:00-05:00",
     "dateModified": "2026-11-30T11:30:00-05:00",
@@ -234,7 +234,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-9-3-zero-downtime-upgrade.webp" type="image/webp">
-              <img src="../images/proxmox-9-3-zero-downtime-upgrade.jpg"
+              <img src="../images/proxmox-9-3-zero-downtime-upgrade.webp"
               alt="Zero Downtime Proxmox 9.3 3-Node Mini PC Cluster Upgrade"
               width="1280" height="720" loading="eager" decoding="async">
             </picture>
@@ -286,7 +286,7 @@ df -h /</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-9-3-pbs-updates.webp" type="image/webp">
-              <img src="../images/proxmox-9-3-pbs-updates.jpg"
+              <img src="../images/proxmox-9-3-pbs-updates.webp"
               alt="Proxmox Backup Server 4.2.8 Administration Updates panel showing available 4.2.14 packages"
               width="1280" height="714" loading="lazy" decoding="async">
             </picture>
@@ -320,7 +320,7 @@ df -h /</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-9-3-bulk-migrate.webp" type="image/webp">
-              <img src="../images/proxmox-9-3-bulk-migrate.jpg"
+              <img src="../images/proxmox-9-3-bulk-migrate.webp"
               alt="Proxmox VE Bulk Migrate dialog moving running LXC containers from proxmox03 to proxmox01"
               width="1280" height="714" loading="lazy" decoding="async">
             </picture>
@@ -357,7 +357,7 @@ df -h /</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-9-3-node-updates.webp" type="image/webp">
-              <img src="../images/proxmox-9-3-node-updates.jpg"
+              <img src="../images/proxmox-9-3-node-updates.webp"
               alt="Proxmox VE node proxmox03 Updates tab showing proxmox-ve upgrading from 9.2.0 to 9.3.0"
               width="1280" height="714" loading="lazy" decoding="async">
             </picture>
@@ -376,7 +376,7 @@ df -h /</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-9-3-apt-listchanges.webp" type="image/webp">
-              <img src="../images/proxmox-9-3-apt-listchanges.jpg"
+              <img src="../images/proxmox-9-3-apt-listchanges.webp"
               alt="Proxmox console displaying apt-listchanges News for rsync 3.5.0 security update"
               width="1280" height="714" loading="lazy" decoding="async">
             </picture>
@@ -411,7 +411,7 @@ df -h /</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-9-3-apt-history.webp" type="image/webp">
-              <img src="../images/proxmox-9-3-apt-history.jpg"
+              <img src="../images/proxmox-9-3-apt-history.webp"
               alt="Proxmox VE 9.3.1 APT History panel showing past apt-get dist-upgrade transactions"
               width="1280" height="714" loading="lazy" decoding="async">
             </picture>
@@ -430,7 +430,7 @@ df -h /</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-9-3-ha-maintenance.webp" type="image/webp">
-              <img src="../images/proxmox-9-3-ha-maintenance.jpg"
+              <img src="../images/proxmox-9-3-ha-maintenance.webp"
               alt="Proxmox VE 9.3.1 Datacenter HA panel showing the new Node Maintenance Enable and Disable dropdown"
               width="1280" height="714" loading="lazy" decoding="async">
             </picture>
@@ -576,7 +576,7 @@ ha-manager crm-command node-maintenance disable proxmox03</code></pre>
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>

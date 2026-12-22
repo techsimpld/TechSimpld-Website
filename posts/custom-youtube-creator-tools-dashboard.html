@@ -27,7 +27,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>I Got Tired of Bad YouTube Creator Tools, So I Built My Own | TechSimpld</title>
+  <title>Why I Built My Own YouTube Creator Tools | TechSimpld</title>
   <meta name="description"
     content="How I built TechSimpld Studio, an open-source self-hosted YouTube analytics and creator CRM dashboard to replace VidIQ and TubeBuddy. Now available on GitHub.">
   <link rel="canonical" href="https://techsimpld.com/posts/custom-youtube-creator-tools-dashboard.html">
@@ -38,14 +38,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/custom-youtube-creator-tools-dashboard.html">
-  <meta property="og:title" content="I Got Tired of Bad YouTube Creator Tools, So I Built My Own | TechSimpld">
+  <meta property="og:title" content="Why I Built My Own YouTube Creator Tools | TechSimpld">
   <meta property="og:description"
     content="How I built a self-hosted YouTube studio dashboard to replace VidIQ and TubeBuddy. Private transcript analysis, comment mining, and publishing time optimization.">
   <meta property="og:image" content="https://techsimpld.com/images/custom-youtube-creator-tools.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="I Got Tired of Bad YouTube Creator Tools, So I Built My Own | TechSimpld">
+  <meta name="twitter:title" content="Why I Built My Own YouTube Creator Tools | TechSimpld">
   <meta name="twitter:description"
     content="How I built a self-hosted YouTube studio dashboard to replace VidIQ and TubeBuddy. Private transcript analysis, comment mining, and publishing time optimization.">
   <meta name="twitter:image" content="https://techsimpld.com/images/custom-youtube-creator-tools.png">
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "I Got Tired of Bad YouTube Creator Tools, So I Built My Own",
     "image": [
-      "https://techsimpld.com/images/custom-youtube-creator-tools.png",
-      "https://techsimpld.com/images/creator-dashboard-step-1.png",
-      "https://techsimpld.com/images/creator-dashboard-step-2.png",
-      "https://techsimpld.com/images/creator-dashboard-step-3.png"
+      "https://techsimpld.com/images/custom-youtube-creator-tools.webp",
+      "https://techsimpld.com/images/creator-dashboard-step-1.webp",
+      "https://techsimpld.com/images/creator-dashboard-step-2.webp",
+      "https://techsimpld.com/images/creator-dashboard-step-3.webp"
     ],
     "datePublished": "2026-10-02T10:00:00+00:00",
     "dateModified": "2026-11-19T21:00:00-05:00",
@@ -189,7 +189,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/custom-youtube-creator-tools.webp" type="image/webp">
-              <img src="../images/custom-youtube-creator-tools.png" alt="Self-Hosted YouTube Creator Production Dashboard and Analytics Workflow" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/custom-youtube-creator-tools.webp" alt="Self-Hosted YouTube Creator Production Dashboard and Analytics Workflow" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Custom self-hosted creator dashboard for video production pipelines, thumbnail testing, and script management.</figcaption>
           </figure>
@@ -292,7 +292,7 @@ flowchart TD
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/creator-dashboard-step-1.webp" type="image/webp">
-              <img src="../images/creator-dashboard-step-1.png" alt="TechSimpld Studio dashboard showing channel analytics, CTR, audience acquisition split, and SQLite growth chart" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/creator-dashboard-step-1.webp" alt="TechSimpld Studio dashboard showing channel analytics, CTR, audience acquisition split, and SQLite growth chart" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">The self-hosted TechSimpld Studio dashboard displaying subscriber velocity, average CTR, and longitudinal SQLite channel growth metrics.</figcaption>
           </figure>
@@ -332,7 +332,7 @@ flowchart TD
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/creator-dashboard-step-2.webp" type="image/webp">
-              <img src="../images/creator-dashboard-step-2.png" alt="TechSimpld Studio Competitor Radar and Outlier Spike Hunter highlighting breakout peer videos" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/creator-dashboard-step-2.webp" alt="TechSimpld Studio Competitor Radar and Outlier Spike Hunter highlighting breakout peer videos" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Tracking topic momentum with the Competitor Radar and Outlier Spike Hunter module to spot high-velocity homelab tutorials.</figcaption>
           </figure>
@@ -365,7 +365,7 @@ flowchart TD
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/creator-dashboard-step-3.webp" type="image/webp">
-              <img src="../images/creator-dashboard-step-3.png" alt="TechSimpld Studio Transcript Vault tool performing full-text timestamp searches across indexed video transcripts" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/creator-dashboard-step-3.webp" alt="TechSimpld Studio Transcript Vault tool performing full-text timestamp searches across indexed video transcripts" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Querying the local Transcript Vault across indexed videos to locate exact timestamp mentions and identify unaddressed technical gaps.</figcaption>
           </figure>
@@ -514,7 +514,7 @@ async def verify_catalog_links(url_list: list[str], gotify_token: str, gotify_ur
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>

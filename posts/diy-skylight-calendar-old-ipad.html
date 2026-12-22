@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500,
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KFGHVDB66"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-1KFGHVDB66');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5214277715351322"
+    crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn an Old iPad Into a Skylight Calendar for $3 | TechSimpld</title>
+  <meta name="description"
+    content="Skip the $300+ Skylight Calendar and $80/year subscription. Build a custom family calendar, chore chart, recipe box, and shopping list for an old iPad using VS Code, Live Server, and Claude Opus 5.5 for ~$3.">
+  <link rel="canonical" href="https://techsimpld.com/posts/diy-skylight-calendar-old-ipad.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechSimpld">
+  <meta property="og:url" content="https://techsimpld.com/posts/diy-skylight-calendar-old-ipad.html">
+  <meta property="og:title" content="Turn an Old iPad Into a Skylight Calendar for $3 | TechSimpld">
+  <meta property="og:description"
+    content="Skip the $300+ Skylight Calendar and $80/year subscription. Build a custom family calendar, chore chart, recipe box, and shopping list for an old iPad using VS Code, Live Server, and Claude Opus 5.5 for ~$3.">
+  <meta property="og:image" content="https://techsimpld.com/images/diy-skylight-calendar-ipad.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Turn an Old iPad Into a Skylight Calendar for $3 | TechSimpld">
+  <meta name="twitter:description"
+    content="Skip the $300+ Skylight Calendar and $80/year subscription. Build a custom family calendar, chore chart, recipe box, and shopping list for an old iPad using VS Code, Live Server, and Claude Opus 5.5 for ~$3.">
+  <meta name="twitter:image" content="https://techsimpld.com/images/diy-skylight-calendar-ipad.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Turn an Old iPad Into a Skylight Calendar Alternative for $3",
+    "image": [
+      "https://techsimpld.com/images/diy-skylight-calendar-ipad.webp",
+      "https://techsimpld.com/images/diy-calendar-vscode-setup.webp",
+      "https://techsimpld.com/images/diy-calendar-month-view.webp",
+      "https://techsimpld.com/images/diy-calendar-chore-chart.webp",
+      "https://techsimpld.com/images/diy-calendar-recipe-box.webp",
+      "https://techsimpld.com/images/diy-calendar-shopping-list.webp",
+      "https://techsimpld.com/images/diy-calendar-settings-dark.webp",
+      "https://techsimpld.com/images/diy-calendar-ipad-demo.webp",
+      "https://techsimpld.com/images/diy-calendar-api-cost.webp"
+    ],
+    "datePublished": "2026-12-14T10:00:00-05:00",
+    "dateModified": "2026-12-14T10:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Chuck",
+      "alternateName": "TechSimpld",
+      "url": "https://techsimpld.com/about.html",
+      "jobTitle": "MCSA Certified Systems Engineer",
+      "sameAs": ["https://youtube.com/@TechSimpld", "https://github.com/techsimpld"],
+      "knowsAbout": ["Self-Hosting", "Docker", "Cloudflare Tunnels", "Web Development", "Home Lab"]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TechSimpld",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techsimpld.com/favicon.png"
+      }
+    },
+    "description": "Build a zero-subscription Skylight Calendar alternative for an old iPad using pure HTML, CSS, JavaScript, VS Code Live Server, and ~$3 of Claude Opus 5.5 API tokens."
+  }
+  </script>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this DIY family calendar actually cost $3 total?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you already have an old iPad or tablet sitting in a drawer, yes. My Claude API balance started at $9.39 and ended at $6.27 after building the full four-screen app and adding the family member settings screen—about $3.12 total using Opus 5.5. There are zero monthly subscriptions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why use pure HTML, CSS, and JavaScript instead of React or Next.js?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Older iPads struggle with heavy JavaScript bundles and modern build toolchains. Keeping the entire app in three static files (index.html, style.css, and app.js) makes it load instantly in older Safari, work offline via browser storage, and stay easy to edit or host anywhere with Nginx."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is my family's calendar, chore, and grocery data stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the first version, all data lives locally inside the tablet's browser using localStorage. That keeps it private with zero backend required, though clearing Safari history or website data will reset it back to the sample data unless you back it up or add a lightweight backend later."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I open the grocery list on my phone when I am at the store?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "VS Code Live Server only works on your local Wi-Fi. To use it from outside the house—and sync changes between the kitchen iPad and your phone—host the static files in a tiny Nginx Docker container (plus a small JSON/SQLite backend for shared state) behind a Cloudflare Tunnel with authentication enabled."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I build this with a cheaper model or a local LLM instead of Claude Opus 5.5?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because it is only three vanilla web files, Claude Sonnet, other cloud APIs, or even a capable local coding model via Ollama can handle this layout and save you most or all of the $3."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- DNS Prefetch & Preconnect for Speed -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate icon" type="image/png" href="../favicon.png">
+
+  <!-- Google Fonts Preconnect & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo-link">
+        TechSimpld<span class="logo-dot"></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="../about.html" class="nav-link">About</a></li>
+        <li><a href="../posts.html" class="nav-link active">Posts</a></li>
+        <li><a href="../studio.html" class="nav-link">Studio</a></li>
+        <li><a href="../resources.html" class="nav-link">Resources</a></li>
+        <li><a href="../tools.html" class="nav-link">Tools</a></li>
+        <li><a href="../contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://youtube.com/@TechSimpld" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          Subscribe
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+
+    <!-- 2-Column Blog Layout -->
+    <div class="blog-container">
+
+      <!-- Main Article Column -->
+      <article class="blog-main">
+
+        <header class="article-header">
+          <div class="badge">Self-Hosting &amp; DIY</div>
+          <h1 class="article-title">Turn an Old iPad Into a Skylight Calendar Alternative for $3</h1>
+
+          <div class="article-meta">
+            <div class="article-meta-item">
+              <div class="author-avatar">CH</div>
+              <span>By <strong>Chuck (TechSimpld)</strong></span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>December 14, 2026</span>
+            </div>
+            <span>&bull;</span>
+            <div class="article-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>11 Min Read</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Article Content -->
+        <div class="prose">
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-skylight-calendar-ipad.webp" type="image/webp">
+              <img src="../images/diy-skylight-calendar-ipad.jpg"
+                alt="Zero Fees DIY Skylight Calendar dashboard running on an iPad"
+                width="1280" height="720" loading="eager" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Skipping the $300+ hardware price tag and $80/year subscription with a custom tablet command center.</figcaption>
+          </figure>
+
+          <p>
+            I actually own a Skylight Calendar, and I will give it credit: having a dedicated screen in the kitchen for family schedules, chores, meal ideas, and grocery lists is genuinely handy. Everybody walks past it ten times a day, so nobody forgets practice or asks what is for dinner.
+          </p>
+          <p>
+            The part that stings is the price. You pay over <strong>$300 upfront</strong> for what is essentially a wall-mounted screen, and then another <strong>$80 every year</strong> just to unlock basic features like meal planning and syncing. Meanwhile, half of us have an older iPad or Android tablet sitting in a drawer collecting dust.
+          </p>
+          <p>
+            So I ran a quick experiment: could I replace that entire setup by vibe-coding my own kitchen command center from scratch using an old iPad, VS Code, and under $10 in Claude API tokens? Spoiler: it cost <strong>$3.12 total</strong> in Opus 5.5 tokens, runs in just three plain web files, has zero monthly fees, and looks great on an old iPad.
+          </p>
+
+          <h2>What You Need (Keeping It Simple)</h2>
+          <p>
+            When people hear "vibe coding," they usually picture blindly letting AI spit out a tangled mess of frameworks and broken dependencies. You do not need React, Node, Vite, or a database to build a great kitchen dashboard for an older tablet. In fact, keeping it simple is the whole reason older hardware stays snappy.
+          </p>
+          <ul>
+            <li><strong>An old iPad or tablet</strong> you already own (Safari or Chrome in landscape mode).</li>
+            <li><strong>VS Code</strong> with a blank project folder open.</li>
+            <li><strong>Live Server extension</strong> (<code>ritwickdey.liveserver</code>) so every file save refreshes your browser preview automatically on port <code>5500</code>.</li>
+            <li><strong>Claude Code</strong> connected to a pay-as-you-go Anthropic API key (you can also use Sonnet or a local model to spend even less).</li>
+          </ul>
+          <p>
+            I started with <strong>$9.39</strong> left in my Anthropic API balance so we could track the exact cost from start to finish.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-vscode-setup.webp" type="image/webp">
+              <img src="../images/diy-calendar-vscode-setup.jpg"
+                alt="VS Code open with the Live Server extension and Claude Code sidebar ready on Opus 5.5 Medium"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">VS Code with Live Server (<code>ritwickdey.liveserver</code>) and Claude Code set to Opus 5.5 Medium.</figcaption>
+          </figure>
+
+          <p>
+            Once Live Server is installed, click the <strong>Go Live</strong> button in the bottom-right status bar of VS Code. It opens <code>http://127.0.0.1:5500</code> in your browser. It will be blank at first because we have not created any files yet—and as soon as Claude writes <code>index.html</code>, the page pops right to life.
+          </p>
+
+          <h2>Step 1: The First Prompt (Three Pure Files, Touch-First UI)</h2>
+          <p>
+            The secret to getting a clean, usable app on the first pass is being very clear about your constraints <em>before</em> Claude writes a single line of code. Specifically, I told it to skip frameworks, keep everything in three files, design for fat fingers on an old landscape iPad, and pre-load sample data so I could actually test the UI right away.
+          </p>
+          <p>Here is the exact prompt I gave Claude Opus 5.5 (medium thinking):</p>
+          <pre><code class="language-text">You are an expert level front end dev. I want you to make a touch-first family command center that will run on an old iPad. The layout will be landscape. Use pure vanilla HTML, CSS, JS. Keep it in three files: index.html, style.css, and app.js. It will be both light and dark mode with a toggle. All buttons need to be touch first with large tap targets so the user doesn't miss tap. On the left hand side, there will be a small navbar that will let you switch between a family calendar, a chore list, a recipe tracker, and a shopping list. Pre-populate the app with sample data when local storage is empty.</code></pre>
+
+          <p>
+            A couple of minutes later, all three files were created in my workspace. Checking my API balance right after the first build: I started at <strong>$9.39</strong> and was down to <strong>$6.89</strong>—about <strong>$2.50</strong> for the entire working v1 app.
+          </p>
+
+          <h2>Touring the Four Built-In Screens</h2>
+          <p>
+            Let's look at what a single well-written prompt produced before we even touched a follow-up edit.
+          </p>
+
+          <h3>1. Shared Family Calendar</h3>
+          <p>
+            The calendar view gives you a clean landscape month grid on the left, color-coded pills for each family member, a clock and <strong>+ Add Event</strong> button at the top right, and a <strong>Today / Coming Up</strong> sidebar. Tapping any event (like "Grocery run") opens an editor where you can change the date, time, assigned person, save it, or delete it.
+          </p>
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-month-view.webp" type="image/webp">
+              <img src="../images/diy-calendar-month-view.jpg"
+                alt="Family Calendar month view showing color-coded events and Today sidebar in light mode"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Month view with large touch targets, color-coded family dots, and a Coming Up agenda panel.</figcaption>
+          </figure>
+
+          <h3>2. Interactive Chore Chart With Points</h3>
+          <p>
+            The Chore Chart includes filter pills at the top for <strong>All</strong> and each family member, complete with progress bars and star points if you want to run a reward system for the kids. Every chore card has a big circular checkbox, daily/weekly tags, point value, and an edit pencil button. You can add new chores, assign them to a specific person, or hit Reset.
+          </p>
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-chore-chart.webp" type="image/webp">
+              <img src="../images/diy-calendar-chore-chart.jpg"
+                alt="Interactive Chore Chart with star points, member filter cards, and completion checkboxes"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Each family member gets a filter pill with completion counts and star points.</figcaption>
+          </figure>
+
+          <h3>3. Recipe Box With One-Tap Shopping List Export</h3>
+          <p>
+            The Recipe Box ships with 7 sample recipes (including Buttermilk Pancakes, Greek Salad, Strawberry Smoothie, Tacos, and Stir-Fry), search, and favorites. Opening a recipe pops up a modal with checkable ingredients on the left, numbered cooking steps on the right, and a handy <strong>Add to shopping list</strong> button right at the bottom.
+          </p>
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-recipe-box.webp" type="image/webp">
+              <img src="../images/diy-calendar-recipe-box.jpg"
+                alt="Recipe Box modal showing Buttermilk Pancakes ingredients, steps, and Add to shopping list button"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Tapping a recipe shows checkable ingredients, steps, and a direct button to send items to the shopping list.</figcaption>
+          </figure>
+
+          <h3>4. Auto-Categorized Shopping List</h3>
+          <p>
+            The Shopping List automatically sorts items into grocery aisles—Produce, Dairy, Meat, Bakery, Pantry, Frozen, Household, and Other—with quick category filter pills at the top, big tap-to-check rows, and a <strong>Clear checked</strong> button once you finish shopping.
+          </p>
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-shopping-list.webp" type="image/webp">
+              <img src="../images/diy-calendar-shopping-list.jpg"
+                alt="Shopping List screen automatically grouping grocery items into Produce, Dairy, Meat, Bakery, Pantry, and Frozen"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Auto-categorized grocery aisles with large touch checkboxes and a quick Clear checked action.</figcaption>
+          </figure>
+
+          <h2>Step 2: Fixing the One Big Missing Feature (Family Settings)</h2>
+          <p>
+            Claude itself pointed out the one obvious gap right after v1 finished: the four sample family members (Mom, Dad, Emma, Leo) were hardcoded in the initial seed data, so there was no UI screen to rename people, change colors, or add/remove family members without editing <code>app.js</code> and clearing browser storage.
+          </p>
+          <p>So I gave it one short follow-up prompt:</p>
+          <pre><code class="language-text">I want you to make a settings section that allows me to add new family members and edit/update the ones already in the family.</code></pre>
+          <p>
+            Within moments, it added a <strong>Settings</strong> icon at the bottom of the left sidebar with editable cards for every family member, a dashed <strong>Add family member</strong> button, and a three-way Appearance selector (<strong>Light</strong>, <strong>Dark</strong>, and <strong>Match iPad</strong>).
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-settings-dark.webp" type="image/webp">
+              <img src="../images/diy-calendar-settings-dark.jpg"
+                alt="Settings screen in dark mode showing editable family member cards and Light/Dark/Match iPad theme switcher"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">The new Settings view in dark mode: rename family members, change avatar colors, add people, or match the iPad theme.</figcaption>
+          </figure>
+
+          <p>
+            To verify it wired up properly across the entire app instead of just updating Settings, I edited "Mom" to "Mommy" and changed her color. Jumping back over to both the Chore Chart and the Calendar showed the new name and color applied everywhere immediately—no page refresh needed.
+          </p>
+
+          <h2>Testing It Live on an Old iPad</h2>
+          <p>
+            Seeing a layout in Firefox on a 27-inch monitor is one thing; actually poking it with your thumb on an older iPad is the real test. I pointed Safari on my spare iPad to my PC's local IP address running Live Server (<code>http://192.168.86.120:5500</code>) and tapped through every screen in dark mode.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-ipad-demo.webp" type="image/webp">
+              <img src="../images/diy-calendar-ipad-demo.jpg"
+                alt="Hand tapping the dark-mode Chore Chart running live on an old iPad on a desk"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Running live on an old iPad over local Wi-Fi—buttons are plenty big for kitchen wall-mount use.</figcaption>
+          </figure>
+
+          <p>
+            Everything fit comfortably in landscape with no awkward scrolling or tiny links to miss-tap. It is honestly bright, readable, and responsive enough to mount on a kitchen wall, inside a pantry door, or on a home office desk right now.
+          </p>
+
+          <h2>The Final API Bill: $3.12 Total</h2>
+          <p>
+            After adding the Settings screen and testing everything, I opened the Claude Console dashboard to check my exact remaining balance.
+          </p>
+
+          <figure class="article-featured-figure">
+            <picture>
+              <source srcset="../images/diy-calendar-api-cost.webp" type="image/webp">
+              <img src="../images/diy-calendar-api-cost.jpg"
+                alt="Dark mode Family Calendar behind Claude Console showing $6.27 remaining in organization credits"
+                width="1280" height="714" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="article-featured-caption">Ending balance: <strong>$6.27</strong> left out of <strong>$9.39</strong>—roughly <strong>$3.12</strong> spent on Opus 5.5.</figcaption>
+          </figure>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Cost Comparison</th>
+                <th>Commercial Smart Calendar (Skylight)</th>
+                <th>DIY Old iPad + Claude</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hardware Upfront</strong></td>
+                <td>$300+</td>
+                <td>$0 (reused old iPad)</td>
+              </tr>
+              <tr>
+                <td><strong>Initial Build Cost</strong></td>
+                <td>Included</td>
+                <td>~$3.12 in API tokens</td>
+              </tr>
+              <tr>
+                <td><strong>Annual Subscription</strong></td>
+                <td>~$80/year</td>
+                <td><strong>$0/year</strong></td>
+              </tr>
+              <tr>
+                <td><strong>3-Year Total Cost</strong></td>
+                <td>~$540+</td>
+                <td><strong>~$3.12</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>How to Self-Host It Properly (and Access It From the Store)</h2>
+          <p>
+            VS Code Live Server is great while you are building, but you do not want to leave your main PC running VS Code 24/7 just to show a kitchen calendar. Because the entire app is three static files (<code>index.html</code>, <code>style.css</code>, and <code>app.js</code>), hosting it in a tiny Nginx Docker container takes about 10 seconds and uses almost zero RAM:
+          </p>
+          <pre><code class="language-yaml">services:
+  family-calendar:
+    image: nginx:alpine
+    container_name: family-calendar
+    restart: unless-stopped
+    ports:
+      - "8085:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro</code></pre>
+          <p>
+            Drop your three files into a <code>./site</code> folder next to that <code>docker-compose.yml</code>, run <code>docker compose up -d</code>, and point your iPad to <code>http://YOUR-SERVER-IP:8085</code>. In Safari, tap <strong>Share &rarr; Add to Home Screen</strong> so it opens full-screen without the browser address bar.
+          </p>
+          <p>
+            <strong>One important caveat on syncing:</strong> Because v1 stores data in the browser's <code>localStorage</code>, each device has its own separate copy of the calendar and shopping list. If you want your phone at the grocery store and the iPad in the kitchen to stay in sync, ask Claude for one more small upgrade: add a tiny FastAPI or Node backend that saves one JSON file (or SQLite database) to disk, then expose it securely with a <a href="cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel</a> and login protection so random strangers cannot read your family schedule.
+          </p>
+
+          <h3>Bonus: Make Sure Your Old iPad Stays Awake Cleanly</h3>
+          <p>
+            When mounting an old iPad on a wall, you will probably want a couple of quick iOS tweaks so it behaves like a real appliance:
+          </p>
+          <ul>
+            <li>Enable <strong>Settings &rarr; Accessibility &rarr; Guided Access</strong> if you have kids and want to lock the screen strictly to your calendar web app.</li>
+            <li>Set <strong>Auto-Lock</strong> to Never during daytime hours (or dim the screen automatically with a smart plug / Home Assistant schedule overnight).</li>
+            <li>If the iPad stays plugged in 24/7 on a wall mount, keep an eye on the battery occasionally—older lithium batteries plugged in constantly can swell after a few years.</li>
+          </ul>
+
+          <h2>Why This Kind of Vibe Coding Actually Matters</h2>
+          <p>
+            I am not pretending this three-file experiment replaces every cloud-synced feature out of the box—if you need Google Calendar/iCloud two-way sync on day one, that takes another prompt or two. What it <em>does</em> prove is that we are surrounded by $80/year subscriptions for simple apps we can now rebuild in an afternoon for the price of a coffee.
+          </p>
+          <p>
+            I have already started doing this for a few small tools in my own home lab and for this channel. Instead of trying to force my workflow into someone else's paid SaaS app that only fits 70% of what I need, I can build something tailored to how I actually use it—and own the code completely.
+          </p>
+
+          <h2>Frequently Asked Questions</h2>
+          <h3>Does this DIY family calendar really cost only $3?</h3>
+          <p>
+            Assuming you already have an old iPad or tablet lying around, yes. My Claude API balance started at $9.39 and finished at $6.27—so <strong>$3.12</strong> total on Opus 5.5 for the full four-screen app plus the family member Settings screen, with zero monthly fees afterward.
+          </p>
+          <h3>Why pure HTML, CSS, and JavaScript instead of React?</h3>
+          <p>
+            Older iPads choke on bulky JavaScript bundles. Three plain static files load almost instantly on aging Safari versions, need no build step, and can be dropped straight into an <code>nginx:alpine</code> container or edited in Notepad.
+          </p>
+          <h3>Where is the data saved in this version?</h3>
+          <p>
+            All events, chores, recipes, family members, and shopping items save locally in the browser via <code>localStorage</code>. Keep in mind that clearing Safari website data will wipe it back to the sample data.
+          </p>
+          <h3>How do I access my shopping list from my phone outside the house?</h3>
+          <p>
+            Put the app behind a lightweight server (Docker + Nginx) and expose it securely through a <a href="cloudflare-zero-trust-tunnel-guide.html">Cloudflare Zero Trust Tunnel</a>. To sync items between your kitchen iPad and your phone, add a tiny backend endpoint (SQLite or JSON file) so both devices read and write the same list.
+          </p>
+          <h3>Do I have to use Claude Opus 5.5?</h3>
+          <p>
+            Not at all. Sonnet, another cloud coding assistant, or even a capable local LLM can handle a three-file HTML/CSS/JS dashboard for a fraction of the cost—or completely free if you run it locally.
+          </p>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Want to Build More Without Subscriptions?</div>
+            <p style="margin: 0;">
+              Check out our free <a href="../tools/docker-compose-generator.html">Docker Compose Generator</a> to spin up self-hosted containers quickly, or read <a href="local-llm-vs-cloud-ai-ollama-claude.html">Local LLM vs. Cloud AI</a> to see when paying for API tokens beats running local hardware.
+            </p>
+          </div>
+
+          <div class="callout callout-info" style="margin: 2rem 0;">
+            <div class="callout-title">Watch the Full Build on YouTube</div>
+            <p style="margin-bottom: 0;">
+              Want to watch the whole prompt-to-iPad build happen live? Check out <a href="https://www.youtube.com/watch?v=e3qpuKj3YBk" target="_blank" rel="noopener noreferrer">Turn an Old iPad Into a Skylight Calendar for $3</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="author-bio-box">
+          <div class="author-bio-avatar" aria-hidden="true">CH</div>
+          <div class="author-bio-content">
+            <h3>Written by Chuck</h3>
+            <span class="author-bio-role">MCSA Certified Systems Engineer &bull; 20+ Years Enterprise IT</span>
+            <p>
+              Chuck is a Systems Engineer managing virtual machines and enterprise storage architecture across five data centers. Every tutorial and configuration on this site is tested first-hand in our physical Proxmox VE home lab and daily production vaults.
+            </p>
+            <div class="author-bio-links">
+              <a href="../about.html">Lab Architecture &amp; Mission &rarr;</a>
+              <a href="../tools.html">Interactive Home Lab Web Tools &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Sidebar Column -->
+      <aside class="blog-sidebar">
+
+        <!-- Widget: About Channel -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">About TechSimpld</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Home labs, self-hosted infrastructure, and Obsidian workflows simplified. Lab-tested guides by Chuck.
+          </p>
+          <a href="../about.html" class="btn btn-outline btn-sm" style="width: 100%;">About the Lab</a>
+        </div>
+
+        <!-- Widget: Recommended Posts -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title">Related Tutorials</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.6;">
+            <li style="margin-bottom: 0.75rem;">
+              <a href="cloudflare-zero-trust-tunnel-guide.html" style="color: var(--accent-cyan); text-decoration: none;">• Cloudflare Zero Trust Tunnel Setup</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="local-llm-vs-cloud-ai-ollama-claude.html" style="color: var(--accent-cyan); text-decoration: none;">• Local LLM vs. Cloud AI (Ollama vs. Claude)</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="openclaw-vs-hermes-agent-proxmox.html" style="color: var(--accent-cyan); text-decoration: none;">• OpenClaw vs. Hermes Agent in Proxmox</a>
+            </li>
+            <li style="margin-bottom: 0.75rem;">
+              <a href="uptime-kuma-server-monitoring-setup.html" style="color: var(--accent-cyan); text-decoration: none;">• Uptime Kuma Server Monitoring</a>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <a href="../index.html" class="footer-logo">
+          TechSimpld<span class="logo-dot"></span>
+        </a>
+        <p class="footer-desc">
+          Software and productivity, simplified. Clean, no-fluff tutorials and templates for digital creators and
+          builders.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../posts.html">Posts</a></li>
+          <li><a href="../studio.html">Studio</a></li>
+          <li><a href="../resources.html">Resources</a></li>
+          <li><a href="../tools.html">Tools</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact &amp; Legal</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms-of-service.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 TechSimpld. All rights reserved. Built for lightning-fast speeds.</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script defer src="../js/scripts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+</body>
+
+</html>

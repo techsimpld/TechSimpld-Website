@@ -27,9 +27,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Complete Budget Proxmox Home Lab Tour: Building a 3-Node Cluster | TechSimpld</title>
+  <title>Budget 3-Node Proxmox Home Lab Tour | TechSimpld</title>
   <meta name="description"
-    content="Tour a resilient, high-performance 3-node Proxmox home lab cluster built from cheap used Dell OptiPlex desktops. Learn about Ceph storage, VLANs, LXC containers, and PBS backups.">
+    content="Tour a resilient 3-node Proxmox home lab cluster built on used Dell OptiPlex desktops, covering Ceph storage, VLANs, LXCs, and PBS backups.">
   <link rel="canonical" href="https://techsimpld.com/posts/budget-proxmox-home-lab-setup.html">
   <meta name="robots" content="index, follow">
 
@@ -38,16 +38,16 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/budget-proxmox-home-lab-setup.html">
-  <meta property="og:title" content="The Complete Budget Proxmox Home Lab Tour: Building a 3-Node Cluster | TechSimpld">
+  <meta property="og:title" content="Budget 3-Node Proxmox Home Lab Tour | TechSimpld">
   <meta property="og:description"
-    content="Tour a resilient, high-performance 3-node Proxmox home lab cluster built from cheap used Dell OptiPlex desktops. Learn about Ceph storage, VLANs, LXC containers, and PBS backups.">
+    content="Tour a resilient 3-node Proxmox home lab cluster built on used Dell OptiPlex desktops, covering Ceph storage, VLANs, LXCs, and PBS backups.">
   <meta property="og:image" content="https://techsimpld.com/images/budget-proxmox-home-lab.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Complete Budget Proxmox Home Lab Tour: Building a 3-Node Cluster | TechSimpld">
+  <meta name="twitter:title" content="Budget 3-Node Proxmox Home Lab Tour | TechSimpld">
   <meta name="twitter:description"
-    content="Tour a resilient, high-performance 3-node Proxmox home lab cluster built from cheap used Dell OptiPlex desktops. Learn about Ceph storage, VLANs, LXC containers, and PBS backups.">
+    content="Tour a resilient 3-node Proxmox home lab cluster built on used Dell OptiPlex desktops, covering Ceph storage, VLANs, LXCs, and PBS backups.">
   <meta name="twitter:image" content="https://techsimpld.com/images/budget-proxmox-home-lab.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "The Complete Budget Proxmox Home Lab Tour: Building a 3-Node Cluster",
     "image": [
-      "https://techsimpld.com/images/budget-proxmox-home-lab.png",
-      "https://techsimpld.com/images/proxmox-cluster-step-1.png",
-      "https://techsimpld.com/images/proxmox-cluster-step-2.png",
-      "https://techsimpld.com/images/proxmox-cluster-step-3.png"
+      "https://techsimpld.com/images/budget-proxmox-home-lab.webp",
+      "https://techsimpld.com/images/proxmox-cluster-step-1.webp",
+      "https://techsimpld.com/images/proxmox-cluster-step-2.webp",
+      "https://techsimpld.com/images/proxmox-cluster-step-3.webp"
     ],
     "datePublished": "2026-07-15T08:00:00+08:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -223,7 +223,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/budget-proxmox-home-lab.webp" type="image/webp">
-              <img src="../images/budget-proxmox-home-lab.png" alt="3-Node Budget Proxmox VE Cluster Built with Refurbished Mini PCs" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/budget-proxmox-home-lab.webp" alt="3-Node Budget Proxmox VE Cluster Built with Refurbished Mini PCs" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Our 3-node Proxmox VE high-availability cluster with VLAN segmentation and Ceph distributed storage.</figcaption>
           </figure>
@@ -318,7 +318,7 @@ flowchart TB
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-cluster-step-1.webp" type="image/webp">
-              <img src="../images/proxmox-cluster-step-1.png" alt="TP-Link TL-SG108E managed switch 802.1Q VLAN configuration table isolating VLAN 100 for VMs and VLAN 200 for Ceph storage" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/proxmox-cluster-step-1.webp" alt="TP-Link TL-SG108E managed switch 802.1Q VLAN configuration table isolating VLAN 100 for VMs and VLAN 200 for Ceph storage" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Configuring 802.1Q VLAN tags on the TP-Link TL-SG108E managed switch to isolate VLAN 100 (VMs) and VLAN 200 (Ceph storage replication).</figcaption>
           </figure>
@@ -393,7 +393,7 @@ ceph -w</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-cluster-step-2.webp" type="image/webp">
-              <img src="../images/proxmox-cluster-step-2.png" alt="Proxmox VE 9.2 cluster dashboard showing 3 active nodes and an LXC container consuming 49.70 MiB of RAM" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/proxmox-cluster-step-2.webp" alt="Proxmox VE 9.2 cluster dashboard showing 3 active nodes and an LXC container consuming 49.70 MiB of RAM" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Proxmox VE 3-node cluster view showing an active LXC container consuming 49.70 MiB of RAM and 0.10% CPU at idle.</figcaption>
           </figure>
@@ -409,7 +409,7 @@ ceph -w</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/proxmox-cluster-step-3.webp" type="image/webp">
-              <img src="../images/proxmox-cluster-step-3.png" alt="Proxmox VE Backup tab displaying deduplicated nightly PBS container snapshots stored on Backup-Server" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/proxmox-cluster-step-3.webp" alt="Proxmox VE Backup tab displaying deduplicated nightly PBS container snapshots stored on Backup-Server" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Automated nightly container snapshots stored on Proxmox Backup Server (pbs-ct format) ready for single-click recovery.</figcaption>
           </figure>
@@ -555,7 +555,7 @@ ceph -w</code></pre>
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>

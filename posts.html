@@ -137,12 +137,12 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 25 tutorials by keyword (e.g. Proxmox, Dockhand, Arcane, Komodo)..." autocomplete="off" aria-label="Search tutorials">
+      <input type="search" id="postsSearch" class="posts-search-input" placeholder="Search 27 tutorials by keyword (e.g. Proxmox, OpenClaw, Hermes, iPad)..." autocomplete="off" aria-label="Search tutorials">
     </div>
 
     <!-- Category Filter Controls -->
     <div class="category-filters">
-      <button class="filter-btn active" data-filter="all">All Topics (25)</button>
+      <button class="filter-btn active" data-filter="all">All Topics (27)</button>
       <button class="filter-btn" data-filter="obsidian">Obsidian &amp; PKM</button>
       <button class="filter-btn" data-filter="proxmox">Proxmox &amp; Home Lab</button>
       <button class="filter-btn" data-filter="docker">Docker &amp; Containers</button>
@@ -151,11 +151,61 @@
 
       <div class="tutorials-grid">
 
+        <!-- Post 32: DIY Skylight Calendar on Old iPad -->
+        <article class="card" data-category="docker proxmox">
+          <div class="card-image-wrapper">
+            <a href="posts/diy-skylight-calendar-old-ipad.html">
+              <img class="card-image" src="images/diy-skylight-calendar-ipad.webp" alt="Turn an Old iPad Into a Skylight Calendar Alternative for $3 Preview" loading="lazy" decoding="async" width="1280" height="720">
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-category" style="color: var(--accent-cyan);">Self-Hosting &amp; DIY</span>
+              <span>-</span>
+              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
+            </div>
+            <h2 class="card-title"><a href="posts/diy-skylight-calendar-old-ipad.html">Turn an Old iPad Into a Skylight Calendar for $3</a></h2>
+            <p class="card-excerpt">
+              Skip the $300+ smart calendar and $80/year fee. Build a custom family calendar, chore chart, recipe box, and shopping list in 3 plain HTML/CSS/JS files using Claude Opus 5.5 and Live Server.
+            </p>
+            <div class="card-footer"
+              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <span class="card-date">December 2026</span>
+              <a href="posts/diy-skylight-calendar-old-ipad.html" id="readPostBtn-diy-calendar" class="btn btn-outline btn-sm">Read Post</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 31: OpenClaw vs Hermes Agent in Proxmox LXC -->
+        <article class="card" data-category="proxmox docker">
+          <div class="card-image-wrapper">
+            <a href="posts/openclaw-vs-hermes-agent-proxmox.html">
+              <img class="card-image" src="images/openclaw-vs-hermes-proxmox.webp" alt="OpenClaw vs Hermes Agent in Proxmox LXC Preview" loading="lazy" decoding="async" width="1280" height="720">
+            </a>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-category" style="color: var(--accent-cyan);">Proxmox &amp; AI Agents</span>
+              <span>-</span>
+              <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
+            </div>
+            <h2 class="card-title"><a href="posts/openclaw-vs-hermes-agent-proxmox.html">OpenClaw vs. Hermes Agent in Proxmox LXC</a></h2>
+            <p class="card-excerpt">
+              I spun up two disposable Proxmox LXCs with Claude Sonnet 5.5 and tested OpenClaw against Nous Research's Hermes Agent on Docker Compose debugging, sudo walls, cron, and full-root Nginx builds.
+            </p>
+            <div class="card-footer"
+              style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <span class="card-date">December 2026</span>
+              <a href="posts/openclaw-vs-hermes-agent-proxmox.html" id="readPostBtn-openclaw-hermes" class="btn btn-outline btn-sm">Read Post</a>
+            </div>
+          </div>
+        </article>
+
         <!-- Post 30: Proxmox VE 9.3 Zero-Downtime Cluster Upgrade -->
         <article class="card" data-category="proxmox">
           <div class="card-image-wrapper">
             <a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">
-              <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.jpg" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Guide Preview" loading="lazy" decoding="async">
+              <img class="card-image" src="images/proxmox-9-3-zero-downtime-upgrade.webp" alt="Proxmox VE 9.3 Zero-Downtime 3-Node Cluster Upgrade Guide Preview" loading="lazy" decoding="async" width="1280" height="720">
             </a>
           </div>
           <div class="card-content">
@@ -164,7 +214,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Just Dropped: Zero-Downtime Cluster Upgrade</a></h3>
+            <h2 class="card-title"><a href="posts/proxmox-9-3-zero-downtime-cluster-upgrade.html">Proxmox VE 9.3 Just Dropped: Zero-Downtime Cluster Upgrade</a></h2>
             <p class="card-excerpt">
               Upgrade a live 3-node Dell OptiPlex Proxmox cluster from 9.2.20 to 9.3.1 without dropping quorum. Covers PBS 4.2.14 first, bulk migration, APT History, and native HA Maintenance Mode.
             </p>
@@ -182,7 +232,7 @@
             <a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">
               <picture>
                 <source srcset="images/dockhand-arcane-komodo-showdown.webp" type="image/webp">
-                <img class="card-image" src="images/dockhand-arcane-komodo-showdown.jpg" alt="Dockhand vs Arcane vs Komodo Portainer Alternatives Guide Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/dockhand-arcane-komodo-showdown.webp" alt="Dockhand vs Arcane vs Komodo Portainer Alternatives Guide Preview" loading="lazy" decoding="async" width="1024" height="571">
               </picture>
             </a>
           </div>
@@ -192,7 +242,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side</a></h3>
+            <h2 class="card-title"><a href="posts/dockhand-vs-arcane-vs-komodo-portainer-alternatives.html">Ditching Portainer? Dockhand vs. Arcane vs. Komodo Side-by-Side</a></h2>
             <p class="card-excerpt">
               We tested Dockhand, Arcane, and Komodo across a 4-LXC Proxmox lab. Compare BSL 1.1 vs. BSD-3-Clause vs. GPL-3.0 licensing, Docker Swarm support, dashboards, and copy-paste Compose stacks.
             </p>
@@ -210,7 +260,7 @@
             <a href="posts/dockhand-docker-manager-portainer-alternative.html">
               <picture>
                 <source srcset="images/dockhand-docker-manager.webp" type="image/webp">
-                <img class="card-image" src="images/dockhand-docker-manager.png" alt="Dockhand Docker Manager Portainer Alternative Guide Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/dockhand-docker-manager.webp" alt="Dockhand Docker Manager Portainer Alternative Guide Preview" loading="lazy" decoding="async" width="1280" height="720">
               </picture>
             </a>
           </div>
@@ -220,7 +270,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/dockhand-docker-manager-portainer-alternative.html">Goodbye Portainer: Deploy Dockhand for Modern Multi-Server Docker Management</a></h3>
+            <h2 class="card-title"><a href="posts/dockhand-docker-manager-portainer-alternative.html">Goodbye Portainer: Deploy Dockhand for Modern Multi-Server Docker Management</a></h2>
             <p class="card-excerpt">
               Portainer froze Community Edition at 2.45 and closed off version 3.0. Deploy Dockhand and the Hawser agent for unlimited free multi-node Docker management with in-container file editing and CVE security audits.
             </p>
@@ -238,7 +288,7 @@
             <a href="posts/arcane-docker-watchtower-replacement.html">
               <picture>
                 <source srcset="images/arcane-watchtower-replacement.webp" type="image/webp">
-                <img class="card-image" src="images/arcane-watchtower-replacement.png" alt="Arcane Docker Watchtower Replacement Guide Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/arcane-watchtower-replacement.webp" alt="Arcane Docker Watchtower Replacement Guide Preview" loading="lazy" decoding="async" width="1200" height="675">
               </picture>
             </a>
           </div>
@@ -248,7 +298,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/arcane-docker-watchtower-replacement.html">Watchtower Is Dead: Why Arcane Is the Safer Docker Auto-Update Manager</a></h3>
+            <h2 class="card-title"><a href="posts/arcane-docker-watchtower-replacement.html">Watchtower Is Dead: Why Arcane Is the Safer Docker Auto-Update Manager</a></h2>
             <p class="card-excerpt">
               Watchtower was officially archived in December 2025. Replace it with Arcane to prevent 3:00 AM database crashes with release delay windows, autoheal recovery, and major version protection.
             </p>
@@ -266,7 +316,7 @@
             <a href="posts/obsidian-flashcards-true-recall-fsrs.html">
               <picture>
                 <source srcset="images/Obsidian%20Flashcards%20Made%20Simple.webp" type="image/webp">
-                <img class="card-image" src="images/Obsidian%20Flashcards%20Made%20Simple.png" alt="Obsidian Flashcards Made Simple True Recall Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Obsidian%20Flashcards%20Made%20Simple.webp" alt="Obsidian Flashcards Made Simple True Recall Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -276,7 +326,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/obsidian-flashcards-true-recall-fsrs.html">Obsidian Flashcards Made Simple: Active Recall with True Recall &amp; FSRS</a></h3>
+            <h2 class="card-title"><a href="posts/obsidian-flashcards-true-recall-fsrs.html">Obsidian Flashcards Made Simple: Active Recall with True Recall &amp; FSRS</a></h2>
             <p class="card-excerpt">
               Turn your Obsidian vault notes into flashcards without leaving the app. Master the modern FSRS algorithm vs SM-2, auto-generate cards with local AI, and track study streaks.
             </p>
@@ -294,7 +344,7 @@
             <a href="posts/container-vs-vm-which-should-you-use.html">
               <picture>
                 <source srcset="images/container-vs-vm-which-should-you-use.webp" type="image/webp">
-                <img class="card-image" src="images/container-vs-vm-which-should-you-use.png" alt="Container vs VM Proxmox Benchmark Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/container-vs-vm-which-should-you-use.webp" alt="Container vs VM Proxmox Benchmark Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -304,7 +354,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/container-vs-vm-which-should-you-use.html">Container vs VM Which Should You Use? Proxmox Benchmarks</a></h3>
+            <h2 class="card-title"><a href="posts/container-vs-vm-which-should-you-use.html">Container vs VM Which Should You Use? Proxmox Benchmarks</a></h2>
             <p class="card-excerpt">
               Direct side-by-side comparison between Docker/LXC containers and full Proxmox VMs. Real Apache Benchmark stress test numbers and memory overhead.
             </p>
@@ -322,7 +372,7 @@
             <a href="posts/custom-youtube-creator-tools-dashboard.html">
               <picture>
                 <source srcset="images/custom-youtube-creator-tools.webp" type="image/webp">
-                <img class="card-image" src="images/custom-youtube-creator-tools.png" alt="Custom YouTube Creator Tools Dashboard Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/custom-youtube-creator-tools.webp" alt="Custom YouTube Creator Tools Dashboard Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -332,7 +382,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/custom-youtube-creator-tools-dashboard.html">I Got Tired of Bad YouTube Creator Tools, So I Built My Own</a></h3>
+            <h2 class="card-title"><a href="posts/custom-youtube-creator-tools-dashboard.html">I Got Tired of Bad YouTube Creator Tools, So I Built My Own</a></h2>
             <p class="card-excerpt">
               Build a self-hosted creator studio dashboard to replace VidIQ and TubeBuddy. Private transcript analysis, comment mining, and posting time analytics.
             </p>
@@ -350,7 +400,7 @@
             <a href="posts/local-llm-vs-cloud-ai-ollama-claude.html">
               <picture>
                 <source srcset="images/local-llm-vs-cloud-ai.webp" type="image/webp">
-                <img class="card-image" src="images/local-llm-vs-cloud-ai.png" alt="Local LLM vs Cloud AI Ollama vs Claude Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/local-llm-vs-cloud-ai.webp" alt="Local LLM vs Cloud AI Ollama vs Claude Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -360,7 +410,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/local-llm-vs-cloud-ai-ollama-claude.html">Local LLM vs Cloud AI: Ollama vs Claude Compared Side-by-Side</a></h3>
+            <h2 class="card-title"><a href="posts/local-llm-vs-cloud-ai-ollama-claude.html">Local LLM vs Cloud AI: Ollama vs Claude Compared Side-by-Side</a></h2>
             <p class="card-excerpt">
               Compare local open-weight models via Ollama against cloud models like Claude. Learn how tokenization, chunk overlap, and VRAM limits impact performance.
             </p>
@@ -378,7 +428,7 @@
             <a href="posts/manage-time-tasks-obsidian-gtd.html">
               <picture>
                 <source srcset="images/obsidian-manage-tasks-calendar-gtd.webp" type="image/webp">
-                <img class="card-image" src="images/obsidian-manage-tasks-calendar-gtd.png" alt="Manage Time and Tasks in Obsidian Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/obsidian-manage-tasks-calendar-gtd.webp" alt="Manage Time and Tasks in Obsidian Preview" loading="lazy" decoding="async" width="1024" height="572">
               </picture>
             </a>
           </div>
@@ -388,7 +438,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/manage-time-tasks-obsidian-gtd.html">Manage Time and Tasks in Obsidian: GTD Tasks & Kalendae Guide</a></h3>
+            <h2 class="card-title"><a href="posts/manage-time-tasks-obsidian-gtd.html">Manage Time and Tasks in Obsidian: GTD Tasks & Kalendae Guide</a></h2>
             <p class="card-excerpt">
               Turn Obsidian into a Getting Things Done command center with GTD Tasks and Kalendae date-picker plugins. Full configuration walkthrough.
             </p>
@@ -406,7 +456,7 @@
             <a href="posts/claude-in-obsidian-copilot-guide.html">
               <picture>
                 <source srcset="images/claude-in-obsidian.webp" type="image/webp">
-                <img class="card-image" src="images/claude-in-obsidian.jpg" alt="Put Claude in Obsidian Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/claude-in-obsidian.webp" alt="Put Claude in Obsidian Preview" loading="lazy" decoding="async" width="1376" height="768">
               </picture>
             </a>
           </div>
@@ -416,7 +466,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/claude-in-obsidian-copilot-guide.html">Put Claude in Obsidian: Pay-As-You-Go AI Note Assistant Setup</a></h3>
+            <h2 class="card-title"><a href="posts/claude-in-obsidian-copilot-guide.html">Put Claude in Obsidian: Pay-As-You-Go AI Note Assistant Setup</a></h2>
             <p class="card-excerpt">
               Stop paying $20/month for web subscriptions. Connect Anthropic's Claude API directly to Obsidian using Copilot for pennies per task.
             </p>
@@ -434,7 +484,7 @@
             <a href="posts/sync-obsidian-for-free-couchdb.html">
               <picture>
                 <source srcset="images/sync-obsidian-for-free-couchdb.webp" type="image/webp">
-                <img class="card-image" src="images/sync-obsidian-for-free-couchdb.jpg" alt="Sync Obsidian For Free With CouchDB Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/sync-obsidian-for-free-couchdb.webp" alt="Sync Obsidian For Free With CouchDB Preview" loading="lazy" decoding="async" width="1376" height="768">
               </picture>
             </a>
           </div>
@@ -444,7 +494,7 @@
               <span>-</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/sync-obsidian-for-free-couchdb.html">Sync Obsidian for Free with CouchDB: Step-by-Step Self-Hosted Guide</a></h3>
+            <h2 class="card-title"><a href="posts/sync-obsidian-for-free-couchdb.html">Sync Obsidian for Free with CouchDB: Step-by-Step Self-Hosted Guide</a></h2>
             <p class="card-excerpt">
               Sync your Obsidian vault across PC, Mac, iPhone, and Android for free using CouchDB, Docker, and the Self-Hosted LiveSync plugin.
             </p>
@@ -463,7 +513,7 @@
             <a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html">
               <picture>
                 <source srcset="images/Nextcloud Proxmox Setup The Best Free Google Drive Replacement.webp" type="image/webp">
-                <img class="card-image" src="images/Nextcloud Proxmox Setup The Best Free Google Drive Replacement.jpg" alt="Nextcloud Proxmox Setup Guide Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Nextcloud Proxmox Setup The Best Free Google Drive Replacement.webp" alt="Nextcloud Proxmox Setup Guide Preview" loading="lazy" decoding="async" width="1376" height="768">
               </picture>
             </a>
           </div>
@@ -473,7 +523,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html">Nextcloud Proxmox Setup: The Best Free Google Drive Replacement</a></h3>
+            <h2 class="card-title"><a href="posts/nextcloud-proxmox-cloudflare-tunnel-setup.html">Nextcloud Proxmox Setup: The Best Free Google Drive Replacement</a></h2>
             <p class="card-excerpt">
               Deploy Nextcloud All-in-One on a lightweight Proxmox Ubuntu LXC. Route traffic securely through Cloudflare Tunnels with zero port forwarding.
             </p>
@@ -491,7 +541,7 @@
             <a href="posts/uptime-kuma-server-monitoring-setup.html">
               <picture>
                 <source srcset="images/Stop Guessing When Servers Crash Uptime Kuma Dashboard Setup.webp" type="image/webp">
-                <img class="card-image" src="images/Stop Guessing When Servers Crash Uptime Kuma Dashboard Setup.jpg" alt="Uptime Kuma Server Monitoring Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Stop Guessing When Servers Crash Uptime Kuma Dashboard Setup.webp" alt="Uptime Kuma Server Monitoring Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -501,7 +551,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/uptime-kuma-server-monitoring-setup.html">Stop Guessing When Servers Crash: Uptime Kuma Setup</a></h3>
+            <h2 class="card-title"><a href="posts/uptime-kuma-server-monitoring-setup.html">Stop Guessing When Servers Crash: Uptime Kuma Setup</a></h2>
             <p class="card-excerpt">
               Build a real-time monitoring dashboard with Uptime Kuma on Ubuntu with Node.js and PM2. Track ping, HTTP status, and get instant crash alerts.
             </p>
@@ -519,7 +569,7 @@
             <a href="posts/infrastructure-as-code-terraform-homelab.html">
               <picture>
                 <source srcset="images/Infrastructure as Code Explained in under 10 Minutes (Home Lab Guide).webp" type="image/webp">
-                <img class="card-image" src="images/Infrastructure as Code Explained in under 10 Minutes (Home Lab Guide).jpg" alt="Infrastructure as Code Terraform Guide Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Infrastructure as Code Explained in under 10 Minutes (Home Lab Guide).webp" alt="Infrastructure as Code Terraform Guide Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -529,7 +579,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/infrastructure-as-code-terraform-homelab.html">Infrastructure as Code Explained in Under 10 Minutes</a></h3>
+            <h2 class="card-title"><a href="posts/infrastructure-as-code-terraform-homelab.html">Infrastructure as Code Explained in Under 10 Minutes</a></h2>
             <p class="card-excerpt">
               Stop relying on manual ClickOps in Proxmox. Learn how Terraform lets you define, version, and rebuild your home lab using plain text files.
             </p>
@@ -547,7 +597,7 @@
             <a href="posts/gotify-self-hosted-push-notifications.html">
               <picture>
                 <source srcset="images/Stop Relying on Paid Alerts Deploy Gotify for Instant Phone Notifications.webp" type="image/webp">
-                <img class="card-image" src="images/Stop Relying on Paid Alerts Deploy Gotify for Instant Phone Notifications.jpg" alt="Gotify Self-Hosted Push Notifications Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Stop Relying on Paid Alerts Deploy Gotify for Instant Phone Notifications.webp" alt="Gotify Self-Hosted Push Notifications Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -557,7 +607,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/gotify-self-hosted-push-notifications.html">Stop Relying on Paid Alerts: Deploy Gotify for Phone Notifications</a></h3>
+            <h2 class="card-title"><a href="posts/gotify-self-hosted-push-notifications.html">Stop Relying on Paid Alerts: Deploy Gotify for Phone Notifications</a></h2>
             <p class="card-excerpt">
               Ditch subscription push services. Deploy Gotify using Docker Compose and send instant phone notifications from Proxmox, shell scripts, and servers.
             </p>
@@ -575,7 +625,7 @@
             <a href="posts/obsidian-in-web-browser-docker.html">
               <picture>
                 <source srcset="images/obsidian-in-web-browser.webp" type="image/webp">
-                <img class="card-image" src="images/obsidian-in-web-browser.png" alt="Obsidian in Web Browser Docker Guide Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/obsidian-in-web-browser.webp" alt="Obsidian in Web Browser Docker Guide Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -585,7 +635,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/obsidian-in-web-browser-docker.html">How to Use Obsidian in ANY Web Browser (2026 Guide)</a></h3>
+            <h2 class="card-title"><a href="posts/obsidian-in-web-browser-docker.html">How to Use Obsidian in ANY Web Browser (2026 Guide)</a></h2>
             <p class="card-excerpt">
               Access your full desktop Obsidian interface, including custom themes, plugins, and graph view, directly inside any browser using Docker.
             </p>
@@ -603,7 +653,7 @@
             <a href="posts/cloudflare-zero-trust-tunnel-guide.html">
               <picture>
                 <source srcset="images/cloudflare-zero-trust-tunnel.webp" type="image/webp">
-                <img class="card-image" src="images/cloudflare-zero-trust-tunnel.png" alt="Cloudflare Zero Trust Tunnel Guide Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/cloudflare-zero-trust-tunnel.webp" alt="Cloudflare Zero Trust Tunnel Guide Preview" loading="lazy" decoding="async" width="2754" height="1536">
               </picture>
             </a>
           </div>
@@ -613,7 +663,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/cloudflare-zero-trust-tunnel-guide.html">Setting Up Your First Cloudflare Zero Trust Tunnel</a></h3>
+            <h2 class="card-title"><a href="posts/cloudflare-zero-trust-tunnel-guide.html">Setting Up Your First Cloudflare Zero Trust Tunnel</a></h2>
             <p class="card-excerpt">
               Stop exposing open router ports to internet scanners. Learn how Cloudflare Tunnels create secure, outbound-only remote access to your homelab.
             </p>
@@ -631,7 +681,7 @@
             <a href="posts/3-more-obsidian-plugins-2026.html">
               <picture>
                 <source srcset="images/3-more-obsidian-plugins-2026.webp" type="image/webp">
-                <img class="card-image" src="images/3-more-obsidian-plugins-2026.png" alt="3 MORE Obsidian Plugins 2026 Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/3-more-obsidian-plugins-2026.webp" alt="3 MORE Obsidian Plugins 2026 Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -641,7 +691,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/3-more-obsidian-plugins-2026.html">3 MORE Obsidian Plugins I Use in 2026</a></h3>
+            <h2 class="card-title"><a href="posts/3-more-obsidian-plugins-2026.html">3 MORE Obsidian Plugins I Use in 2026</a></h2>
             <p class="card-excerpt">
               Take Obsidian beyond basic text with Excalidraw infinite canvas sketching, frictionless Easy Typing corrections, and a rich-text Editing Toolbar.
             </p>
@@ -659,7 +709,7 @@
             <a href="posts/budget-proxmox-home-lab-setup.html">
               <picture>
                 <source srcset="images/budget-proxmox-home-lab.webp" type="image/webp">
-                <img class="card-image" src="images/budget-proxmox-home-lab.png" alt="Budget Proxmox Cluster Tour Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/budget-proxmox-home-lab.webp" alt="Budget Proxmox Cluster Tour Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -669,7 +719,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/budget-proxmox-home-lab-setup.html">The Complete Budget Proxmox Home Lab Tour</a></h3>
+            <h2 class="card-title"><a href="posts/budget-proxmox-home-lab-setup.html">The Complete Budget Proxmox Home Lab Tour</a></h2>
             <p class="card-excerpt">
               Full architecture tour of a minimalist 3-node Proxmox cluster built from cheap Dell OptiPlex desktops with Ceph, VLAN highways, and PBS snapshots.
             </p>
@@ -687,7 +737,7 @@
             <a href="posts/alexandrie-hub-self-hosted-notes.html">
               <picture>
                 <source srcset="images/alexandrie-hub-review.webp" type="image/webp">
-                <img class="card-image" src="images/alexandrie-hub-review.jpg" alt="Alexandrie Hub Review Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/alexandrie-hub-review.webp" alt="Alexandrie Hub Review Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -697,7 +747,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/alexandrie-hub-self-hosted-notes.html">Alexandrie Hub: A Gorgeous Self-Hosted Knowledge Base</a></h3>
+            <h2 class="card-title"><a href="posts/alexandrie-hub-self-hosted-notes.html">Alexandrie Hub: A Gorgeous Self-Hosted Knowledge Base</a></h2>
             <p class="card-excerpt">
               Looking for a clean, web-first Markdown knowledge base? Explore Alexandrie Hub's live editor, interactive graph view, and easy Docker deployment.
             </p>
@@ -715,7 +765,7 @@
             <a href="posts/docker-vs-podman.html">
               <picture>
                 <source srcset="images/docker-vs-podman.webp" type="image/webp">
-                <img class="card-image" src="images/docker-vs-podman.png" alt="Docker vs Podman Post Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/docker-vs-podman.webp" alt="Docker vs Podman Post Preview" loading="lazy" decoding="async" width="1024" height="1024">
               </picture>
             </a>
           </div>
@@ -725,7 +775,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/docker-vs-podman.html">Docker vs. Podman: Which is Better for Your Home Lab?</a></h3>
+            <h2 class="card-title"><a href="posts/docker-vs-podman.html">Docker vs. Podman: Which is Better for Your Home Lab?</a></h2>
             <p class="card-excerpt">
               Are you still running everything in Docker, or is it time to upgrade to Podman? Learn the critical security, rootless container, and daemon differences.
             </p>
@@ -753,7 +803,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/3-obsidian-settings-you-must-change.html">3 Settings You MUST Change in Obsidian</a></h3>
+            <h2 class="card-title"><a href="posts/3-obsidian-settings-you-must-change.html">3 Settings You MUST Change in Obsidian</a></h2>
             <p class="card-excerpt">
               Three essential settings you need to change immediately to make Obsidian behave like a normal, friendly note-taking app.
             </p>
@@ -771,7 +821,7 @@
             <a href="posts/obsidian-plugins-i-use-2026.html">
               <picture>
                 <source srcset="images/Obsidian%20Plugins%20I%20Use%202026.webp" type="image/webp">
-                <img class="card-image" src="images/Obsidian%20Plugins%20I%20Use%202026.png" alt="Obsidian Plugins Tutorial Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Obsidian%20Plugins%20I%20Use%202026.webp" alt="Obsidian Plugins Tutorial Preview" loading="lazy" decoding="async" width="2754" height="1536">
               </picture>
             </a>
           </div>
@@ -781,7 +831,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/obsidian-plugins-i-use-2026.html">3 Obsidian Plugins I Use in 2026</a></h3>
+            <h2 class="card-title"><a href="posts/obsidian-plugins-i-use-2026.html">3 Obsidian Plugins I Use in 2026</a></h2>
             <p class="card-excerpt">
               Transform Obsidian from a basic notepad into a fully automated, visual project management system using Kanban, Dataview, and Templater.
             </p>
@@ -799,7 +849,7 @@
             <a href="posts/obsidian-second-brain-setup.html">
               <picture>
                 <source srcset="images/Obsidian%20Second%20Brain%20Setup.webp" type="image/webp">
-                <img class="card-image" src="images/Obsidian%20Second%20Brain%20Setup.png" alt="Obsidian Second Brain Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Obsidian%20Second%20Brain%20Setup.webp" alt="Obsidian Second Brain Preview" loading="lazy" decoding="async" width="2752" height="1536">
               </picture>
             </a>
           </div>
@@ -809,7 +859,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/obsidian-second-brain-setup.html">My Obsidian Second Brain Setup in 2026</a></h3>
+            <h2 class="card-title"><a href="posts/obsidian-second-brain-setup.html">My Obsidian Second Brain Setup in 2026</a></h2>
             <p class="card-excerpt">
               Build a fully functional personal knowledge management system. Learn to utilize daily logs, track project milestones, and automate notes index databases.
             </p>
@@ -827,7 +877,7 @@
             <a href="posts/obsidian-starter-vault-tutorial.html">
               <picture>
                 <source srcset="images/Obsidian%20for%20Absolute%20Beginners%20(2026%20Guide).webp" type="image/webp">
-                <img class="card-image" src="images/Obsidian%20for%20Absolute%20Beginners%20(2026%20Guide).png" alt="Obsidian Starter Vault Preview" loading="lazy" decoding="async">
+                <img class="card-image" src="images/Obsidian%20for%20Absolute%20Beginners%20(2026%20Guide).webp" alt="Obsidian Starter Vault Preview" loading="lazy" decoding="async" width="1024" height="572">
               </picture>
             </a>
           </div>
@@ -837,7 +887,7 @@
               <span>•</span>
               <span style="color: var(--accent-cyan); font-weight: 600;">Available</span>
             </div>
-            <h3 class="card-title"><a href="posts/obsidian-starter-vault-tutorial.html">Obsidian Starter Vault: Complete Setup Guide</a></h3>
+            <h2 class="card-title"><a href="posts/obsidian-starter-vault-tutorial.html">Obsidian Starter Vault: Complete Setup Guide</a></h2>
             <p class="card-excerpt">
               Learn how to organize your vault using the flat 4-folder structure, configure templates, and apply styling snippets to create a premium, clean workspace.
             </p>
@@ -867,7 +917,7 @@
         </p>
       </div>
       <div>
-        <h4 class="footer-heading">Navigation</h4>
+        <h3 class="footer-heading">Navigation</h3>
         <ul class="footer-links">
           <li><a href="/">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -878,7 +928,7 @@
         </ul>
       </div>
       <div>
-        <h4 class="footer-heading">Contact & Legal</h4>
+        <h3 class="footer-heading">Contact & Legal</h3>
         <ul class="footer-links">
           <li><a href="mailto:techsimpld@gmail.com">techsimpld@gmail.com</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
@@ -892,7 +942,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/scripts.js"></script>
+  <script defer src="js/scripts.js"></script>
 </body>
 
 </html>

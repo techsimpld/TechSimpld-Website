@@ -27,7 +27,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Container vs VM Which Should You Use? Proxmox Benchmarks & Guide | TechSimpld</title>
+  <title>Container vs VM: Proxmox Benchmarks | TechSimpld</title>
   <meta name="description"
     content="Detailed comparison between Docker/LXC containers and full Proxmox VMs. Real Apache Benchmark stress test numbers, memory overhead, and architecture trade-offs.">
   <link rel="canonical" href="https://techsimpld.com/posts/container-vs-vm-which-should-you-use.html">
@@ -38,14 +38,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/container-vs-vm-which-should-you-use.html">
-  <meta property="og:title" content="Container vs VM Which Should You Use? Proxmox Benchmarks & Guide | TechSimpld">
+  <meta property="og:title" content="Container vs VM: Proxmox Benchmarks | TechSimpld">
   <meta property="og:description"
     content="Detailed comparison between Docker/LXC containers and full Proxmox VMs. Real Apache Benchmark stress test numbers, memory overhead, and architecture trade-offs.">
   <meta property="og:image" content="https://techsimpld.com/images/container-vs-vm-which-should-you-use.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Container vs VM Which Should You Use? Proxmox Benchmarks & Guide | TechSimpld">
+  <meta name="twitter:title" content="Container vs VM: Proxmox Benchmarks | TechSimpld">
   <meta name="twitter:description"
     content="Detailed comparison between Docker/LXC containers and full Proxmox VMs. Real Apache Benchmark stress test numbers, memory overhead, and architecture trade-offs.">
   <meta name="twitter:image" content="https://techsimpld.com/images/container-vs-vm-which-should-you-use.png">
@@ -57,10 +57,10 @@
     "@type": "Article",
     "headline": "Container vs VM Which Should You Use? Proxmox Benchmarks & Guide",
     "image": [
-      "https://techsimpld.com/images/container-vs-vm-which-should-you-use.png",
-      "https://techsimpld.com/images/container-vs-vm-step-1.png",
-      "https://techsimpld.com/images/container-vs-vm-step-2.png",
-      "https://techsimpld.com/images/container-vs-vm-step-3.png"
+      "https://techsimpld.com/images/container-vs-vm-which-should-you-use.webp",
+      "https://techsimpld.com/images/container-vs-vm-step-1.webp",
+      "https://techsimpld.com/images/container-vs-vm-step-2.webp",
+      "https://techsimpld.com/images/container-vs-vm-step-3.webp"
     ],
     "datePublished": "2026-10-05T10:00:00+00:00",
     "dateModified": "2026-11-02T10:00:00-05:00",
@@ -189,7 +189,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/container-vs-vm-which-should-you-use.webp" type="image/webp">
-              <img src="../images/container-vs-vm-which-should-you-use.png" alt="Proxmox LXC Containers vs KVM Virtual Machines Architecture Comparison" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/container-vs-vm-which-should-you-use.webp" alt="Proxmox LXC Containers vs KVM Virtual Machines Architecture Comparison" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Comparing shared-kernel Linux Containers (LXC) against full hypervisor KVM virtual machines in Proxmox VE.</figcaption>
           </figure>
@@ -307,7 +307,7 @@ flowchart TB
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/container-vs-vm-step-1.webp" type="image/webp">
-              <img src="../images/container-vs-vm-step-1.png" alt="Proxmox VE summary view of test-vm showing 74.15% memory consumption (759.34 MiB of 1.00 GiB) and CPU spikes under load" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/container-vs-vm-step-1.webp" alt="Proxmox VE summary view of test-vm showing 74.15% memory consumption (759.34 MiB of 1.00 GiB) and CPU spikes under load" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Proxmox VE resource monitor showing the Debian 12 virtual machine consuming 759.34 MiB of its 1 GiB RAM allocation.</figcaption>
           </figure>
@@ -326,7 +326,7 @@ ab -n 50000 -c 100 http://[TARGET_IP]/</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/container-vs-vm-step-2.webp" type="image/webp">
-              <img src="../images/container-vs-vm-step-2.png" alt="Terminal output of ApacheBench (ab) completing 50,000 requests against the LXC container at 13,009.30 requests per second" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/container-vs-vm-step-2.webp" alt="Terminal output of ApacheBench (ab) completing 50,000 requests against the LXC container at 13,009.30 requests per second" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Raw ApacheBench (ab) terminal output showing the LXC container completing 50,000 concurrent requests in 3.843 seconds (13,009.30 req/sec).</figcaption>
           </figure>
@@ -373,7 +373,7 @@ ab -n 50000 -c 100 http://[TARGET_IP]/</code></pre>
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/container-vs-vm-step-3.webp" type="image/webp">
-              <img src="../images/container-vs-vm-step-3.png" alt="Side-by-side benchmark results comparing LXC container (13,009.30 req/s) against Virtual Machine (11,313.50 req/s)" width="1280" height="640" loading="lazy" decoding="async">
+              <img src="../images/container-vs-vm-step-3.webp" alt="Side-by-side benchmark results comparing LXC container (13,009.30 req/s) against Virtual Machine (11,313.50 req/s)" width="1280" height="640" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Side-by-side ApacheBench telemetry comparing requests per second, mean response time, and transfer rates between LXC and KVM.</figcaption>
           </figure>
@@ -549,7 +549,7 @@ qm status 110 --verbose</code></pre>
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>

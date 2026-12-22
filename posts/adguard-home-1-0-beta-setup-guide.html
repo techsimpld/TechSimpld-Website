@@ -23,7 +23,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AdGuard Home 1.0 Beta: Complete Ubuntu LXC Setup Guide & Walkthrough | TechSimpld</title>
+  <title>AdGuard Home 1.0 Beta Ubuntu LXC Guide | TechSimpld</title>
   <meta name="description"
     content="Deploy AdGuard Home 1.0 Beta in an Ubuntu LXC container. Step-by-step guide to fix systemd-resolved port 53 conflicts and configure DNS blocklists.">
   <link rel="canonical" href="https://techsimpld.com/posts/adguard-home-1-0-beta-setup-guide.html">
@@ -34,14 +34,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TechSimpld">
   <meta property="og:url" content="https://techsimpld.com/posts/adguard-home-1-0-beta-setup-guide.html">
-  <meta property="og:title" content="AdGuard Home 1.0 Beta: Complete Ubuntu LXC Setup Guide & Walkthrough | TechSimpld">
+  <meta property="og:title" content="AdGuard Home 1.0 Beta Ubuntu LXC Guide | TechSimpld">
   <meta property="og:description"
     content="Deploy the redesigned AdGuard Home 1.0 Beta in an ultra-lightweight Ubuntu LXC container. Step-by-step tutorial on resolving port 53 conflicts, custom ad blocklists, and parental controls.">
   <meta property="og:image" content="https://techsimpld.com/images/Setup%20Adguard.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AdGuard Home 1.0 Beta: Complete Ubuntu LXC Setup Guide | TechSimpld">
+  <meta name="twitter:title" content="AdGuard Home 1.0 Beta Ubuntu LXC Guide | TechSimpld">
   <meta name="twitter:description"
     content="Step-by-step tutorial deploying AdGuard Home 1.0 Beta on Ubuntu LXC. Fix systemd-resolved port 53, configure custom blocklists, and explore new 1.0 Beta security features.">
   <meta name="twitter:image" content="https://techsimpld.com/images/Setup%20Adguard.png">
@@ -53,13 +53,13 @@
     "@type": "Article",
     "headline": "AdGuard Home 1.0 Beta: Complete Ubuntu LXC Setup Guide & Walkthrough",
     "image": [
-      "https://techsimpld.com/images/Setup%20Adguard.png",
-      "https://techsimpld.com/images/adguard-1-0-lxc-terminal-install.png",
-      "https://techsimpld.com/images/adguard-1-0-setup-wizard.png",
-      "https://techsimpld.com/images/adguard-1-0-live-dashboard.png",
-      "https://techsimpld.com/images/adguard-1-0-custom-rules.png",
-      "https://techsimpld.com/images/adguard-1-0-blocked-services.png",
-      "https://techsimpld.com/images/adguard-1-0-timed-pause.png"
+      "https://techsimpld.com/images/Setup%20Adguard.webp",
+      "https://techsimpld.com/images/adguard-1-0-lxc-terminal-install.webp",
+      "https://techsimpld.com/images/adguard-1-0-setup-wizard.webp",
+      "https://techsimpld.com/images/adguard-1-0-live-dashboard.webp",
+      "https://techsimpld.com/images/adguard-1-0-custom-rules.webp",
+      "https://techsimpld.com/images/adguard-1-0-blocked-services.webp",
+      "https://techsimpld.com/images/adguard-1-0-timed-pause.webp"
     ],
     "datePublished": "2026-11-02T09:00:00-05:00",
     "dateModified": "2026-11-02T09:00:00-05:00",
@@ -221,7 +221,7 @@
           <figure class="article-featured-figure">
             <picture>
               <source srcset="../images/Setup%20Adguard.webp" type="image/webp">
-              <img src="../images/Setup%20Adguard.png" alt="AdGuard Home 1.0 Beta Ubuntu LXC Container Deployment Architecture" width="1200" height="675" loading="eager" decoding="async">
+              <img src="../images/Setup%20Adguard.webp" alt="AdGuard Home 1.0 Beta Ubuntu LXC Container Deployment Architecture" width="1200" height="675" loading="eager" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Deploying AdGuard Home 1.0 Beta bare-metal inside an Ubuntu LXC container on Proxmox VE.</figcaption>
           </figure>
@@ -349,7 +349,7 @@ curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/s
           <figure class="article-featured-figure" style="margin: 2rem 0;">
             <picture>
               <source srcset="../images/adguard-1-0-lxc-terminal-install.webp" type="image/webp">
-              <img src="../images/adguard-1-0-lxc-terminal-install.png" alt="Proxmox Ubuntu LXC Terminal Resolving Port 53 systemd-resolved Conflict and Installing AdGuard Home 1.0 Beta" width="1280" height="660" loading="lazy" decoding="async">
+              <img src="../images/adguard-1-0-lxc-terminal-install.webp" alt="Proxmox Ubuntu LXC Terminal Resolving Port 53 systemd-resolved Conflict and Installing AdGuard Home 1.0 Beta" width="1280" height="660" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Step 1 &amp; 2 in Proxmox LXC 118: disabling the systemd-resolved stub listener on 127.0.0.53:53 and executing the AdGuard Home v1.0 Beta automated installer.</figcaption>
           </figure>
@@ -379,7 +379,7 @@ curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/s
           <figure class="article-featured-figure" style="margin: 2rem 0;">
             <picture>
               <source srcset="../images/adguard-1-0-setup-wizard.webp" type="image/webp">
-              <img src="../images/adguard-1-0-setup-wizard.png" alt="AdGuard Home 1.0 Beta Initial Web Setup Wizard on Port 3000 Binding to All Interfaces" width="1280" height="636" loading="lazy" decoding="async">
+              <img src="../images/adguard-1-0-setup-wizard.webp" alt="AdGuard Home 1.0 Beta Initial Web Setup Wizard on Port 3000 Binding to All Interfaces" width="1280" height="636" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Step 3 (Lab Screencap): Configuring the AdGuard Home 1.0 Beta web interface to bind to all container network interfaces on port 80 (`192.168.100.151:80`).</figcaption>
           </figure>
@@ -412,7 +412,7 @@ curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/s
           <figure class="article-featured-figure" style="margin: 2rem 0;">
             <picture>
               <source srcset="../images/adguard-1-0-live-dashboard.webp" type="image/webp">
-              <img src="../images/adguard-1-0-live-dashboard.png" alt="AdGuard Home 1.0 Beta Redesigned Dashboard Showing 703 DNS Queries and 116 Blocked Ads" width="1280" height="636" loading="lazy" decoding="async">
+              <img src="../images/adguard-1-0-live-dashboard.webp" alt="AdGuard Home 1.0 Beta Redesigned Dashboard Showing 703 DNS Queries and 116 Blocked Ads" width="1280" height="636" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Step 4 (Lab Screencap): Redesigned AdGuard Home 1.0 Beta dashboard recording 703 DNS queries, 116 blocked ad telemetry requests (17%), and a 7ms average processing time from client `192.168.100.71`.</figcaption>
           </figure>
@@ -429,7 +429,7 @@ curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/s
           <figure class="article-featured-figure" style="margin: 2rem 0;">
             <picture>
               <source srcset="../images/adguard-1-0-custom-rules.webp" type="image/webp">
-              <img src="../images/adguard-1-0-custom-rules.png" alt="AdGuard Home 1.0 Beta Custom Filtering Rules Verification Diagnostic Tool" width="1280" height="636" loading="lazy" decoding="async">
+              <img src="../images/adguard-1-0-custom-rules.webp" alt="AdGuard Home 1.0 Beta Custom Filtering Rules Verification Diagnostic Tool" width="1280" height="636" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Custom rules diagnostic check confirming that `||techsimpld.com^$important` actively intercepts and blocks domain resolution.</figcaption>
           </figure>
@@ -452,7 +452,7 @@ curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/s
           <figure class="article-featured-figure" style="margin: 2rem 0;">
             <picture>
               <source srcset="../images/adguard-1-0-blocked-services.webp" type="image/webp">
-              <img src="../images/adguard-1-0-blocked-services.png" alt="AdGuard Home 1.0 Beta Blocked Services Category Filters and Inactivity Schedule" width="1280" height="636" loading="lazy" decoding="async">
+              <img src="../images/adguard-1-0-blocked-services.webp" alt="AdGuard Home 1.0 Beta Blocked Services Category Filters and Inactivity Schedule" width="1280" height="636" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">New in v1.0 Beta: Blocked Services interface with category filter pills (AI, Gaming, Streaming, Social networks) and per-schedule inactivity windows.</figcaption>
           </figure>
@@ -482,7 +482,7 @@ curl -s -S -L https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/s
           <figure class="article-featured-figure" style="margin: 2rem 0;">
             <picture>
               <source srcset="../images/adguard-1-0-timed-pause.webp" type="image/webp">
-              <img src="../images/adguard-1-0-timed-pause.png" alt="AdGuard Home 1.0 Beta Timed Protection Pause Dropdown Menu" width="1280" height="636" loading="lazy" decoding="async">
+              <img src="../images/adguard-1-0-timed-pause.webp" alt="AdGuard Home 1.0 Beta Timed Protection Pause Dropdown Menu" width="1280" height="636" loading="lazy" decoding="async">
             </picture>
             <figcaption class="article-featured-caption">Timed Protection Pause dropdown menu in the v1.0 Beta header (`Pause for 30 seconds`, `1 minute`, `10 minutes`, `1 hour`, or `Until tomorrow`).</figcaption>
           </figure>
@@ -665,7 +665,7 @@ tls://unfiltered.adguard-dns.com</code></pre>
   </footer>
 
   <!-- Scripts -->
-  <script src="../js/scripts.js"></script>
+  <script defer src="../js/scripts.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
